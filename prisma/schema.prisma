@@ -1,0 +1,134 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model SiteConfig {
+  id              String   @id @default("default")
+  gameName        String   @default("待命名游戏 · Project Wiki")
+  wikiSubtitle    String   @default("通用可配置游戏图鉴与机制百科底座")
+  gameDescription String   @default("这是一个面向任意游戏品类的模块化全栈百科底座。当前展示词条为标准占位模板，确定具体游戏后可在后台一键替换站点信息与图鉴分类。")
+  gameVersion     String   @default("v0.1.0 模板占位版")
+  genreTags       String   @default("游戏待定, 图鉴数据库, 协作百科")
+  announcement    String   @default("提示：当前处于「通用游戏留空模板」模式。管理员可前往【游戏壳配置】随时填入目标游戏的名称、主题色与专属分类字段。")
+  accentTheme     String   @default("indigo")
+  updatedAt       DateTime @updatedAt
+}
+
+model User {
+  id           String     @id @default(cuid())
+  username     String     @unique
+  email        String     @unique
+  displayName  String
+  passwordHash String
+  role         String     @default("EDITOR") // ADMIN | EDITOR
+  bio          String     @default("")
+  avatarColor  String     @default("#6366f1")
+  createdAt    DateTime   @default(now())
+  sessions     Session[]
+  articles     Article[]
+  revisions    Revision[]
+  comments     Comment[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model Category {
+  id              String    @id @default(cuid())
+  slug            String    @unique
+  name            String
+  description     String    @default("")
+  icon            String    @default("BookOpen")
+  sortOrder       Int       @default(0)
+  infoboxTemplate String    @default("[]") // JSON: Array<{ key: string; defaultValue?: string; highlight?: boolean }>
+  createdAt       DateTime  @default(now())
+  articles        Article[]
+}
+
+model Tag {
+  id       String       @id @default(cuid())
+  name     String       @unique
+  slug     String       @unique
+  group    String       @default("通用")
+  articles ArticleTag[]
+}
+
+model Article {
+  id            String       @id @default(cuid())
+  slug          String       @unique
+  title         String
+  subtitle      String       @default("")
+  summary       String       @default("")
+  content       String
+  rarity        String       @default("COMMON") // LEGENDARY | EPIC | RARE | COMMON | MECHANIC
+  coverEmoji    String       @default("💠")
+  coverImage    String       @default("")
+  infoboxData   String       @default("[]") // JSON: Array<{ key: string; value: string; highlight?: boolean }>
+  status        String       @default("PUBLISHED") // PUBLISHED | DRAFT
+  isFeatured    Boolean      @default(false)
+  isPlaceholder Boolean      @default(false)
+  viewCount     Int          @default(0)
+  currentRevNum Int          @default(1)
+  categoryId    String
+  category      Category     @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  authorId      String
+  author        User         @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  tags          ArticleTag[]
+  revisions     Revision[]
+  comments      Comment[]
+}
+
+model ArticleTag {
+  articleId String
+  tagId     String
+  article   Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  tag       Tag     @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([articleId, tagId])
+}
+
+model Revision {
+  id             String   @id @default(cuid())
+  articleId      String
+  article        Article  @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  revisionNumber Int
+  title          String
+  subtitle       String   @default("")
+  summary        String   @default("")
+  content        String
+  rarity         String   @default("COMMON")
+  coverEmoji     String   @default("💠")
+  coverImage     String   @default("")
+  infoboxData    String   @default("[]")
+  tagsSnapshot   String   @default("[]")
+  changeSummary  String   @default("编辑词条")
+  isRollback     Boolean  @default(false)
+  editorId       String
+  editor         User     @relation(fields: [editorId], references: [id], onDelete: Cascade)
+  createdAt      DateTime @default(now())
+
+  @@unique([articleId, revisionNumber])
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  content   String
+  articleId String
+  article   Article  @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  authorId  String
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
