@@ -4,8 +4,16 @@
 
 :root {
   color-scheme: light;
-  --accent-rgb: 24 24 27;
-  --accent-soft-rgb: 39 39 42;
+  --accent-rgb: 15 15 18;
+  --accent-soft-rgb: 24 24 27;
+  --surface-canvas: #f4f4f2;
+  --surface-card: #ffffff;
+  --surface-subtle: #ecece8;
+  --border-hairline: #e2e2dc;
+  --border-strong: #cfcfc7;
+  --ink-primary: #09090b;
+  --ink-secondary: #52525b;
+  --ink-muted: #8a8a93;
 }
 
 html {
@@ -13,26 +21,107 @@ html {
 }
 
 body {
-  background-color: #ffffff;
-  color: #0f172a;
+  background-color: var(--surface-canvas);
+  color: var(--ink-primary);
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "SF Pro Display",
+    "PingFang SC",
+    "Hiragino Sans GB",
+    "Microsoft YaHei",
+    sans-serif;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Custom subtle scrollbar */
+/* Precision architectural background dot-grid */
+.bg-tech-grid {
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    rgba(9, 9, 11, 0.08) 1px,
+    transparent 0
+  );
+  background-size: 24px 24px;
+}
+
+/* Fine blueprint drafting lines for illustration stages */
+.bg-stage-grid {
+  background-image:
+    linear-gradient(to right, rgba(9, 9, 11, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(9, 9, 11, 0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Dark gallery architectural grid for immersive digital art stage */
+.bg-dark-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Slow ambient optical light-field motion */
+@keyframes light-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(3%, -4%, 0) scale(1.08);
+    opacity: 0.95;
+  }
+}
+
+@keyframes light-drift-reverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.04);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(-4%, 3%, 0) scale(0.96);
+    opacity: 0.85;
+  }
+}
+
+.animate-light-drift {
+  animation: light-drift 14s ease-in-out infinite;
+}
+
+.animate-light-drift-reverse {
+  animation: light-drift-reverse 18s ease-in-out infinite;
+}
+
+/* Tabular numbers utility for precision data alignment */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom precision scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f8fafc;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
-  border-radius: 9999px;
+  background: #d4d4ce;
+  border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #a1a1aa;
+}
+
+/* Selection highlight */
+::selection {
+  background-color: rgb(var(--accent-rgb) / 0.14);
+  color: #09090b;
 }

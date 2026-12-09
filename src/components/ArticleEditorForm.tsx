@@ -57,16 +57,20 @@ interface ArticleEditorFormProps {
 }
 
 const PRESET_ICONS = [
-  { label: "近卫", path: "/images/prts/guard.svg" },
-  { label: "术师", path: "/images/prts/caster.svg" },
-  { label: "狙击", path: "/images/prts/sniper.svg" },
-  { label: "重装", path: "/images/prts/defender.svg" },
-  { label: "先锋", path: "/images/prts/vanguard.svg" },
-  { label: "领袖敌方", path: "/images/prts/enemy-boss.svg" },
-  { label: "常规敌方", path: "/images/prts/enemy-normal.svg" },
-  { label: "作战关卡", path: "/images/prts/stage.svg" },
-  { label: "物资道具", path: "/images/prts/material.svg" },
-  { label: "专属模组", path: "/images/prts/module.svg" },
+  { label: "银灰立绘", path: "/images/entries/silverash.png" },
+  { label: "艾雅法拉立绘", path: "/images/entries/eyjafjalla.png" },
+  { label: "能天使立绘", path: "/images/entries/exusiai.png" },
+  { label: "塞雷娅立绘", path: "/images/entries/saria.png" },
+  { label: "桃金娘立绘", path: "/images/entries/myrtle.png" },
+  { label: "爱国者立绘", path: "/images/entries/patriot.png" },
+  { label: "粉碎攻坚手", path: "/images/entries/crusher.png" },
+  { label: "源石虫", path: "/images/entries/originium-slug.png" },
+  { label: "1-7 地图", path: "/images/entries/stage-1-7.png" },
+  { label: "7-18 地图", path: "/images/entries/stage-7-18.png" },
+  { label: "CE-6 地图", path: "/images/entries/stage-ce-6.png" },
+  { label: "D32钢", path: "/images/entries/d32-steel.png" },
+  { label: "固源岩", path: "/images/entries/orirock-cube.png" },
+  { label: "银灰模组", path: "/images/entries/module-lor-x-silverash.png" },
 ];
 
 export function ArticleEditorForm({
@@ -344,13 +348,13 @@ export function ArticleEditorForm({
 
           <div>
             <label className="mb-1.5 block text-xs font-medium text-slate-700">
-              档案图标 URL / 职业徽标
+              档案立绘 / 封面图 URL
             </label>
             <input
               type="text"
               value={coverImage}
               onChange={(e) => setCoverImage(e.target.value)}
-              placeholder="/images/prts/guard.svg 或图片 URL"
+              placeholder="/images/entries/silverash.png 或图片 URL"
               className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 outline-none focus:border-accent"
             />
           </div>
@@ -358,7 +362,7 @@ export function ArticleEditorForm({
 
         <div>
           <label className="mb-1.5 block text-xs font-medium text-slate-700">
-            快捷选择 PRTS 职业 / 档案图标
+            快捷选择 PRTS 角色立绘 / 档案图片
           </label>
           <div className="flex flex-wrap gap-1.5">
             {PRESET_ICONS.map((icon) => {
@@ -375,7 +379,11 @@ export function ArticleEditorForm({
                   }`}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={icon.path} alt={icon.label} className="h-4 w-4" />
+                  <img
+                    src={icon.path}
+                    alt={icon.label}
+                    className="h-5 w-5 rounded object-contain"
+                  />
                   {icon.label}
                 </button>
               );

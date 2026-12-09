@@ -37,55 +37,77 @@ export function InfoboxCard({
 
   return (
     <aside
-      className={`overflow-hidden rounded-2xl border bg-white shadow-sm ${rarityCfg.borderClass}`}
+      className={`overflow-hidden rounded-xl border bg-surface shadow-card ${rarityCfg.borderClass}`}
     >
-      {/* Card Header */}
+      {/* Top Industrial Spec Header Bar */}
+      <div className="flex items-center justify-between bg-ink px-4 py-2.5 text-white">
+        <span className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-zinc-300">
+          PRTS // SPEC SHEET
+        </span>
+        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-wider text-white">
+          <span className={`h-1.5 w-1.5 rounded-full ${rarityCfg.dotClass}`} />
+          {rarityCfg.shortLabel}
+        </span>
+      </div>
+
+      {/* Illustration Studio Stage */}
       <div
-        className={`bg-gradient-to-br ${rarityCfg.glowClass} border-b border-slate-200 p-5 text-center`}
+        className={`bg-stage-grid border-b border-hairline bg-gradient-to-b ${rarityCfg.glowClass} p-5 text-center`}
       >
-        <div className="mx-auto flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white text-sm font-bold text-slate-700 shadow-sm">
+        <div className="relative mx-auto flex h-64 w-full items-center justify-center overflow-hidden rounded-lg border border-hairline bg-surface/80 p-3 backdrop-blur-sm">
           {coverImage ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               src={coverImage}
               alt={title}
-              className="h-12 w-12 object-contain"
+              className="h-full w-full object-contain drop-shadow-sm transition-transform duration-500 hover:scale-[1.04]"
             />
           ) : (
-            coverEmoji
+            <span className="font-mono text-2xl font-bold text-ink-muted">
+              {coverEmoji}
+            </span>
           )}
         </div>
-        <div className="mt-3 flex justify-center">
+
+        <div className="mt-4 flex justify-center">
           <span
-            className={`rounded-md border px-2.5 py-0.5 text-xs font-semibold ${rarityCfg.badgeClass}`}
+            className={`inline-flex items-center gap-1.5 rounded border px-2.5 py-0.5 font-mono text-[11px] font-semibold ${rarityCfg.badgeClass}`}
           >
+            <span className={`h-1.5 w-1.5 rounded-full ${rarityCfg.dotClass}`} />
             {rarityCfg.label}
           </span>
         </div>
-        <h2 className="mt-2 text-lg font-bold text-slate-900">{title}</h2>
-        {subtitle && <p className="mt-0.5 text-xs text-slate-500">{subtitle}</p>}
+        <h2 className="mt-2.5 text-lg font-bold tracking-[-0.02em] text-ink">
+          {title}
+        </h2>
+        {subtitle && (
+          <p className="mt-0.5 font-mono text-[11px] text-ink-muted">
+            {subtitle}
+          </p>
+        )}
       </div>
 
-      {/* Structured Infobox Key-Value Rows */}
-      <div className="divide-y divide-slate-100">
-        <div className="bg-slate-50 px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-          PRTS 档案基础数据
+      {/* Structured Key-Value Spec Table */}
+      <div className="divide-y divide-hairline">
+        <div className="flex items-center justify-between bg-canvas px-4 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
+          <span>PARAMETERS</span>
+          <span>VALUE</span>
         </div>
 
         {infobox.length > 0 ? (
           infobox.map((field, idx) => (
             <div
               key={`${field.key}-${idx}`}
-              className="grid grid-cols-12 items-start gap-2 px-4 py-2.5 text-xs"
+              className="grid grid-cols-12 items-start gap-2 px-4 py-2.5 text-xs transition hover:bg-canvas/50"
             >
-              <span className="col-span-5 font-medium text-slate-500">
+              <span className="col-span-5 font-medium text-ink-secondary">
                 {field.key}
               </span>
               <span
-                className={`col-span-7 text-right font-medium ${
+                className={`tabular-nums col-span-7 text-right ${
                   field.highlight
-                    ? "font-semibold text-accent-soft"
-                    : "text-slate-600"
+                    ? "font-semibold text-ink"
+                    : "font-medium text-ink-secondary"
                 }`}
               >
                 {field.value}
@@ -93,31 +115,33 @@ export function InfoboxCard({
             </div>
           ))
         ) : (
-          <div className="px-4 py-4 text-center text-xs text-slate-400">
-            暂未录入档案参数
+          <div className="px-4 py-5 text-center font-mono text-xs text-ink-muted">
+            NO PARAMETERS RECORDED
           </div>
         )}
       </div>
 
-      {/* Meta Footer */}
-      <div className="border-t border-slate-200 bg-slate-50 px-4 py-3 text-[11px] text-slate-500">
-        <div className="flex items-center justify-between py-0.5">
-          <span>所属板块</span>
+      {/* Telemetry Meta Footer */}
+      <div className="space-y-1 border-t border-hairline bg-canvas px-4 py-3 text-[11px] text-ink-secondary">
+        <div className="flex items-center justify-between">
+          <span className="text-ink-muted">所属板块</span>
           <Link
             href={`/codex?category=${categorySlug}`}
-            className="font-medium text-accent-soft hover:underline"
+            className="font-semibold text-ink underline decoration-hairline underline-offset-4 transition hover:decoration-ink"
           >
             {categoryName}
           </Link>
         </div>
-        <div className="flex items-center justify-between py-0.5">
-          <span>当前修订版本</span>
-          <span className="font-mono text-slate-700">v{currentRevNum}</span>
+        <div className="flex items-center justify-between">
+          <span className="text-ink-muted">修订版本</span>
+          <span className="tabular-nums font-mono font-medium text-ink">
+            REV.{String(currentRevNum).padStart(2, "0")}
+          </span>
         </div>
-        <div className="flex items-center justify-between py-0.5">
-          <span>累计调阅 / 更新</span>
-          <span>
-            {viewCount} 次 · {formattedDate}
+        <div className="flex items-center justify-between">
+          <span className="text-ink-muted">调阅 / 更新</span>
+          <span className="tabular-nums font-mono text-ink-secondary">
+            {viewCount} · {formattedDate}
           </span>
         </div>
       </div>

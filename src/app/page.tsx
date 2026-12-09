@@ -1,16 +1,16 @@
 import Link from "next/link";
 import {
   ArrowRight,
+  ArrowUpRight,
   BookOpen,
   Compass,
   Database,
   History,
   Layers,
   Map,
-  PlusCircle,
+  Plus,
   Search,
   Skull,
-  Sparkles,
   Swords,
   Users,
 } from "lucide-react";
@@ -26,7 +26,10 @@ import { ArticleCard } from "@/components/ArticleCard";
 
 export const dynamic = "force-dynamic";
 
-const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+const CATEGORY_ICONS: Record<
+  string,
+  React.ComponentType<{ className?: string }>
+> = {
   Users,
   Swords,
   Skull,
@@ -62,249 +65,353 @@ export default async function HomePage() {
     .map((s) => s.trim())
     .filter(Boolean);
 
-  return (
-    <div className="mx-auto max-w-7xl space-y-12 px-4 py-8 sm:px-6 lg:px-8">
-      {/* Hero Banner */}
-      <section className="relative overflow-hidden rounded-3xl border border-slate-200 bg-gradient-to-br from-slate-50 via-white to-accent/5 p-6 shadow-sm sm:p-10">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent/10 blur-3xl" />
+  const heroArt = featuredArticles.find((a) => a.coverImage);
 
-        <div className="relative grid gap-8 lg:grid-cols-12 lg:items-center">
-          <div className="lg:col-span-8">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-accent/25 bg-accent/10 px-3 py-1 text-xs font-medium text-accent-soft">
-                <Sparkles className="h-3.5 w-3.5" />
-                {siteConfig.gameVersion}
-              </span>
-              {genres.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-600"
-                >
-                  {tag}
-                </span>
-              ))}
+  const telemetryItems = [
+    {
+      index: "01",
+      label: "ARCHIVES",
+      zhLabel: "收录词条",
+      value: stats.articleCount,
+      icon: BookOpen,
+    },
+    {
+      index: "02",
+      label: "SECTORS",
+      zhLabel: "图鉴分类",
+      value: stats.categoryCount,
+      icon: Layers,
+    },
+    {
+      index: "03",
+      label: "SNAPSHOTS",
+      zhLabel: "修订快照",
+      value: stats.revisionCount,
+      icon: History,
+    },
+    {
+      index: "04",
+      label: "CURATORS",
+      zhLabel: "协作者",
+      value: stats.userCount,
+      icon: Users,
+    },
+  ];
+
+  return (
+    <div className="mx-auto max-w-7xl space-y-16 px-4 py-8 sm:px-6 lg:px-8">
+      {/* ================================================================
+          00 / IMMERSIVE DIGITAL ART × SWISS EDITORIAL MASTHEAD
+         ================================================================ */}
+      <section className="relative overflow-hidden rounded-2xl border border-zinc-800 bg-ink text-white shadow-2xl">
+        {/* Ambient Generative Light Field (Digital Art Backdrop) */}
+        <div className="bg-dark-grid pointer-events-none absolute inset-0 opacity-70" />
+        <div
+          className="animate-light-drift pointer-events-none absolute -left-24 -top-32 h-[420px] w-[420px] rounded-full blur-[110px]"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(56,189,248,0.28) 0%, rgba(99,102,241,0.14) 45%, transparent 72%)",
+          }}
+        />
+        <div
+          className="animate-light-drift-reverse pointer-events-none absolute -bottom-36 right-12 h-[460px] w-[460px] rounded-full blur-[120px]"
+          style={{
+            background:
+              "radial-gradient(circle, rgba(255,79,0,0.24) 0%, rgba(245,158,11,0.12) 48%, transparent 74%)",
+          }}
+        />
+
+        {/* Subtle Exhibition Artwork Silhouette Layer */}
+        {heroArt?.coverImage && (
+          <div className="pointer-events-none absolute -right-10 bottom-0 top-0 hidden w-[46%] overflow-hidden lg:block">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={heroArt.coverImage}
+              alt=""
+              aria-hidden="true"
+              className="h-full w-full scale-110 object-contain object-right opacity-[0.16] mix-blend-screen [mask-image:linear-gradient(to_left,black_30%,transparent_96%)]"
+            />
+          </div>
+        )}
+
+        {/* Top Swiss Telemetry Bar */}
+        <div className="relative flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-6 py-3.5 font-mono text-[10px] uppercase tracking-[0.2em] text-zinc-400 sm:px-10">
+          <div className="flex items-center gap-3">
+            <span className="inline-flex items-center gap-2 text-white">
+              <span className="h-1.5 w-1.5 rounded-full bg-signal shadow-[0_0_8px_#ff4f00]" />
+              PRTS // ARCHIVE SYSTEM
+            </span>
+            <span className="hidden text-zinc-600 sm:inline">/</span>
+            <span className="hidden text-zinc-400 sm:inline">
+              {siteConfig.gameVersion}
+            </span>
+          </div>
+          <div className="flex items-center gap-4">
+            <span className="hidden md:inline">GRID 12-COL · SWISS EDITION</span>
+            <span className="rounded border border-white/15 bg-white/5 px-2 py-0.5 text-zinc-200">
+              STATUS: ONLINE
+            </span>
+          </div>
+        </div>
+
+        {/* Main Asymmetric Swiss Grid */}
+        <div className="relative grid lg:grid-cols-12">
+          {/* Left Editorial Column (8 cols) */}
+          <div className="flex flex-col justify-between p-6 sm:p-10 lg:col-span-8 lg:border-r lg:border-white/10 lg:p-12">
+            <div>
+              {/* Genre Micro-tags */}
+              <div className="flex flex-wrap items-center gap-2">
+                {genres.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-sm border border-white/15 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-300 backdrop-blur-sm"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+
+              {/* Monumental Swiss Display Title */}
+              <h1 className="mt-6 text-4xl font-extrabold leading-[1.06] tracking-[-0.045em] text-white sm:text-5xl lg:text-6xl">
+                {siteConfig.gameName}
+              </h1>
+
+              <p className="mt-5 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-[15px]">
+                {siteConfig.gameDescription}
+              </p>
             </div>
 
-            <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
-              {siteConfig.gameName}
-            </h1>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-              {siteConfig.gameDescription}
-            </p>
+            {/* Command Search Bar + Actions */}
+            <div className="mt-10 space-y-5">
+              <form
+                action="/search"
+                method="GET"
+                className="flex max-w-xl flex-col gap-2.5 sm:flex-row"
+              >
+                <div className="relative flex-1">
+                  <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
+                  <input
+                    type="text"
+                    name="q"
+                    placeholder="检索干员面板、敌方抗性、关卡编号（如 1-7）或材料..."
+                    className="w-full rounded-lg border border-white/15 bg-white/[0.06] py-3 pl-11 pr-4 text-sm text-white placeholder-zinc-500 backdrop-blur-md outline-none transition focus:border-white/40 focus:bg-white/[0.1]"
+                  />
+                </div>
+                <button
+                  type="submit"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:bg-zinc-200"
+                >
+                  <span>立即检索</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+              </form>
 
-            {/* Quick Search Form */}
-            <form
-              action="/search"
-              method="GET"
-              className="mt-6 flex max-w-xl flex-col gap-2.5 sm:flex-row"
-            >
-              <div className="relative flex-1">
-                <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                <input
-                  type="text"
-                  name="q"
-                  placeholder="搜索干员面板、敌方抗性、关卡编号（如 1-7）或材料..."
-                  className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder-slate-400 shadow-sm outline-none transition focus:border-accent focus:ring-1 focus:ring-accent"
-                />
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  href="/codex"
+                  className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.05] px-4 py-2 text-xs font-medium text-zinc-200 backdrop-blur-sm transition hover:border-white/35 hover:bg-white/10 hover:text-white"
+                >
+                  <Database className="h-3.5 w-3.5 text-signal" />
+                  <span>进入图鉴数据库</span>
+                  <ArrowUpRight className="h-3.5 w-3.5 opacity-60" />
+                </Link>
+                <Link
+                  href={user ? "/wiki/new" : "/login?next=/wiki/new"}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 px-4 py-2 text-xs font-medium text-zinc-400 transition hover:border-white/25 hover:text-white"
+                >
+                  <Plus className="h-3.5 w-3.5" />
+                  <span>创建新词条</span>
+                </Link>
               </div>
-              <button
-                type="submit"
-                className="rounded-xl bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
-              >
-                立即检索
-              </button>
-            </form>
-
-            <div className="mt-5 flex flex-wrap items-center gap-3">
-              <Link
-                href="/codex"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 shadow-sm transition hover:border-accent/60 hover:text-accent-soft"
-              >
-                <Database className="h-3.5 w-3.5" />
-                进入图鉴数据库
-              </Link>
-              <Link
-                href={user ? "/wiki/new" : "/login?next=/wiki/new"}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-medium text-slate-700 transition hover:border-slate-300 hover:bg-white hover:text-slate-900"
-              >
-                <PlusCircle className="h-3.5 w-3.5" />
-                创建新词条
-              </Link>
             </div>
           </div>
 
-          {/* Stats Grid */}
-          <div className="grid grid-cols-2 gap-3 lg:col-span-4">
-            <div className="rounded-2xl border border-slate-200 bg-white/90 p-4 shadow-sm">
-              <div className="flex items-center gap-1.5 text-xs text-slate-500">
-                <BookOpen className="h-3.5 w-3.5 text-accent-soft" />
-                收录词条
-              </div>
-              <div className="mt-2 text-2xl font-bold text-slate-900">
-                {stats.articleCount}
-              </div>
-            </div>
-            <div className="rounded-2xl border border-slate-200 bg-white/90 p-4 shadow-sm">
-              <div className="flex items-center gap-1.5 text-xs text-slate-500">
-                <Layers className="h-3.5 w-3.5 text-accent-soft" />
-                图鉴分类
-              </div>
-              <div className="mt-2 text-2xl font-bold text-slate-900">
-                {stats.categoryCount}
-              </div>
-            </div>
-            <div className="rounded-2xl border border-slate-200 bg-white/90 p-4 shadow-sm">
-              <div className="flex items-center gap-1.5 text-xs text-slate-500">
-                <History className="h-3.5 w-3.5 text-accent-soft" />
-                修订快照
-              </div>
-              <div className="mt-2 text-2xl font-bold text-slate-900">
-                {stats.revisionCount}
-              </div>
-            </div>
-            <div className="rounded-2xl border border-slate-200 bg-white/90 p-4 shadow-sm">
-              <div className="flex items-center gap-1.5 text-xs text-slate-500">
-                <Users className="h-3.5 w-3.5 text-accent-soft" />
-                协作者
-              </div>
-              <div className="mt-2 text-2xl font-bold text-slate-900">
-                {stats.userCount}
-              </div>
-            </div>
+          {/* Right Precision Bento Telemetry Matrix (4 cols) */}
+          <div className="grid grid-cols-2 divide-x divide-y divide-white/10 border-t border-white/10 lg:col-span-4 lg:border-t-0">
+            {telemetryItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.index}
+                  className="group flex flex-col justify-between p-6 transition hover:bg-white/[0.03]"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[10px] tracking-[0.18em] text-zinc-500">
+                      {item.index} / {item.label}
+                    </span>
+                    <Icon className="h-3.5 w-3.5 text-zinc-500 transition group-hover:text-signal" />
+                  </div>
+                  <div className="mt-8">
+                    <div className="tabular-nums font-mono text-3xl font-bold tracking-[-0.04em] text-white sm:text-4xl">
+                      {String(item.value).padStart(2, "0")}
+                    </div>
+                    <div className="mt-1 text-xs text-zinc-400">
+                      {item.zhLabel}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Category Navigation Grid */}
+      {/* ================================================================
+          01 / SWISS ARCHITECTURAL CATEGORY INDEX
+         ================================================================ */}
       <section>
-        <div className="mb-4 flex items-center justify-between">
+        <div className="mb-6 flex flex-col justify-between gap-3 border-b border-hairline pb-4 sm:flex-row sm:items-end">
           <div>
-            <h2 className="text-lg font-bold text-slate-900">游戏数据导航</h2>
-            <p className="text-xs text-slate-500">
-              参考 PRTS Wiki 核心资料板块划分，每个板块内置专属档案属性字段
-            </p>
+            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-muted">
+              01 // TAXONOMY INDEX
+            </span>
+            <h2 className="mt-1 text-2xl font-bold tracking-[-0.03em] text-ink">
+              游戏数据导航
+            </h2>
           </div>
           <Link
             href="/codex"
-            className="inline-flex items-center gap-1 text-xs font-medium text-accent-soft transition hover:opacity-80"
+            className="inline-flex items-center gap-1.5 font-mono text-xs font-medium uppercase tracking-wider text-ink-secondary transition hover:text-ink"
           >
-            查看全部
+            <span>VIEW ALL SECTORS</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
-        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
-          {categories.map((cat) => {
+        <div className="grid overflow-hidden rounded-xl border border-hairline bg-hairline gap-px sm:grid-cols-2 lg:grid-cols-5">
+          {categories.map((cat, idx) => {
             const Icon = CATEGORY_ICONS[cat.icon] ?? BookOpen;
             return (
               <Link
                 key={cat.id}
                 href={`/codex?category=${cat.slug}`}
-                className="group rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-accent/50 hover:shadow-md"
+                className="group relative flex flex-col justify-between bg-surface p-5 transition-colors duration-200 hover:bg-ink hover:text-white"
               >
                 <div className="flex items-center justify-between">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-accent/20 bg-accent/10 text-accent-soft">
-                    <Icon className="h-4 w-4" />
+                  <span className="font-mono text-[10px] tracking-[0.16em] text-ink-muted transition group-hover:text-zinc-400">
+                    {String(idx + 1).padStart(2, "0")}
                   </span>
-                  <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">
+                  <span className="tabular-nums rounded border border-hairline bg-canvas px-1.5 py-0.5 font-mono text-[10px] font-medium text-ink-secondary transition group-hover:border-white/20 group-hover:bg-white/10 group-hover:text-zinc-200">
                     {cat._count.articles} 篇
                   </span>
                 </div>
-                <h3 className="mt-3 text-sm font-bold text-slate-900 transition group-hover:text-accent-soft">
-                  {cat.name}
-                </h3>
-                <p className="mt-1 line-clamp-2 text-xs text-slate-500">
-                  {cat.description || "浏览该分类下的全部百科词条"}
-                </p>
+
+                <div className="mt-7">
+                  <div className="mb-3 flex h-8 w-8 items-center justify-center rounded-md border border-hairline bg-canvas text-ink transition group-hover:border-white/15 group-hover:bg-signal group-hover:text-white">
+                    <Icon className="h-4 w-4" />
+                  </div>
+                  <h3 className="text-sm font-bold tracking-[-0.01em] text-ink transition group-hover:text-white">
+                    {cat.name}
+                  </h3>
+                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-ink-secondary transition group-hover:text-zinc-400">
+                    {cat.description || "浏览该分类下的全部百科词条"}
+                  </p>
+                </div>
               </Link>
             );
           })}
         </div>
       </section>
 
-      {/* Featured Entries */}
+      {/* ================================================================
+          02 / FEATURED ARCHIVE GALLERY
+         ================================================================ */}
       <section>
-        <div className="mb-4 flex items-center justify-between">
+        <div className="mb-6 flex flex-col justify-between gap-3 border-b border-hairline pb-4 sm:flex-row sm:items-end">
           <div>
-            <h2 className="text-lg font-bold text-slate-900">核心数据档案速览</h2>
-            <p className="text-xs text-slate-500">
-              预览干员面板、敌方抗性、作战关卡与物资模组的关键数值摘要
-            </p>
+            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-muted">
+              02 // CURATED EXHIBITION
+            </span>
+            <h2 className="mt-1 text-2xl font-bold tracking-[-0.03em] text-ink">
+              核心数据档案速览
+            </h2>
           </div>
           <Link
             href="/codex"
-            className="inline-flex items-center gap-1 text-xs font-medium text-accent-soft transition hover:opacity-80"
+            className="inline-flex items-center gap-1.5 font-mono text-xs font-medium uppercase tracking-wider text-ink-secondary transition hover:text-ink"
           >
-            全部图鉴
+            <span>EXPLORE CODEX</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {featuredArticles.map((article) => (
             <ArticleCard key={article.id} article={article} />
           ))}
         </div>
       </section>
 
-      {/* Recent Revision Activity */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div className="mb-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <History className="h-5 w-5 text-accent-soft" />
-            <div>
-              <h2 className="text-base font-bold text-slate-900">最近更改</h2>
-              <p className="text-xs text-slate-500">
-                同步记录每一次档案正文与数值面板的版本修订快照
-              </p>
-            </div>
+      {/* ================================================================
+          03 / REVISION LEDGER (SWISS EDITORIAL LOG)
+         ================================================================ */}
+      <section>
+        <div className="mb-6 flex flex-col justify-between gap-3 border-b border-hairline pb-4 sm:flex-row sm:items-end">
+          <div>
+            <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-muted">
+              03 // REVISION LEDGER
+            </span>
+            <h2 className="mt-1 text-2xl font-bold tracking-[-0.03em] text-ink">
+              最近更改
+            </h2>
           </div>
+          <span className="font-mono text-[11px] text-ink-muted">
+            REALTIME SNAPSHOT STREAM
+          </span>
         </div>
 
-        <div className="divide-y divide-slate-100">
-          {recentRevisions.map((rev) => (
-            <div
-              key={rev.id}
-              className="flex flex-col justify-between gap-2 py-3 sm:flex-row sm:items-center"
-            >
-              <div className="flex min-w-0 items-center gap-3">
-                <span
-                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white"
-                  style={{ backgroundColor: rev.editor.avatarColor }}
-                >
-                  {rev.editor.displayName.slice(0, 1).toUpperCase()}
-                </span>
-                <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2 text-sm">
-                    <Link
-                      href={`/wiki/${rev.article.slug}`}
-                      className="font-semibold text-slate-900 transition hover:text-accent-soft"
-                    >
-                      {rev.article.title}
-                    </Link>
-                    <Link
-                      href={`/wiki/${rev.article.slug}/history`}
-                      className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[11px] text-slate-600 transition hover:border-accent/50 hover:text-accent-soft"
-                    >
-                      v{rev.revisionNumber}
-                    </Link>
-                    {rev.isRollback && (
-                      <span className="rounded border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-[10px] text-amber-700">
-                        版本回滚
-                      </span>
-                    )}
+        <div className="overflow-hidden rounded-xl border border-hairline bg-surface shadow-card">
+          <div className="divide-y divide-hairline">
+            {recentRevisions.map((rev, idx) => (
+              <div
+                key={rev.id}
+                className="group flex flex-col justify-between gap-3 px-5 py-4 transition hover:bg-canvas/70 sm:flex-row sm:items-center"
+              >
+                <div className="flex min-w-0 items-center gap-4">
+                  <span className="hidden w-6 shrink-0 font-mono text-[11px] text-ink-muted sm:inline">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  <span
+                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md font-mono text-xs font-bold text-white"
+                    style={{ backgroundColor: rev.editor.avatarColor }}
+                  >
+                    {rev.editor.displayName.slice(0, 1).toUpperCase()}
+                  </span>
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2 text-sm">
+                      <Link
+                        href={`/wiki/${rev.article.slug}`}
+                        className="font-bold tracking-[-0.01em] text-ink transition group-hover:underline"
+                      >
+                        {rev.article.title}
+                      </Link>
+                      <Link
+                        href={`/wiki/${rev.article.slug}/history`}
+                        className="tabular-nums rounded border border-hairline bg-canvas px-1.5 py-0.5 font-mono text-[10px] font-medium text-ink-secondary transition hover:border-ink hover:text-ink"
+                      >
+                        REV.{String(rev.revisionNumber).padStart(2, "0")}
+                      </Link>
+                      {rev.isRollback && (
+                        <span className="rounded border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 font-mono text-[10px] font-medium text-amber-800">
+                          ROLLBACK
+                        </span>
+                      )}
+                    </div>
+                    <p className="mt-0.5 truncate text-xs text-ink-secondary">
+                      <span className="font-medium text-ink">
+                        {rev.editor.displayName}
+                      </span>{" "}
+                      — {rev.changeSummary}
+                    </p>
                   </div>
-                  <p className="mt-0.5 truncate text-xs text-slate-500">
-                    {rev.editor.displayName}：{rev.changeSummary}
-                  </p>
                 </div>
-              </div>
 
-              <span className="shrink-0 text-xs text-slate-400">
-                {formatDateTime(rev.createdAt)}
-              </span>
-            </div>
-          ))}
+                <span className="tabular-nums shrink-0 font-mono text-[11px] text-ink-muted">
+                  {formatDateTime(rev.createdAt)}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
     </div>

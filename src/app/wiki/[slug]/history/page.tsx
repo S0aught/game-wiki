@@ -60,26 +60,24 @@ export default async function ArticleHistoryPage({ params }: HistoryPageProps) {
   }));
 
   return (
-    <div className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6 lg:px-8">
-      <div className="flex flex-col justify-between gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-center">
+    <div className="mx-auto max-w-7xl space-y-6 px-4 py-10 sm:px-6 lg:px-8">
+      <div className="flex flex-col justify-between gap-4 border-b border-hairline pb-6 sm:flex-row sm:items-end">
         <div>
-          <div className="flex items-center gap-2 text-accent-soft">
-            <History className="h-4 w-4" />
-            <span className="text-xs font-semibold uppercase tracking-wider">
-              Revision History & Diff
-            </span>
+          <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-muted">
+            <History className="h-3.5 w-3.5 text-signal" />
+            <span>REVISION HISTORY &amp; DIFF</span>
           </div>
-          <h1 className="mt-1 text-2xl font-bold text-slate-900">
+          <h1 className="mt-1.5 text-2xl font-extrabold tracking-[-0.03em] text-ink sm:text-3xl">
             版本历史与修订对比：{article.title}
           </h1>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1.5 text-xs text-ink-secondary">
             支持对比任意两个历史版本的 Infobox 属性表与 Markdown 正文差异，并可一键无损回滚
           </p>
         </div>
 
         <Link
           href={`/wiki/${article.slug}`}
-          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 shadow-sm transition hover:border-slate-400 hover:text-slate-900"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-surface px-3.5 py-2 text-xs font-medium text-ink shadow-sm transition hover:border-ink"
         >
           <ChevronLeft className="h-4 w-4" />
           返回词条阅读页

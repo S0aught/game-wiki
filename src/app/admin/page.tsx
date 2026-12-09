@@ -49,18 +49,16 @@ export default async function AdminPage() {
   }));
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6">
-      <div>
-        <div className="flex items-center gap-2 text-accent-soft">
-          <Settings className="h-5 w-5" />
-          <span className="text-xs font-semibold uppercase tracking-wider">
-            PRTS Terminal Configuration
-          </span>
+    <div className="mx-auto max-w-5xl space-y-6 px-4 py-10 sm:px-6">
+      <div className="border-b border-hairline pb-5">
+        <div className="flex items-center gap-2 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-muted">
+          <Settings className="h-3.5 w-3.5 text-signal" />
+          <span>PRTS TERMINAL CONFIGURATION</span>
         </div>
-        <h1 className="mt-1 text-2xl font-bold text-slate-900">
+        <h1 className="mt-1.5 text-2xl font-extrabold tracking-[-0.03em] text-ink sm:text-3xl">
           终端后台配置与数据分类管理
         </h1>
-        <p className="mt-1 text-xs text-slate-500">
+        <p className="mt-1.5 text-xs text-ink-secondary">
           在线调整站点名称、客户端数据版本号、终端主题色以及各个图鉴分类的默认 Infobox 字段模板
         </p>
       </div>

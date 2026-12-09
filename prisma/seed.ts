@@ -296,7 +296,7 @@ async function main() {
         summary:
           "喀兰贸易公司董事长，谢拉格军阀，六星领主近卫干员。收录各阶段属性面板、双天赋、技能专精与精英化消耗。",
         rarity: "LEGENDARY",
-        coverImage: "/images/prts/guard.svg",
+        coverImage: "/images/entries/silverash.png",
         infobox: [
           { key: "职业 / 分支", value: "近卫 / 领主", highlight: true },
           { key: "英文代号 / 编号", value: "SilverAsh · JC01" },
@@ -339,7 +339,7 @@ async function main() {
         summary:
           "喀兰贸易公司董事长，六星领主近卫干员。收录各阶段属性面板、信赖潜能加成、双天赋参数及精英化专精材料消耗。",
         rarity: "LEGENDARY",
-        coverImage: "/images/prts/guard.svg",
+        coverImage: "/images/entries/silverash.png",
         infobox: [
           { key: "职业 / 分支", value: "近卫 / 领主", highlight: true },
           { key: "英文代号 / 编号", value: "SilverAsh · JC01" },
@@ -394,7 +394,7 @@ async function main() {
         summary:
           "喀兰贸易公司董事长，六星领主近卫干员。收录满级信赖属性面板、双天赋、三技能专精倍率、精英化材料及 LOR-X 模组关联数据。",
         rarity: "LEGENDARY",
-        coverImage: "/images/prts/guard.svg",
+        coverImage: "/images/entries/silverash.png",
         infobox: [
           { key: "职业 / 分支", value: "近卫 / 领主", highlight: true },
           { key: "英文代号 / 编号", value: "SilverAsh · JC01" },
@@ -462,7 +462,7 @@ async function main() {
         summary:
           "莱塔尼亚火山地质学者，六星中坚术师干员。收录满级法术面板、术师全局攻击光环及点燃/火山专精倍率。",
         rarity: "LEGENDARY",
-        coverImage: "/images/prts/caster.svg",
+        coverImage: "/images/entries/eyjafjalla.png",
         infobox: [
           { key: "职业 / 分支", value: "术师 / 中坚术师", highlight: true },
           { key: "英文代号 / 编号", value: "Eyjafjalla · LM04" },
@@ -487,7 +487,7 @@ async function main() {
         summary:
           "莱塔尼亚火山地质学者，六星中坚术师干员。收录满级法术面板、术师全局攻击光环及点燃/火山专精倍率。",
         rarity: "LEGENDARY",
-        coverImage: "/images/prts/caster.svg",
+        coverImage: "/images/entries/eyjafjalla.png",
         infobox: [
           { key: "职业 / 分支", value: "术师 / 中坚术师", highlight: true },
           { key: "英文代号 / 编号", value: "Eyjafjalla · LM04" },
@@ -547,7 +547,7 @@ async function main() {
         summary:
           "企鹅物流成员，六星速射手分支狙击干员。攻击间隔 1.0s，三技能「过载模式」专精三可进行 5 连射高频物理输出。",
         rarity: "LEGENDARY",
-        coverImage: "/images/prts/sniper.svg",
+        coverImage: "/images/entries/exusiai.png",
         infobox: [
           { key: "职业 / 分支", value: "狙击 / 速射手", highlight: true },
           { key: "英文代号 / 编号", value: "Exusiai · PL03" },
@@ -606,7 +606,7 @@ async function main() {
         summary:
           "前莱茵生命防卫科主任，六星守护者重装干员。兼具地面三阻挡、群体治疗技力回复与大范围法术易伤力场「钙质化」。",
         rarity: "LEGENDARY",
-        coverImage: "/images/prts/defender.svg",
+        coverImage: "/images/entries/saria.png",
         infobox: [
           { key: "职业 / 分支", value: "重装 / 守护者", highlight: true },
           { key: "英文代号 / 编号", value: "Saria · RL03" },
@@ -666,7 +666,7 @@ async function main() {
         summary:
           "罗德岛四星执旗手先锋干员。一技能「支援号令·β型」专精三初始 13 技力、消耗 22 技力，8 秒内回复 14 点部署费用。",
         rarity: "RARE",
-        coverImage: "/images/prts/vanguard.svg",
+        coverImage: "/images/entries/myrtle.png",
         infobox: [
           { key: "职业 / 分支", value: "先锋 / 执旗手", highlight: true },
           { key: "英文代号 / 编号", value: "Myrtle · RCX2" },
@@ -719,7 +719,7 @@ async function main() {
         summary:
           "整合运动最后的纯血温迪戈指挥官（编号 R6）。收录行军姿态（2100 防御 / 90 法抗）与毁灭姿态两阶段完整三维数值。",
         rarity: "LEGENDARY",
-        coverImage: "/images/prts/enemy-boss.svg",
+        coverImage: "/images/entries/patriot.png",
         infobox: [
           { key: "敌人编号 / 地位", value: "R6 · 领袖", highlight: true },
           { key: "种类 (种族)", value: "萨卡兹（温迪戈）" },
@@ -743,7 +743,7 @@ async function main() {
         summary:
           "整合运动温迪戈指挥官（编号 R6）。完整收录行军姿态（2100 防御 / 90 法抗）与毁灭姿态三维属性、四连击/投矛伤害系数及异常免疫。",
         rarity: "LEGENDARY",
-        coverImage: "/images/prts/enemy-boss.svg",
+        coverImage: "/images/entries/patriot.png",
         infobox: [
           { key: "敌人编号 / 地位", value: "R6 · 领袖", highlight: true },
           { key: "种类 (种族)", value: "萨卡兹（温迪戈）" },
@@ -792,7 +792,7 @@ async function main() {
         summary:
           "编号 SD 的重型近战精英敌人。耐久 10000、攻击 1000、防御 1000、法抗 0，每第 3 次攻击使目标晕眩 3.5 秒。",
         rarity: "EPIC",
-        coverImage: "/images/prts/enemy-normal.svg",
+        coverImage: "/images/entries/crusher.png",
         infobox: [
           { key: "敌人编号 / 地位", value: "SD · 精英", highlight: true },
           { key: "种类 (种族)", value: "无特殊分类" },
@@ -836,7 +836,7 @@ async function main() {
         summary:
           "编号 B1 的基础野生感染生物。生命 550、攻击 130、双抗均为 0、重量 0 级，广泛分布于 1-7 等主线早期关卡。",
         rarity: "COMMON",
-        coverImage: "/images/prts/enemy-normal.svg",
+        coverImage: "/images/entries/originium-slug.png",
         infobox: [
           { key: "敌人编号 / 地位", value: "B1 · 普通", highlight: true },
           { key: "种类 (种族)", value: "感染生物" },
@@ -881,7 +881,7 @@ async function main() {
         summary:
           "理智消耗仅 6 点的主线固定掉落关卡，每局稳定产出 1~2 个固源岩（单件期望约 4.82 理智）。收录场地参数、敌方编制与掉率表。",
         rarity: "MECHANIC",
-        coverImage: "/images/prts/stage.svg",
+        coverImage: "/images/entries/stage-1-7.png",
         infobox: [
           { key: "作战编号", value: "1-7", highlight: true },
           { key: "行动名称", value: "暴君" },
@@ -904,7 +904,7 @@ async function main() {
         summary:
           "理智消耗仅 6 点的主线固定掉落关卡，每局稳定产出 1~2 个固源岩（单件期望约 4.82 理智）。收录场地参数、敌方编制与掉率表。",
         rarity: "MECHANIC",
-        coverImage: "/images/prts/stage.svg",
+        coverImage: "/images/entries/stage-1-7.png",
         infobox: [
           { key: "作战编号", value: "1-7", highlight: true },
           { key: "行动名称", value: "暴君" },
@@ -960,7 +960,7 @@ async function main() {
         summary:
           "第七章苦难摇篮关底关卡，理智消耗 21，预置 3 枚干扰地雷，关底首领为 R6 爱国者（突袭模式下生命值提升至 58500）。",
         rarity: "MECHANIC",
-        coverImage: "/images/prts/stage.svg",
+        coverImage: "/images/entries/stage-7-18.png",
         infobox: [
           { key: "作战编号", value: "7-18", highlight: true },
           { key: "行动名称", value: "爱国者之死" },
@@ -1002,7 +1002,7 @@ async function main() {
         summary:
           "物资筹备「货物运送」最高难度关卡，消耗 36 理智三星通关固定产出 10,000 龙门币（折合 277.8 龙门币 / 理智）。",
         rarity: "MECHANIC",
-        coverImage: "/images/prts/stage.svg",
+        coverImage: "/images/entries/stage-ce-6.png",
         infobox: [
           { key: "作战编号", value: "CE-6", highlight: true },
           { key: "行动名称", value: "高空坠物" },
@@ -1044,7 +1044,7 @@ async function main() {
         summary:
           "自然界中不应存在的极致金属材料，用于六星干员精英阶段二晋升与高阶技能专精三，由三水锰矿、五水研磨石与 RMA70-24 加工合成。",
         rarity: "LEGENDARY",
-        coverImage: "/images/prts/material.svg",
+        coverImage: "/images/entries/d32-steel.png",
         infobox: [
           { key: "道具分类", value: "养成材料 (T5 罕见)", highlight: true },
           { key: "主要用途", value: "六星精英二 / 技能专精三", highlight: true },
@@ -1089,7 +1089,7 @@ async function main() {
         summary:
           "从地表开采出的岩石块，广泛用于合成固源岩组、提纯源岩及搓玉订单。全游戏理智效率最高刷取关卡为 1-7 暴君。",
         rarity: "COMMON",
-        coverImage: "/images/prts/material.svg",
+        coverImage: "/images/entries/orirock-cube.png",
         infobox: [
           { key: "道具分类", value: "养成材料 (T2 常规)", highlight: true },
           { key: "最优掉落关卡", value: "1-7 暴君 (4.82 理智/个)", highlight: true },
@@ -1130,7 +1130,7 @@ async function main() {
         summary:
           "干员银灰的 LOR-X 分支专属模组。解锁后移除远程攻击 80% 衰减，Stage 3 提供生命+230、攻击+65 并强化全队再部署缩减天赋。",
         rarity: "LEGENDARY",
-        coverImage: "/images/prts/module.svg",
+        coverImage: "/images/entries/module-lor-x-silverash.png",
         infobox: [
           { key: "模组编号", value: "LOR-X", highlight: true },
           { key: "适用干员", value: "银灰 (近卫 / 领主)", highlight: true },
