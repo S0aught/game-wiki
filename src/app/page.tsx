@@ -33,6 +33,8 @@ const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>
   Map,
   Compass,
   BookOpen,
+  Database,
+  Layers,
 };
 
 function formatDateTime(date: Date) {
@@ -101,7 +103,7 @@ export default async function HomePage() {
                 <input
                   type="text"
                   name="q"
-                  placeholder="搜索角色、武器、首领弱点或 Infobox 属性..."
+                  placeholder="搜索干员面板、敌方抗性、关卡编号（如 1-7）或材料..."
                   className="w-full rounded-xl border border-slate-700 bg-slate-950/90 py-2.5 pl-10 pr-4 text-sm text-white placeholder-slate-500 outline-none transition focus:border-accent focus:ring-1 focus:ring-accent"
                 />
               </div>
@@ -191,7 +193,7 @@ export default async function HomePage() {
           </Link>
         </div>
 
-        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
           {categories.map((cat) => {
             const Icon = CATEGORY_ICONS[cat.icon] ?? BookOpen;
             return (

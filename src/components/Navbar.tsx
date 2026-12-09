@@ -128,7 +128,7 @@ export function Navbar({ siteConfig, user }: NavbarProps) {
               }`}
             >
               <Settings className="h-4 w-4" />
-              游戏壳配置
+              终端配置
             </Link>
           )}
         </nav>
@@ -254,7 +254,7 @@ export function Navbar({ siteConfig, user }: NavbarProps) {
                 className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-amber-300 hover:bg-slate-800"
               >
                 <Settings className="h-4 w-4" />
-                游戏壳配置
+                终端配置
               </Link>
             )}
           </div>

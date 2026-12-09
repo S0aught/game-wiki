@@ -10,12 +10,12 @@ interface SearchPageProps {
 }
 
 const HOT_KEYWORDS = [
-  "零号观测者",
-  "秩序属性",
-  "星轨脉冲刃",
-  "自律机关",
-  "灰烬前哨站",
-  "破韧",
+  "银灰",
+  "艾雅法拉",
+  "桃金娘",
+  "爱国者",
+  "1-7",
+  "D32钢",
 ];
 
 export default async function SearchPage({ searchParams }: SearchPageProps) {

@@ -14,21 +14,21 @@ export interface SiteConfigDTO {
 
 const DEFAULT_SITE_CONFIG: SiteConfigDTO = {
   id: "default",
-  gameName: "待命名游戏 · Project Wiki",
-  wikiSubtitle: "通用可配置游戏图鉴与机制百科底座",
+  gameName: "明日方舟 · 罗德岛数据图鉴",
+  wikiSubtitle: "干员面板 · 敌方档案 · 作战关卡数据库",
   gameDescription:
-    "这是一个面向任意游戏品类的模块化全栈百科底座。当前展示词条为标准占位模板，确定具体游戏后可在后台一键替换站点信息与图鉴分类。",
-  gameVersion: "v0.1.0 模板占位版",
-  genreTags: "游戏待定, 图鉴数据库, 协作百科",
+    "聚焦《明日方舟》核心结构化数值的图鉴数据库，收录干员各阶段面板与技能专精参数、敌方单位抗性三维、作战关卡波次参数及养成材料合成掉落数据。",
+  gameVersion: "PRTS 数据终端 v2.4",
+  genreTags: "干员数据, 敌人档案, 关卡参数, 材料配方",
   announcement: "",
-  accentTheme: "indigo",
+  accentTheme: "cyan",
 };
 
 export function normalizeAccentTheme(val?: string | null): AccentThemeKey {
   if (val && val in ACCENT_THEMES) {
     return val as AccentThemeKey;
   }
-  return "indigo";
+  return "cyan";
 }
 
 export async function getSiteConfig(): Promise<SiteConfigDTO> {

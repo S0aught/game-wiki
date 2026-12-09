@@ -103,7 +103,7 @@ export function ArticleEditorForm({
   );
   const [content, setContent] = useState(
     initialData?.content ??
-      `## 词条概述\n\n在此编写该词条的背景定位或核心机制，可使用 [[示例角色 · 零号观测者]] 语法关联其他词条。\n\n## 核心数据与细节\n\n- 要点一\n- 要点二`
+      `## 基础面板数据\n\n在此录入干员各阶段属性、敌方三维抗性或关卡基础参数，可使用 [[银灰]] 或 [[D32钢]] 语法关联其他数据条目。\n\n## 详细参数表\n\n| 项目 | 数值 | 备注 |\n| :--- | :--- | :--- |\n| 示例字段 | 100 | 满级数值 |`
   );
   const [changeSummary, setChangeSummary] = useState(
     mode === "create" ? "创建新词条" : ""
@@ -244,7 +244,7 @@ export function ArticleEditorForm({
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="例如：示例角色 · 零号观测者"
+              placeholder="例如：银灰 或 7-18 爱国者之死"
               className="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-3.5 py-2 text-sm text-white outline-none focus:border-accent"
             />
           </div>
@@ -258,7 +258,7 @@ export function ArticleEditorForm({
                 type="text"
                 value={slug}
                 onChange={(e) => setSlug(e.target.value)}
-                placeholder="例如：zero-observer"
+                placeholder="例如：silverash"
                 className="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-3.5 py-2 text-sm text-white outline-none focus:border-accent"
               />
             </div>
@@ -271,7 +271,7 @@ export function ArticleEditorForm({
                 type="text"
                 value={subtitle}
                 onChange={(e) => setSubtitle(e.target.value)}
-                placeholder="例如：高周波单手剑 · 传说级武器"
+                placeholder="例如：六星近卫 · 领主分支"
                 className="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-3.5 py-2 text-sm text-white outline-none focus:border-accent"
               />
             </div>

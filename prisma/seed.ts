@@ -4,9 +4,9 @@ import { hashPassword } from "../src/lib/password";
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log("🌱 正在初始化通用游戏百科 Wiki 数据库...");
+  console.log("🌱 正在初始化《明日方舟 · 罗德岛数据图鉴》数据库...");
 
-  // 按外键依赖逆序清空旧数据，保证可重复执行幂等性
+  // 按外键依赖逆序清空旧数据
   await prisma.comment.deleteMany();
   await prisma.revision.deleteMany();
   await prisma.articleTag.deleteMany();
@@ -17,82 +17,66 @@ async function main() {
   await prisma.user.deleteMany();
   await prisma.siteConfig.deleteMany();
 
-  // 1. 站点「游戏壳」全局默认配置
+  // 1. 站点全局配置（明日方舟 PRTS 终端数据风格）
   await prisma.siteConfig.create({
     data: {
       id: "default",
-      gameName: "待命名游戏 · Project Wiki",
-      wikiSubtitle: "通用可配置游戏图鉴与机制百科底座",
+      gameName: "明日方舟 · 罗德岛数据图鉴",
+      wikiSubtitle: "干员面板 · 敌方档案 · 作战关卡数据库",
       gameDescription:
-        "这是一个面向任意游戏品类（RPG / 动作冒险 / 策略卡牌 / 独立肉鸽）的现代全栈 Wiki 引擎。当前词条均为「标准结构占位模板」，支持动态 Infobox 信息卡、多维图鉴检索、[[双向内链]] 与多版本历史对比回滚。",
-      gameVersion: "v0.1.0 模板占位版",
-      genreTags: "游戏待定, 结构化图鉴, 协作修订百科",
+        "聚焦《明日方舟》核心结构化数值的图鉴数据库，完整收录干员各阶段属性面板与技能专精参数、敌方单位抗性三维档案、主线作战关卡参数及高阶材料合成掉落表。",
+      gameVersion: "PRTS 终端数据 v2.4",
+      genreTags: "干员数据, 敌人档案, 关卡参数, 材料配方",
       announcement:
-        "提示：当前站点处于「具体游戏留空」演示状态。管理员登录后可在右上角【游戏壳配置】中一键修改游戏名称、主题色、公告及图鉴分类的默认 Infobox 字段模板。",
-      accentTheme: "indigo",
+        "PRTS 数据库提示：当前收录干员满级信赖/模组面板、敌方三维抗性评级（S~E）及主线关卡理智掉率数据。协作者可通过【历史版本】对比数值修订记录。",
+      accentTheme: "cyan",
     },
   });
 
-  // 2. 预置演示账号（管理员 + 百科协作者）
+  // 2. 预置演示账号
   const admin = await prisma.user.create({
     data: {
       username: "admin",
-      email: "admin@wiki.local",
-      displayName: "总编管理员",
+      email: "admin@prts.local",
+      displayName: "PRTS 终端管理员",
       passwordHash: hashPassword("admin123"),
       role: "ADMIN",
-      bio: "负责站点游戏壳配置、图鉴分类模板制定与词条版本维护。",
-      avatarColor: "#6366f1",
+      bio: "负责罗德岛终端数据库结构维护、分类字段模板制定与版本校对。",
+      avatarColor: "#06b6d4",
     },
   });
 
   const editor = await prisma.user.create({
     data: {
       username: "curator",
-      email: "curator@wiki.local",
-      displayName: "图鉴协作者",
+      email: "curator@prts.local",
+      displayName: "人事部数据员",
       passwordHash: hashPassword("editor123"),
       role: "EDITOR",
-      bio: "专注数值实测、Boss 机制拆解与装备词条校对。",
-      avatarColor: "#10b981",
+      bio: "负责干员专精倍率核查、敌方抗性拆包校对与关卡掉落样本录入。",
+      avatarColor: "#f59e0b",
     },
   });
 
-  // 3. 五大通用游戏百科分类及各自默认 Infobox 属性模板
-  const catCharacters = await prisma.category.create({
+  // 3. 四大《明日方舟》纯数据图鉴分类及各自默认 Infobox 字段模板
+  const catOperators = await prisma.category.create({
     data: {
-      slug: "characters",
-      name: "角色 / 单位图鉴",
-      description: "可操控角色、职业分支或核心作战单位的数值面板与技能解析",
+      slug: "operators",
+      name: "干员数据",
+      description: "干员职业分支、精英化面板白值、信赖加成、天赋潜能与技能专精数值",
       icon: "Users",
       sortOrder: 1,
       infoboxTemplate: JSON.stringify([
-        { key: "战斗定位", defaultValue: "近战输出", highlight: true },
-        { key: "所属阵营", defaultValue: "待定阵营" },
-        { key: "属性体系", defaultValue: "秩序属性", highlight: true },
-        { key: "上手难度", defaultValue: "★★☆☆☆" },
-        { key: "基础生命值", defaultValue: "1,200 (Lv.1) → 8,450 (满级)" },
-        { key: "基础攻击力", defaultValue: "145 (Lv.1) → 920 (满级)" },
-        { key: "解锁/获取方式", defaultValue: "序章主线解锁" },
-      ]),
-    },
-  });
-
-  const catEquipment = await prisma.category.create({
-    data: {
-      slug: "equipment",
-      name: "武器 / 装备图鉴",
-      description: "武器、防具、饰品模组的基础白值、被动特效与合成掉落途径",
-      icon: "Swords",
-      sortOrder: 2,
-      infoboxTemplate: JSON.stringify([
-        { key: "装备部位", defaultValue: "主手武器", highlight: true },
-        { key: "适配定位", defaultValue: "通用 / 近战" },
-        { key: "基础白值", defaultValue: "攻击力 +48 ~ +360", highlight: true },
-        { key: "副属性加成", defaultValue: "暴击率 +18.5%" },
-        { key: "核心特效", defaultValue: "触发共鸣时提升 24% 破韧效率" },
-        { key: "强化上限", defaultValue: "+10 阶" },
-        { key: "获取途径", defaultValue: "工坊锻造 / 首领掉落" },
+        { key: "职业 / 分支", defaultValue: "近卫 · 领主", highlight: true },
+        { key: "所属势力", defaultValue: "罗德岛" },
+        { key: "部署位 / 标签", defaultValue: "近战位 · 输出" },
+        { key: "部署费用", defaultValue: "18 → 20 (精英二)", highlight: true },
+        { key: "再部署 / 阻挡数", defaultValue: "70s / 阻挡 2" },
+        { key: "攻击间隔", defaultValue: "1.3s" },
+        { key: "精二满级生命", defaultValue: "2560" },
+        { key: "精二满级攻击", defaultValue: "713 (+50 信赖)" },
+        { key: "精二满级防御", defaultValue: "397 (+45 信赖)" },
+        { key: "法术抗性", defaultValue: "10" },
       ]),
     },
   });
@@ -100,73 +84,86 @@ async function main() {
   const catEnemies = await prisma.category.create({
     data: {
       slug: "enemies",
-      name: "敌怪 / 首领图鉴",
-      description: "精英敌怪与区域 Boss 的抗性弱点、阶段招式拆解及战利品表",
+      name: "敌人数据",
+      description: "敌方作战单位编号、耐久/攻击/防御/法抗三维数值、重量等级与特性参数",
       icon: "Skull",
+      sortOrder: 2,
+      infoboxTemplate: JSON.stringify([
+        { key: "敌人编号 / 级别", defaultValue: "R6 · 领袖", highlight: true },
+        { key: "所属势力 / 种族", defaultValue: "整合运动 / 萨卡兹" },
+        { key: "攻击方式", defaultValue: "近战物理", highlight: true },
+        { key: "耐久 (生命值)", defaultValue: "45000 (S)" },
+        { key: "攻击力", defaultValue: "1600 (S)" },
+        { key: "防御力", defaultValue: "500 (基础) / 2100 (光环)" },
+        { key: "法术抗性", defaultValue: "45 (基础) / 90 (光环)" },
+        { key: "攻击间隔 / 移速", defaultValue: "4.0s / 0.5" },
+        { key: "重量 / 目标扣除", defaultValue: "7 级 / 扣除 2 生命" },
+      ]),
+    },
+  });
+
+  const catStages = await prisma.category.create({
+    data: {
+      slug: "stages",
+      name: "关卡数据",
+      description: "主线与活动作战关卡理智消耗、部署上限、初始费用、敌方总数及掉落概率表",
+      icon: "Map",
       sortOrder: 3,
       infoboxTemplate: JSON.stringify([
-        { key: "威胁评级", defaultValue: "区域首领 (Boss)", highlight: true },
-        { key: "出没区域", defaultValue: "第一区域 · 灰烬前哨站" },
-        { key: "弱点属性", defaultValue: "秩序属性 / 元素共鸣", highlight: true },
-        { key: "高抗性项", defaultValue: "物理抗性 40%" },
-        { key: "阶段划分", defaultValue: "双阶段（50% 生命值转阶段）" },
-        { key: "核心掉落物", defaultValue: "高纯度机芯、首领专属锻造图谱" },
+        { key: "关卡编号", defaultValue: "1-7", highlight: true },
+        { key: "所属章节", defaultValue: "第一章 · 黑暗时代·下" },
+        { key: "推荐平均等级", defaultValue: "普通 Lv.12" },
+        { key: "理智消耗", defaultValue: "6 理智", highlight: true },
+        { key: "部署上限 / 目标生命", defaultValue: "8 人 / 3 点生命" },
+        { key: "初始费用 / 上限", defaultValue: "10 / 99" },
+        { key: "敌方单位总数", defaultValue: "57" },
+        { key: "核心常规掉落", defaultValue: "固源岩 (固定掉落)" },
       ]),
     },
   });
 
-  const catWorld = await prisma.category.create({
+  const catMaterials = await prisma.category.create({
     data: {
-      slug: "world",
-      name: "世界 / 地图区域",
-      description: "章节关卡、据点设施、环境交互机制与全收集要素指引",
-      icon: "Map",
+      slug: "materials",
+      name: "材料与模组数据",
+      description: "精英化与专精养成材料的物品编号、加工站合成配方、心情消耗及需求干员",
+      icon: "Layers",
       sortOrder: 4,
       infoboxTemplate: JSON.stringify([
-        { key: "所属章节", defaultValue: "第一章 · 序幕探索", highlight: true },
-        { key: "推荐等级", defaultValue: "Lv.1 ~ Lv.15", highlight: true },
-        { key: "环境机制", defaultValue: "电磁尘暴（周期性降低视野）" },
-        { key: "传送锚点数", defaultValue: "5 处" },
-        { key: "驻守首领", defaultValue: "区域首领 · 自律机关阿尔法" },
-        { key: "特产采集物", defaultValue: "星铁矿簇、旧世芯片" },
+        { key: "物品分类", defaultValue: "5级养成材料", highlight: true },
+        { key: "物品档案编号", defaultValue: "MTL-SL-DS" },
+        { key: "主要用途", defaultValue: "六星精二 / 技能专精三", highlight: true },
+        { key: "加工站配方", defaultValue: "三水锰矿×1 + 五水研磨石×1 + RMA70-24×1" },
+        { key: "合成龙门币消耗", defaultValue: "400 龙门币" },
+        { key: "基建心情消耗", defaultValue: "8 点心情" },
       ]),
     },
   });
 
-  const catMechanics = await prisma.category.create({
-    data: {
-      slug: "mechanics",
-      name: "机制 / 攻略指南",
-      description: "战斗底层乘区公式、资源规划路线、开荒指南与百科编辑规范",
-      icon: "Compass",
-      sortOrder: 5,
-      infoboxTemplate: JSON.stringify([
-        { key: "系统分类", defaultValue: "核心战斗机制", highlight: true },
-        { key: "适用阶段", defaultValue: "全时期通用" },
-        { key: "解锁条件", defaultValue: "完成新手教学关卡" },
-        { key: "关联属性", defaultValue: "破韧值 / 属性精通" },
-        { key: "适用版本", defaultValue: "v0.1.0+" },
-      ]),
-    },
-  });
-
-  // 4. 多维筛选标签（按四个维度分组）
+  // 4. 多维筛选标签（按明日方舟数据维度分组）
   const tagDefs = [
-    { name: "近战输出", slug: "melee-dps", group: "战斗定位" },
-    { name: "远程爆发", slug: "ranged-burst", group: "战斗定位" },
-    { name: "战术支援", slug: "tactical-support", group: "战斗定位" },
-    { name: "生存防护", slug: "defense-tank", group: "战斗定位" },
-    { name: "秩序属性", slug: "order-affinity", group: "属性体系" },
-    { name: "虚空属性", slug: "void-affinity", group: "属性体系" },
-    { name: "元素共鸣", slug: "elemental-resonance", group: "属性体系" },
-    { name: "物理破甲", slug: "physical-pierce", group: "属性体系" },
-    { name: "主线解锁", slug: "story-unlock", group: "获取途径" },
-    { name: "首领掉落", slug: "boss-drop", group: "获取途径" },
-    { name: "探索收集", slug: "exploration-loot", group: "获取途径" },
-    { name: "工坊锻造", slug: "workshop-craft", group: "获取途径" },
-    { name: "占位模板", slug: "template-entry", group: "内容标签" },
-    { name: "开荒推荐", slug: "beginner-friendly", group: "内容标签" },
-    { name: "高难首领", slug: "endgame-boss", group: "内容标签" },
+    // 维度一：职业与档案类别
+    { name: "近卫干员", slug: "class-guard", group: "档案类别" },
+    { name: "术师干员", slug: "class-caster", group: "档案类别" },
+    { name: "先锋干员", slug: "class-vanguard", group: "档案类别" },
+    { name: "领袖敌人", slug: "enemy-boss", group: "档案类别" },
+    { name: "精英敌人", slug: "enemy-elite", group: "档案类别" },
+    { name: "主线关卡", slug: "mainline-stage", group: "档案类别" },
+    // 维度二：位置与伤害类型
+    { name: "近战位", slug: "pos-melee", group: "位置与伤害" },
+    { name: "高台位", slug: "pos-ranged", group: "位置与伤害" },
+    { name: "物理伤害", slug: "dmg-physical", group: "位置与伤害" },
+    { name: "法术伤害", slug: "dmg-arts", group: "位置与伤害" },
+    // 维度三：所属阵营/势力
+    { name: "罗德岛", slug: "faction-rhodes", group: "所属势力" },
+    { name: "喀兰贸易", slug: "faction-karlan", group: "所属势力" },
+    { name: "莱茵生命", slug: "faction-rhine", group: "所属势力" },
+    { name: "整合运动", slug: "faction-reunion", group: "所属势力" },
+    // 维度四：数据检索标签
+    { name: "反隐数据", slug: "trait-anti-stealth", group: "数据特性" },
+    { name: "费用回复", slug: "trait-dp-recovery", group: "数据特性" },
+    { name: "高双抗", slug: "trait-high-res", group: "数据特性" },
+    { name: "固源岩系", slug: "drop-orirock", group: "数据特性" },
   ];
 
   const tagMap: Record<string, string> = {};
@@ -175,13 +172,12 @@ async function main() {
     tagMap[t.slug] = created.id;
   }
 
-  // 辅助方法：创建带完整历史版本演进快照的词条
+  // 辅助函数：写入词条及其历史修订版本快照
   async function seedArticleWithHistory(params: {
     slug: string;
     categoryId: string;
     authorId: string;
     isFeatured?: boolean;
-    isPlaceholder?: boolean;
     viewCount: number;
     tagSlugs: string[];
     revisions: Array<{
@@ -217,7 +213,7 @@ async function main() {
         infoboxData: JSON.stringify(latest.infobox),
         status: "PUBLISHED",
         isFeatured: Boolean(params.isFeatured),
-        isPlaceholder: params.isPlaceholder ?? true,
+        isPlaceholder: false,
         viewCount: params.viewCount,
         currentRevNum: params.revisions.length,
         categoryId: params.categoryId,
@@ -257,712 +253,760 @@ async function main() {
     return article;
   }
 
-  // 词条 1：主角型近战单位模板（预置 3 个修订版本以供对比演示）
-  const zeroArticle = await seedArticleWithHistory({
-    slug: "zero-observer",
-    categoryId: catCharacters.id,
+  // 1. 干员数据：银灰（预置 3 个历史版本用于演示版本对比与回滚）
+  const silverAsh = await seedArticleWithHistory({
+    slug: "silverash",
+    categoryId: catOperators.id,
     authorId: admin.id,
     isFeatured: true,
-    isPlaceholder: true,
-    viewCount: 342,
+    viewCount: 628,
     tagSlugs: [
-      "melee-dps",
-      "order-affinity",
-      "story-unlock",
-      "template-entry",
-      "beginner-friendly",
+      "class-guard",
+      "pos-melee",
+      "dmg-physical",
+      "faction-karlan",
+      "trait-anti-stealth",
     ],
     revisions: [
       {
         editorId: admin.id,
-        changeSummary: "初始化「角色图鉴」标准占位词条框架",
-        title: "示例角色 · 零号观测者",
-        subtitle: "「最初的醒觉者 · 占位主角模板」",
+        changeSummary: "录入银灰精二满级基础面板与三技能数值",
+        title: "银灰",
+        subtitle: "SilverAsh · 六星近卫（领主分支）",
         summary:
-          "主角型近战均衡单位模板，演示角色面板属性、技能倍率表与装备推荐的标准排版。",
-        rarity: "EPIC",
-        coverEmoji: "⚔️",
+          "喀兰贸易董事长，六星近卫·领主分支干员。收录各精英阶段面板属性、天赋反隐参数与技能专精倍率。",
+        rarity: "LEGENDARY",
+        coverEmoji: "🦅",
         infobox: [
-          { key: "战斗定位", value: "近战均衡输出", highlight: true },
-          { key: "所属阵营", value: "边境观测局（占位阵营）" },
-          { key: "属性体系", value: "秩序属性", highlight: true },
-          { key: "上手难度", value: "★★☆☆☆" },
-          { key: "基础生命值", value: "1,150 → 8,100" },
-          { key: "基础攻击力", value: "130 → 860" },
-          { key: "解锁/获取方式", value: "序章自动加入" },
+          { key: "职业 / 分支", value: "近卫 · 领主", highlight: true },
+          { key: "干员编号", value: "JC01 · 喀兰贸易" },
+          { key: "部署位 / 标签", value: "近战位 · 输出 / 支援" },
+          { key: "部署费用", value: "18 → 20 (精英二)", highlight: true },
+          { key: "再部署 / 阻挡数", value: "70s / 阻挡 2" },
+          { key: "攻击间隔", value: "1.3s" },
+          { key: "精二满级生命", value: "2560" },
+          { key: "精二满级攻击", value: "713" },
+          { key: "精二满级防御", value: "397" },
+          { key: "法术抗性", value: "10" },
         ],
-        tagNames: ["近战输出", "秩序属性", "主线解锁", "占位模板"],
-        minutesAgo: 2800,
-        content: `## 角色定位概述
+        tagNames: ["近卫干员", "近战位", "物理伤害", "喀兰贸易"],
+        minutesAgo: 2600,
+        content: `## 分支特性
 
-**零号观测者**是本百科预置的「角色类词条」标准模板。确定具体游戏后，你可以将此词条替换为游戏中的核心主角或招牌职业。
+可以进行远程攻击，但此时攻击力降低至 **80%**。
 
-在当前模板设定中，该单位擅长高速连段与稳态削韧，适合在 [[第一区域 · 灰烬前哨站]] 的前期开荒战斗中担任主力。
+## 各阶段基础属性面板
 
-## 核心技能模组
+| 属性项目 | 初始 (Lv.1) | 初始满级 (Lv.50) | 精英一满级 (Lv.80) | 精英二满级 (Lv.90) |
+| :--- | :--- | :--- | :--- | :--- |
+| 生命上限 | 1106 | 1480 | 1922 | **2560** |
+| 攻击力 | 297 | 425 | 556 | **713** |
+| 防御力 | 189 | 263 | 334 | **397** |
+| 法术抗性 | 5 | 5 | 10 | **10** |
 
-| 技能槽位 | 技能名称 | 冷却/消耗 | 倍率与机制说明 |
-| :--- | :--- | :--- | :--- |
-| 普通攻击 | 四段式基准斩击 | 无消耗 | 造成四段总计 **240%** 攻击力的物理/秩序混合伤害 |
-| 战技 (E) | 相位突刺 | 8 秒 | 向前突进并穿透目标，造成 **310%** 倍率伤害并回复 15 点能量 |
-| 终结技 (Q) | 观测坍缩领域 | 80 能量 | 展开持续 10 秒的增益力场，全队暴击伤害提升 **25%** |
+## 技能专精数值（核心技能：真银斩）
 
-## 配装与养成建议
-
-- **毕业武器槽**：优先搭配 [[制式武装 · 星轨脉冲刃]]。
-- **防具推荐**：过渡期可使用 [[防具模组 · 守望者战术披风]] 提升容错率。`,
+| 技能等级 | 初始技力 | 技力消耗 | 持续时间 | 技能效果参数 |
+| :--- | :--- | :--- | :--- | :--- |
+| 等级 7 | 65 | 90 | 24 秒 | 防御力 -70%，攻击力 **+155%**，攻击范围扩大，同时攻击至多 **5** 个目标 |
+| 专精一 | 68 | 90 | 26 秒 | 防御力 -70%，攻击力 **+170%**，同时攻击至多 **5** 个目标 |
+| 专精二 | 71 | 90 | 28 秒 | 防御力 -70%，攻击力 **+185%**，同时攻击至多 **5** 个目标 |
+| 专精三 | 75 | 90 | 30 秒 | 防御力 -70%，攻击力 **+200%**，同时攻击至多 **6** 个目标 |`,
       },
       {
         editorId: editor.id,
-        changeSummary: "实测满级白值上调，补充破韧机制内链与连招技巧",
-        title: "示例角色 · 零号观测者",
-        subtitle: "「最初的醒觉者 · 占位主角模板」",
+        changeSummary: "补充 100% 信赖加成面板、双天赋数值及精英化材料表",
+        title: "银灰",
+        subtitle: "SilverAsh · 六星近卫（领主分支）",
         summary:
-          "主角型近战高速破韧单位模板，演示角色面板属性、技能倍率表、连招循环与装备搭配的标准 Wiki 排版。",
+          "喀兰贸易董事长，六星近卫·领主分支干员。收录各阶段白值与满信赖面板、天赋参数、专精倍率及精英化材料需求。",
         rarity: "LEGENDARY",
-        coverEmoji: "⚔️",
+        coverEmoji: "🦅",
         infobox: [
-          { key: "战斗定位", value: "近战输出 / 高速破韧", highlight: true },
-          { key: "所属阵营", value: "边境观测局（占位阵营）" },
-          { key: "属性体系", value: "秩序属性", highlight: true },
-          { key: "上手难度", value: "★★☆☆☆" },
-          { key: "基础生命值", value: "1,220 (Lv.1) → 8,650 (满级)" },
-          { key: "基础攻击力", value: "148 (Lv.1) → 945 (满级)" },
-          { key: "专属武器", value: "制式武装 · 星轨脉冲刃" },
-          { key: "解锁/获取方式", value: "序章主线自动加入" },
+          { key: "职业 / 分支", value: "近卫 · 领主", highlight: true },
+          { key: "干员编号", value: "JC01 · 喀兰贸易" },
+          { key: "部署位 / 标签", value: "近战位 · 输出 / 支援" },
+          { key: "部署费用", value: "18 → 20 (满潜 18)", highlight: true },
+          { key: "再部署 / 阻挡数", value: "70s / 阻挡 2" },
+          { key: "攻击间隔", value: "1.3s" },
+          { key: "精二满级生命", value: "2560" },
+          { key: "精二满级攻击", value: "713 (+50 信赖 = 763)" },
+          { key: "精二满级防御", value: "397 (+45 信赖 = 442)" },
+          { key: "法术抗性", value: "10" },
         ],
-        tagNames: [
-          "近战输出",
-          "秩序属性",
-          "主线解锁",
-          "占位模板",
-          "开荒推荐",
-        ],
-        minutesAgo: 960,
-        content: `## 角色定位概述
+        tagNames: ["近卫干员", "近战位", "物理伤害", "喀兰贸易", "反隐数据"],
+        minutesAgo: 1100,
+        content: `## 分支特性
 
-**零号观测者**是本百科预置的「角色类词条」标准模板。确定具体游戏后，你可以将此词条替换为游戏中的核心主角、干员或英雄职业。
+可以进行远程攻击，但此时攻击力降低至 **80%**。
 
-在当前模板设定中，该单位兼具优秀的机动性与削韧效率，能够高频触发 [[核心机制 · 属性共鸣与破韧系统]]，在 [[第一区域 · 灰烬前哨站]] 开荒及攻略 [[区域首领 · 自律机关阿尔法]] 时表现尤为突出。
+## 各阶段基础属性面板
 
-## 核心技能模组
+| 属性项目 | 初始 (Lv.1) | 初始满级 (Lv.50) | 精英一满级 (Lv.80) | 精英二满级 (Lv.90) | 满信赖加成 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 生命上限 | 1106 | 1480 | 1922 | **2560** | +0 |
+| 攻击力 | 297 | 425 | 556 | **713** | **+50** |
+| 防御力 | 189 | 263 | 334 | **397** | **+45** |
+| 法术抗性 | 5 | 5 | 10 | **10** | +0 |
 
-| 技能槽位 | 技能名称 | 冷却/消耗 | 倍率与机制说明 |
-| :--- | :--- | :--- | :--- |
-| 普通攻击 | 四段式基准斩击 | 无消耗 | 造成四段总计 **265%** 攻击力的秩序伤害，第四段附带高额削韧 |
-| 战技 (E) | 相位突刺 | 7 秒 | 向前瞬身突进，造成 **340%** 倍率伤害；成功闪避帧释放可重置冷却 |
-| 终结技 (Q) | 观测坍缩领域 | 75 能量 | 展开持续 12 秒的力场，全队暴击伤害提升 **30%** 且破韧效率提高 20% |
+## 天赋数据
 
-## 实战输出手法
+- **第一天赋 · 领袖**（精英二 / 潜能 5）：攻击力 **+10% (+12%)**，编入队伍时所有干员的再部署时间 **-10% (-12%)**。
+- **第二天赋 · 鹰眼视觉**（精英二解锁）：攻击范围内敌人的**隐匿效果失效**。
 
-1. **起手攒能**：利用「战技 (E) → 普攻四段」快速叠满首层秩序印记。
-2. **首领破盾爆发**：由支援位 [[示例角色 · 战术信使艾可]] 先手挂上易伤标记，切换零号观测者开启终结技打满失衡窗口。
+## 技能专精数值（三技能：真银斩 · 自动回复/手动触发）
 
-## 配装与养成建议
+| 技能等级 | 初始技力 | 技力消耗 | 持续时间 | 技能效果参数 |
+| :--- | :--- | :--- | :--- | :--- |
+| 等级 7 | 65 | 90 | 24 秒 | 防御力 -70%，攻击力 **+155%**，同时攻击至多 **5** 个目标（视作近战攻击） |
+| 专精一 | 68 | 90 | 26 秒 | 防御力 -70%，攻击力 **+170%**，同时攻击至多 **5** 个目标 |
+| 专精二 | 71 | 90 | 28 秒 | 防御力 -70%，攻击力 **+185%**，同时攻击至多 **5** 个目标 |
+| 专精三 | 75 | 90 | 30 秒 | 防御力 -70%，攻击力 **+200%**，同时攻击至多 **6** 个目标 |
 
-- **毕业武器槽**：优先搭配 [[制式武装 · 星轨脉冲刃]]，完美契合战技触发条件。
-- **防具推荐**：开荒期推荐穿戴 [[防具模组 · 守望者战术披风]] 降低高压首领战损耗。`,
+## 精英化与专精材料消耗
+
+- **精英化阶段二**：龙门币 × 180,000、近卫双芯片 × 4、[[D32钢]] × 4、提纯源岩 × 6
+- **三技能专精三**：技巧概要·卷3 × 15、[[D32钢]] × 6、白马醇 × 5`,
       },
       {
         editorId: admin.id,
-        changeSummary: "新增突破潜能节点说明与模板替换指引",
-        title: "示例角色 · 零号观测者",
-        subtitle: "「最初的醒觉者 · 占位主角模板」",
+        changeSummary: "新增 X 模组「雪境猎手徽记」三级白值与特性强化数据",
+        title: "银灰",
+        subtitle: "SilverAsh · 六星近卫（领主分支）",
         summary:
-          "主角型近战高速破韧单位模板，完整展示动态 Infobox 面板、技能倍率表格、双向内链与多版本修订历史。",
+          "喀兰贸易董事长，六星近卫·领主分支干员。完整收录各阶段属性面板、双天赋、三技能全等级参数、X模组数值及高阶材料消耗。",
         rarity: "LEGENDARY",
-        coverEmoji: "⚔️",
+        coverEmoji: "🦅",
         infobox: [
-          { key: "战斗定位", value: "近战输出 / 高速破韧", highlight: true },
-          { key: "所属阵营", value: "边境观测局（占位阵营）" },
-          { key: "属性体系", value: "秩序属性", highlight: true },
-          { key: "上手难度", value: "★★☆☆☆" },
-          { key: "基础生命值", value: "1,220 (Lv.1) → 8,650 (满级)" },
-          { key: "基础攻击力", value: "148 (Lv.1) → 945 (满级)" },
-          { key: "专属武器", value: "制式武装 · 星轨脉冲刃" },
-          { key: "解锁/获取方式", value: "序章主线自动加入" },
+          { key: "职业 / 分支", value: "近卫 · 领主", highlight: true },
+          { key: "干员编号", value: "JC01 · 喀兰贸易" },
+          { key: "部署位 / 标签", value: "近战位 · 输出 / 支援" },
+          { key: "部署费用", value: "18 → 20 (满潜 18)", highlight: true },
+          { key: "再部署 / 阻挡数", value: "70s / 阻挡 2" },
+          { key: "攻击间隔", value: "1.3s" },
+          { key: "精二满级生命", value: "2560 (+230 模组)" },
+          { key: "精二满级攻击", value: "713 (+50 信赖 / +65 模组)" },
+          { key: "精二满级防御", value: "397 (+45 信赖)" },
+          { key: "法术抗性", value: "10" },
         ],
-        tagNames: [
-          "近战输出",
-          "秩序属性",
-          "主线解锁",
-          "占位模板",
-          "开荒推荐",
-        ],
+        tagNames: ["近卫干员", "近战位", "物理伤害", "喀兰贸易", "反隐数据"],
         minutesAgo: 180,
-        content: `> **模板说明**：本词条用于演示游戏 Wiki 中「角色/干员/英雄」类词条的完整信息结构。你可以点击右上角 **【历史版本】** 对比三次修订的 Infobox 属性与正文差异。
+        content: `> **数据版本说明**：包含精英二 Lv.90 满信赖数据及 **LOR-X 模组（Stage 3）** 面板加成。点击右上角【历史版本】可对比三次数据修订差异。
 
-## 角色定位概述
+## 分支特性与模组更新
 
-**零号观测者**是本百科预置的「角色类词条」标准模板。确定具体游戏后，你可以将此词条替换为游戏中的核心主角、干员或英雄职业。
+- **基础分支特性**：可以进行远程攻击，但此时攻击力降低至 **80%**。
+- **LOR-X 模组「雪境猎手徽记」Stage 1~3**：
+  - 基础属性提升（Stage 3）：生命上限 **+230**，攻击力 **+65**；
+  - 特性更新：远程攻击不再降低攻击力（保持 **100%**），且攻击被阻挡的敌人时攻击力提升至 **110%**；
+  - 天赋强化（Stage 3）：攻击力 **+13% (+15%)**，全队再部署时间 **-12% (-14%)**，周围四格友方干员再部署时间额外 **-5%**。
 
-在当前模板设定中，该单位兼具优秀的机动性与削韧效率，能够高频触发 [[核心机制 · 属性共鸣与破韧系统]]，在 [[第一区域 · 灰烬前哨站]] 开荒及攻略 [[区域首领 · 自律机关阿尔法]] 时表现尤为突出。
+## 各阶段基础属性面板
 
-## 核心技能模组
+| 属性项目 | 初始 (Lv.1) | 初始满级 (Lv.50) | 精英一满级 (Lv.80) | 精英二满级 (Lv.90) | 满信赖加成 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 生命上限 | 1106 | 1480 | 1922 | **2560** | +0 |
+| 攻击力 | 297 | 425 | 556 | **713** | **+50** |
+| 防御力 | 189 | 263 | 334 | **397** | **+45** |
+| 法术抗性 | 5 | 5 | 10 | **10** | +0 |
 
-| 技能槽位 | 技能名称 | 冷却/消耗 | 倍率与机制说明 |
-| :--- | :--- | :--- | :--- |
-| 普通攻击 | 四段式基准斩击 | 无消耗 | 造成四段总计 **265%** 攻击力的秩序伤害，第四段附带高额削韧 |
-| 战技 (E) | 相位突刺 | 7 秒 | 向前瞬身突进，造成 **340%** 倍率伤害；极限闪避后释放可重置冷却 |
-| 终结技 (Q) | 观测坍缩领域 | 75 能量 | 展开持续 12 秒的力场，全队暴击伤害提升 **30%** 且破韧效率提高 20% |
+## 天赋数据
 
-## 潜能 / 天赋节点（示例）
+- **第一天赋 · 领袖**（精英二 / 潜能 5）：攻击力 **+10% (+12%)**，编入队伍时所有干员的再部署时间 **-10% (-12%)**。
+- **第二天赋 · 鹰眼视觉**（精英二解锁）：攻击范围内敌人的**隐匿效果失效**。
 
-- **节点 I · 临界感知**：对处于失衡状态的敌人暴击率额外提升 **15%**。
-- **节点 II · 余波回路**：每次触发属性共鸣，返还终结技 **10 点** 能量（冷却 5 秒）。
-- **节点 III · 观测终点**：终结技持续期间，战技无视目标 **18%** 防御力。
+## 全技能满级/专精三参数
 
-## 实战输出手法
+| 技能槽 | 技能名称 | 回复/触发 | 初始/消耗/持续 | 专精三 (Rank 10) 数值参数 |
+| :--- | :--- | :--- | :--- | :--- |
+| 一技能 | 强力击·γ型 | 攻击回复 / 自动 | 0 / 3 / 瞬发 | 下次攻击的攻击力提高至 **290%** |
+| 二技能 | 雪境生存法则 | 自动回复 / 手动 | 0 / 4 / 切换态 | 攻击范围缩小，防御力 **+100%**，每秒恢复最大生命的 **6.0%** |
+| 三技能 | **真银斩** | 自动回复 / 手动 | 75 / 90 / 30s | 防御力 -70%，攻击力 **+200%**，同时攻击至多 **6** 个目标 |
 
-1. **起手攒能**：利用「战技 (E) → 普攻四段」快速叠满首层秩序印记。
-2. **首领破盾爆发**：由支援位 [[示例角色 · 战术信使艾可]] 先手挂上易伤标记，切换零号观测者开启终结技打满失衡窗口。
+## 高阶养成材料需求
 
-## 配装与养成建议
-
-- **毕业武器槽**：优先搭配 [[制式武装 · 星轨脉冲刃]]，完美契合战技触发条件。
-- **防具推荐**：开荒期推荐穿戴 [[防具模组 · 守望者战术披风]] 降低高压首领战损耗。`,
+- **精英化阶段二**：龙门币 × 180,000、近卫双芯片 × 4、[[D32钢]] × 4、提纯源岩 × 6
+- **三技能（真银斩）专精三**：技巧概要·卷3 × 15、[[D32钢]] × 6、白马醇 × 5`,
       },
     ],
   });
 
-  // 词条 2：战术支援角色模板
+  // 2. 干员数据：艾雅法拉
   await seedArticleWithHistory({
-    slug: "tactical-envoy-echo",
-    categoryId: catCharacters.id,
+    slug: "eyjafjalla",
+    categoryId: catOperators.id,
     authorId: editor.id,
-    isFeatured: false,
-    isPlaceholder: true,
-    viewCount: 198,
-    tagSlugs: [
-      "tactical-support",
-      "elemental-resonance",
-      "story-unlock",
-      "template-entry",
-      "beginner-friendly",
-    ],
-    revisions: [
-      {
-        editorId: editor.id,
-        changeSummary: "创建远程支援角色模板词条",
-        title: "示例角色 · 战术信使艾可",
-        subtitle: "「频段编织者 · 辅助角色模板」",
-        summary:
-          "团队增益与后台协同攻击定位的角色模板，展示辅助型角色的数据指标与配队思路。",
-        rarity: "EPIC",
-        coverEmoji: "📡",
-        infobox: [
-          { key: "战斗定位", value: "战术支援 / 后台协同", highlight: true },
-          { key: "所属阵营", value: "远航通讯塔（占位阵营）" },
-          { key: "属性体系", value: "元素共鸣", highlight: true },
-          { key: "上手难度", value: "★☆☆☆☆" },
-          { key: "基础生命值", value: "1,080 (Lv.1) → 7,600 (满级)" },
-          { key: "基础攻击力", value: "118 (Lv.1) → 780 (满级)" },
-          { key: "核心属性需求", value: "充能效率 / 共鸣精通" },
-          { key: "解锁/获取方式", value: "完成第一章支线委托" },
-        ],
-        tagNames: ["战术支援", "元素共鸣", "主线解锁", "占位模板"],
-        minutesAgo: 1500,
-        content: `## 角色简介
-
-**战术信使艾可**展示了辅助/增益类角色在游戏百科中的信息组织形式。其核心机制是在后台持续提供能量回复并触发 [[核心机制 · 属性共鸣与破韧系统]]。
-
-## 技能循环要点
-
-- 登场施放部署信标后即可切回主力输出（如 [[示例角色 · 零号观测者]]），占用前台时间极短。
-- 信标每 2.5 秒对范围内敌人施加一次高频共鸣波，对 [[区域首领 · 自律机关阿尔法]] 的护盾有显著克制效果。`,
-      },
-      {
-        editorId: admin.id,
-        changeSummary: "补充队伍搭配表格与推荐词条优先级",
-        title: "示例角色 · 战术信使艾可",
-        subtitle: "「频段编织者 · 辅助角色模板」",
-        summary:
-          "团队充能增益与后台协同攻击定位的角色模板，展示辅助型角色的数据指标、词条优先级与配队思路。",
-        rarity: "EPIC",
-        coverEmoji: "📡",
-        infobox: [
-          { key: "战斗定位", value: "战术支援 / 后台协同", highlight: true },
-          { key: "所属阵营", value: "远航通讯塔（占位阵营）" },
-          { key: "属性体系", value: "元素共鸣", highlight: true },
-          { key: "上手难度", value: "★☆☆☆☆" },
-          { key: "基础生命值", value: "1,080 (Lv.1) → 7,600 (满级)" },
-          { key: "基础攻击力", value: "118 (Lv.1) → 780 (满级)" },
-          { key: "核心属性需求", value: "充能效率 ≥ 180%" },
-          { key: "解锁/获取方式", value: "完成第一章支线委托" },
-        ],
-        tagNames: [
-          "战术支援",
-          "元素共鸣",
-          "主线解锁",
-          "占位模板",
-          "开荒推荐",
-        ],
-        minutesAgo: 420,
-        content: `## 角色简介
-
-**战术信使艾可**展示了辅助/增益类角色在游戏百科中的信息组织形式。其核心价值在于低前台站场时间、稳定全队回能以及高频触发 [[核心机制 · 属性共鸣与破韧系统]]。
-
-## 养成词条优先级
-
-1. **充能效率**：优先堆叠至 **180%** 保证每轮循环无缝开启大招。
-2. **共鸣精通**：提升全队触发连携反应时的额外固定加成。
-3. **生命值百分比**：提高生存容错与护盾吸收量。
-
-## 典型配队模板
-
-| 队伍位置 | 推荐单位 | 职责分工 |
-| :--- | :--- | :--- |
-| 1号位（站场主C） | [[示例角色 · 零号观测者]] | 承接增益窗口，负责失衡期爆发输出 |
-| 2号位（后台支援） | **战术信使艾可** | 后台挂属性、全队充能与易伤覆盖 |
-| 3号位（自由弹性位） | 任意生存防护单位 | 提供护盾或治疗，应对高难首领环境 |`,
-      },
-    ],
-  });
-
-  // 词条 3：传说级武器模板
-  const bladeArticle = await seedArticleWithHistory({
-    slug: "starlight-pulse-blade",
-    categoryId: catEquipment.id,
-    authorId: admin.id,
     isFeatured: true,
-    isPlaceholder: true,
-    viewCount: 276,
+    viewCount: 514,
     tagSlugs: [
-      "melee-dps",
-      "order-affinity",
-      "workshop-craft",
-      "boss-drop",
-      "template-entry",
+      "class-caster",
+      "pos-ranged",
+      "dmg-arts",
+      "faction-rhodes",
     ],
     revisions: [
+      {
+        editorId: editor.id,
+        changeSummary: "录入艾雅法拉各阶段属性白值与点燃/火山倍率",
+        title: "艾雅法拉",
+        subtitle: "Eyjafjalla · 六星术师（中坚术师分支）",
+        summary:
+          "莱塔尼亚火山学者，六星中坚术师干员。收录满级法术攻击面板、术师全局攻击光环天赋及点燃/火山专精数据。",
+        rarity: "LEGENDARY",
+        coverEmoji: "🌋",
+        infobox: [
+          { key: "职业 / 分支", value: "术师 · 中坚术师", highlight: true },
+          { key: "干员编号", value: "LM04 · 罗德岛 / 莱塔尼亚" },
+          { key: "部署位 / 标签", value: "远程位（高台） · 输出 / 削弱" },
+          { key: "部署费用", value: "19 → 21 (满潜 19)", highlight: true },
+          { key: "再部署 / 阻挡数", value: "70s / 阻挡 1" },
+          { key: "攻击间隔", value: "1.6s" },
+          { key: "精二满级生命", value: "1743" },
+          { key: "精二满级攻击", value: "645 (+90 信赖 = 735)" },
+          { key: "精二满级防御", value: "122" },
+          { key: "法术抗性", value: "20" },
+        ],
+        tagNames: ["术师干员", "高台位", "法术伤害", "罗德岛"],
+        minutesAgo: 1800,
+        content: `## 分支特性
+
+攻击造成**法术伤害**。
+
+## 各阶段基础属性面板
+
+| 属性项目 | 初始 (Lv.1) | 初始满级 (Lv.50) | 精英一满级 (Lv.80) | 精英二满级 (Lv.90) | 满信赖加成 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 生命上限 | 732 | 1046 | 1345 | **1743** | +0 |
+| 攻击力 | 292 | 412 | 535 | **645** | **+90** |
+| 防御力 | 46 | 77 | 106 | **122** | +0 |
+| 法术抗性 | 10 | 10 | 15 | **20** | +0 |`,
+      },
       {
         editorId: admin.id,
-        changeSummary: "录入传说级武器占位模板",
-        title: "制式武装 · 星轨脉冲刃",
-        subtitle: "高周波单手剑 · 传说级武器模板",
+        changeSummary: "补全双天赋参数与二技能「点燃」、三技能「火山」专精数据表",
+        title: "艾雅法拉",
+        subtitle: "Eyjafjalla · 六星术师（中坚术师分支）",
         summary:
-          "展示武器/装备类词条的白值区间、被动词条精炼成长与锻造材料清单。",
+          "莱塔尼亚火山学者，六星中坚术师干员。收录满级法术攻击面板、术师全局攻击光环天赋及点燃/火山专精数据。",
         rarity: "LEGENDARY",
-        coverEmoji: "🗡️",
+        coverEmoji: "🌋",
         infobox: [
-          { key: "装备部位", value: "主手武器 · 单手剑", highlight: true },
-          { key: "适配定位", value: "近战输出" },
-          { key: "基础白值", value: "攻击力 +52 ~ +410", highlight: true },
-          { key: "副属性加成", value: "暴击率 +20.0%" },
-          { key: "核心特效", value: "施放战技后普攻伤害提升 28%" },
-          { key: "强化上限", value: "+10 阶" },
-          { key: "获取途径", value: "首领图谱锻造" },
+          { key: "职业 / 分支", value: "术师 · 中坚术师", highlight: true },
+          { key: "干员编号", value: "LM04 · 罗德岛 / 莱塔尼亚" },
+          { key: "部署位 / 标签", value: "远程位（高台） · 输出 / 削弱" },
+          { key: "部署费用", value: "19 → 21 (满潜 19)", highlight: true },
+          { key: "再部署 / 阻挡数", value: "70s / 阻挡 1" },
+          { key: "攻击间隔", value: "1.6s" },
+          { key: "精二满级生命", value: "1743" },
+          { key: "精二满级攻击", value: "645 (+90 信赖 = 735)" },
+          { key: "精二满级防御", value: "122" },
+          { key: "法术抗性", value: "20" },
         ],
-        tagNames: ["近战输出", "秩序属性", "工坊锻造", "首领掉落", "占位模板"],
-        minutesAgo: 2100,
-        content: `## 装备特效说明
+        tagNames: ["术师干员", "高台位", "法术伤害", "罗德岛"],
+        minutesAgo: 350,
+        content: `## 分支特性
 
-**脉冲超载（精炼 1 ~ 5 阶）**
-装备者施放战技后的 **8 秒** 内，普通攻击与重击造成的伤害提升 **28% / 35% / 42% / 49% / 56%**；若目标处于失衡状态，额外无视目标 **12%** 防御。
+攻击造成**法术伤害**。面对高物理防御、低法抗单位（如 [[粉碎攻坚手]]）具有极高有效 DPS。
 
-## 获取与锻造配方
+## 各阶段基础属性面板
 
-击败 [[第一区域 · 灰烬前哨站]] 深处的 [[区域首领 · 自律机关阿尔法]] 可掉落锻造蓝图，随后在据点工坊消耗以下材料合成：
+| 属性项目 | 初始 (Lv.1) | 初始满级 (Lv.50) | 精英一满级 (Lv.80) | 精英二满级 (Lv.90) | 满信赖加成 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 生命上限 | 732 | 1046 | 1345 | **1743** | +0 |
+| 攻击力 | 292 | 412 | 535 | **645** | **+90** |
+| 防御力 | 46 | 77 | 106 | **122** | +0 |
+| 法术抗性 | 10 | 10 | 15 | **20** | +0 |
 
-- 高纯度机芯 × 2
-- 星铁矿簇 × 15
-- 通用信用点 × 25,000`,
-      },
-      {
-        editorId: editor.id,
-        changeSummary: "修正满阶攻击力白值并补充适配角色评价",
-        title: "制式武装 · 星轨脉冲刃",
-        subtitle: "高周波单手剑 · 传说级武器模板",
-        summary:
-          "展示武器/装备类词条的白值区间、精炼成长曲线、适配角色与锻造材料清单。",
-        rarity: "LEGENDARY",
-        coverEmoji: "🗡️",
-        infobox: [
-          { key: "装备部位", value: "主手武器 · 单手剑", highlight: true },
-          { key: "适配定位", value: "近战输出 / 战技流" },
-          { key: "基础白值", value: "攻击力 +54 ~ +428", highlight: true },
-          { key: "副属性加成", value: "暴击率 +22.4%" },
-          { key: "核心特效", value: "施放战技后普攻增伤 28%~56%，失衡无视防御" },
-          { key: "强化上限", value: "+10 阶（可精炼 5 阶）" },
-          { key: "获取途径", value: "首领掉落图谱 + 工坊锻造" },
-        ],
-        tagNames: ["近战输出", "秩序属性", "工坊锻造", "首领掉落", "占位模板"],
-        minutesAgo: 310,
-        content: `## 装备特效说明
+## 天赋参数
 
-**脉冲超载（精炼 1 ~ 5 阶）**
-装备者施放战技后的 **8 秒** 内，普通攻击与重击造成的伤害提升 **28% / 35% / 42% / 49% / 56%**；若目标处于 [[核心机制 · 属性共鸣与破韧系统]] 触发的失衡状态，额外无视目标 **12%** 防御力。
+- **第一天赋 · 炎息**（精英二 / 潜能 5）：在场时，所有【术师】干员的攻击力 **+14% (+16%)**。
+- **第二天赋 · 乱火**（精英二解锁）：部署后立即随机获得 **7 ~ 15** 点技力（潜能 3 提升为 **9 ~ 17** 点）。
 
-## 适配角色分析
+## 核心技能专精三 (Rank 10) 数据
 
-- **最佳契合**：[[示例角色 · 零号观测者]] —— 高频刷新战技可全程吃满增伤覆盖。
-- **次选过渡**：任意依赖暴击面板的近战单位均可作为高白值泛用武器使用。
-
-## 获取与锻造配方
-
-击败 [[第一区域 · 灰烬前哨站]] 关底的 [[区域首领 · 自律机关阿尔法]] 可获取「脉冲刃原型图谱」，在工坊消耗以下材料打造：
-
-| 材料名称 | 需求数量 | 来源途径 |
-| :--- | :--- | :--- |
-| 高纯度机芯 | × 2 | [[区域首领 · 自律机关阿尔法]] 讨伐奖励 |
-| 星铁矿簇 | × 15 | [[第一区域 · 灰烬前哨站]] 矿脉采集 |
-| 通用信用点 | × 25,000 | 常规委托结算 |`,
+| 技能名称 | 初始/消耗/持续 | 充能层数 | 专精三详细数值 |
+| :--- | :--- | :--- | :--- |
+| **点燃** (二技能) | 0 / 5 / 瞬发 | 3 层充能 | 下次攻击造成相当于攻击力 **370%** 的法术伤害，主目标周围敌人受到一半伤害，且主目标法术抗性 **-25%**（持续 6 秒） |
+| **火山** (三技能) | 55 / 80 / 15s | 单次释放 | 攻击力 **+130%**，攻击范围扩大，攻击间隔大幅缩短（**-1.1s**，实际间隔 **0.5s**），同时攻击至多 **6** 个随机目标 |`,
       },
     ],
   });
 
-  // 词条 4：过渡防具模板
+  // 3. 干员数据：桃金娘
   await seedArticleWithHistory({
-    slug: "warden-tactical-cloak",
-    categoryId: catEquipment.id,
+    slug: "myrtle",
+    categoryId: catOperators.id,
     authorId: editor.id,
     isFeatured: false,
-    isPlaceholder: true,
-    viewCount: 134,
+    viewCount: 410,
     tagSlugs: [
-      "defense-tank",
-      "physical-pierce",
-      "exploration-loot",
-      "template-entry",
-      "beginner-friendly",
+      "class-vanguard",
+      "pos-melee",
+      "dmg-physical",
+      "faction-rhodes",
+      "trait-dp-recovery",
     ],
     revisions: [
       {
         editorId: editor.id,
-        changeSummary: "添加前期探索获取的防具词条模板",
-        title: "防具模组 · 守望者战术披风",
-        subtitle: "轻型防护外装 · 开荒过渡防具模板",
+        changeSummary: "创建四星执旗手干员「桃金娘」基础面板与回费效率表",
+        title: "桃金娘",
+        subtitle: "Myrtle · 四星先锋（执旗手分支）",
         summary:
-          "在第一区域探索宝箱即可免费获取的高性价比防具，提供稳定的伤害减免与闪避体力返还。",
+          "四星执旗手分支代表干员。收录精英二 Lv.70 属性面板、先锋全局生命恢复天赋及一/二技能部署费用回复效率数据。",
         rarity: "RARE",
-        coverEmoji: "🛡️",
+        coverEmoji: "🏳️",
         infobox: [
-          { key: "装备部位", value: "躯干防具", highlight: true },
-          { key: "适配定位", value: "全角色通用" },
-          { key: "基础白值", value: "生命值 +450 / 防御力 +65", highlight: true },
-          { key: "副属性加成", value: "全属性抗性 +8%" },
-          { key: "核心特效", value: "极限闪避成功时回复 15 点耐力并获得短暂霸体" },
-          { key: "强化上限", value: "+8 阶" },
-          { key: "获取途径", value: "灰烬前哨站瞭望塔宝箱" },
+          { key: "职业 / 分支", value: "先锋 · 执旗手", highlight: true },
+          { key: "干员编号", value: "RCX2 · 罗德岛" },
+          { key: "部署位 / 标签", value: "近战位 · 费用回复 / 治疗" },
+          { key: "部署费用", value: "8 → 10 (满潜 8)", highlight: true },
+          { key: "再部署 / 阻挡数", value: "70s / 阻挡 1" },
+          { key: "攻击间隔", value: "1.3s" },
+          { key: "精二满级生命", value: "1565" },
+          { key: "精二满级攻击", value: "520 (+55 信赖)" },
+          { key: "精二满级防御", value: "305 (+25 信赖)" },
+          { key: "法术抗性", value: "0" },
         ],
-        tagNames: [
-          "生存防护",
-          "物理破甲",
-          "探索收集",
-          "占位模板",
-          "开荒推荐",
-        ],
-        minutesAgo: 1200,
-        content: `## 装备定位
+        tagNames: ["先锋干员", "近战位", "物理伤害", "罗德岛", "费用回复"],
+        minutesAgo: 950,
+        content: `## 分支特性
 
-**守望者战术披风**是新手期极易入手的过渡防具模板。无需消耗稀有锻造素材，只需在 [[第一区域 · 灰烬前哨站]] 北侧瞭望塔顶层开启补给箱即可直接获得。
+技能发动期间**阻挡数变为 0**。
 
-## 实战价值
+## 各阶段基础属性面板
 
-在挑战 [[区域首领 · 自律机关阿尔法]] 二阶段大范围横扫攻击时，该披风提供的耐力返还能显著提升连续闪避容错率，推荐给 [[示例角色 · 零号观测者]] 过渡穿戴。`,
+| 属性项目 | 初始 (Lv.1) | 精英一满级 (Lv.60) | 精英二满级 (Lv.70) | 满信赖加成 |
+| :--- | :--- | :--- | :--- | :--- |
+| 生命上限 | 699 | 1221 | **1565** | +0 |
+| 攻击力 | 219 | 417 | **520** | **+55** |
+| 防御力 | 137 | 253 | **305** | **+25** |
+| 法术抗性 | 0 | 0 | **0** | +0 |
+
+## 天赋与技能回费效率数据
+
+- **第一天赋 · 浮光跃金**（精英二 / 潜能 5）：在场时，所有【先锋】干员每秒回复 **25 (28)** 点生命值。
+
+| 技能名称 | 等级 | 初始技力 | 技力消耗 | 持续时间 | 总回复费用 | 等效回费速率 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| 支援号令·β型 (一技能) | 等级 7 | 9 | 24 | 8 秒 | 14 点 | 0.438 DP/s |
+| **支援号令·β型** (一技能) | **专精三** | **13** | **22** | **8 秒** | **14 点** | **0.467 DP/s** |
+| **治愈之翼** (二技能) | **专精三** | **12** | **24** | **16 秒** | **16 点** | 0.400 DP/s（每秒治疗周围一名友方 50% 攻击力生命） |`,
       },
     ],
   });
 
-  // 词条 5：区域首领 Boss 模板
-  const bossArticle = await seedArticleWithHistory({
-    slug: "automaton-alpha",
+  // 4. 敌人数据：爱国者
+  const patriot = await seedArticleWithHistory({
+    slug: "patriot",
     categoryId: catEnemies.id,
     authorId: admin.id,
     isFeatured: true,
-    isPlaceholder: true,
-    viewCount: 289,
+    viewCount: 589,
     tagSlugs: [
-      "void-affinity",
-      "physical-pierce",
-      "boss-drop",
-      "template-entry",
-      "endgame-boss",
+      "enemy-boss",
+      "pos-melee",
+      "dmg-physical",
+      "faction-reunion",
+      "trait-high-res",
     ],
     revisions: [
       {
         editorId: admin.id,
-        changeSummary: "创建第一章关底首领机制与掉落表模板",
-        title: "区域首领 · 自律机关阿尔法",
-        subtitle: "旧世防卫巨像 · Boss 攻略模板",
+        changeSummary: "建立敌方领袖「爱国者」基础三维与双阶段姿态参数表",
+        title: "爱国者",
+        subtitle: "R6 · 整合运动领袖敌方单位（温迪戈）",
         summary:
-          "展示首领/怪物图鉴的抗性面板、双阶段招式拆解、破盾对策与掉落概率表。",
+          "主线第七章关底领袖敌人（编号 R6）。收录基础三维属性、行军姿态（90法抗/2100防御）与毁灭姿态详细数值。",
         rarity: "LEGENDARY",
-        coverEmoji: "🤖",
+        coverEmoji: "🛡️",
         infobox: [
-          { key: "威胁评级", value: "区域首领 (Boss)", highlight: true },
-          { key: "出没区域", value: "第一区域 · 灰烬前哨站" },
-          { key: "弱点属性", value: "秩序属性 / 元素共鸣", highlight: true },
-          { key: "高抗性项", value: "物理抗性 40% / 虚空抗性 30%" },
-          { key: "阶段划分", value: "双阶段（50% 生命值过载）" },
-          { key: "核心掉落物", value: "高纯度机芯、星轨脉冲刃图谱" },
+          { key: "敌人编号 / 级别", value: "R6 · 领袖 (BOSS)", highlight: true },
+          { key: "所属势力 / 种族", value: "整合运动 / 萨卡兹（温迪戈）" },
+          { key: "攻击方式", value: "近战物理（一阶段四连击）", highlight: true },
+          { key: "耐久 (生命值)", value: "45,000 (评级 S)" },
+          { key: "基础攻击力", value: "1,600 (评级 S)" },
+          { key: "基础防御力", value: "500（行军姿态总计 2,100）" },
+          { key: "基础法术抗性", value: "45（行军姿态总计 90）" },
+          { key: "攻击间隔 / 移速", value: "4.0s / 0.5" },
+          { key: "重量 / 目标扣除", value: "7 级 / 扣除 2 点目标生命" },
         ],
-        tagNames: ["虚空属性", "物理破甲", "首领掉落", "占位模板", "高难首领"],
-        minutesAgo: 1900,
-        content: `## 首领背景与出没位置
+        tagNames: ["领袖敌人", "近战位", "物理伤害", "整合运动", "高双抗"],
+        minutesAgo: 1600,
+        content: `## 基础三维与抗性面板
 
-镇守于 [[第一区域 · 灰烬前哨站]] 中央反应炉的巨型防卫构装体，是检验玩家是否掌握 [[核心机制 · 属性共鸣与破韧系统]] 的首个守门首领。
+登场关卡：[[7-18 爱国者之死]]。免疫**眩晕、睡眠、冻结**异常状态。
 
-## 阶段招式拆解
-
-### 第一阶段（100% ~ 50% HP）
-- **重锤震地**：前摇明显，双臂蓄力发光 1.2 秒后砸地，向两侧翻滚即可规避。
-- **矩阵激光扫射**：顺时针 180 度扫射，贴近首领侧后方输出最为安全。
-
-### 第二阶段（50% HP 以下 · 过载模式）
-- 首领展开充能护盾，需利用 [[示例角色 · 零号观测者]] 与 [[示例角色 · 战术信使艾可]] 的连携属性攻击在 **15 秒** 内击破护盾，否则将释放全屏高额 AOE。`,
+| 状态阶段 | 生命上限 | 攻击力 | 防御力 | 法术抗性 | 攻击间隔 | 移动速度 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **第一阶段（行军姿态）** | 45,000 | 1,600 (×4连击) | **2,100** (基础500+1600) | **90** (基础45+45) | 4.0 秒 | 0.5 |
+| **第二阶段（毁灭姿态）** | 45,000 | **1,920** (+20%) | **500** | **45** | 2.8 秒 | 0.6 |`,
       },
       {
         editorId: editor.id,
-        changeSummary: "补充战利品掉落概率表与部位破坏机制",
-        title: "区域首领 · 自律机关阿尔法",
-        subtitle: "旧世防卫巨像 · Boss 攻略模板",
+        changeSummary: "补充远程投矛倍率、复活读条时间与突袭关卡生命加成数据",
+        title: "爱国者",
+        subtitle: "R6 · 整合运动领袖敌方单位（温迪戈）",
         summary:
-          "展示首领/敌怪图鉴的抗性弱点、双阶段招式应对、部位破坏机制与战利品掉落表。",
+          "主线第七章关底领袖敌人（编号 R6）。完整收录行军姿态与毁灭姿态三维抗性、四连击/投矛伤害系数及突袭属性增幅。",
         rarity: "LEGENDARY",
-        coverEmoji: "🤖",
+        coverEmoji: "🛡️",
         infobox: [
-          { key: "威胁评级", value: "区域首领 (Boss · Lv.15)", highlight: true },
-          { key: "出没区域", value: "第一区域 · 灰烬前哨站（中央熔炉）" },
-          { key: "弱点属性", value: "秩序属性 / 元素共鸣", highlight: true },
-          { key: "高抗性项", value: "物理抗性 40% / 虚空抗性 30%" },
-          { key: "可破坏部位", value: "背部散热核心（击破后瘫痪 8 秒）" },
-          { key: "核心掉落物", value: "高纯度机芯、星轨脉冲刃图谱" },
+          { key: "敌人编号 / 级别", value: "R6 · 领袖 (BOSS)", highlight: true },
+          { key: "所属势力 / 种族", value: "整合运动 / 萨卡兹（温迪戈）" },
+          { key: "攻击方式", value: "近战物理 + 二阶段远程投矛", highlight: true },
+          { key: "耐久 (生命值)", value: "45,000（突袭 58,500）" },
+          { key: "基础攻击力", value: "1,600（二阶段 1,920）" },
+          { key: "防御力", value: "一阶段 2,100 → 二阶段 500" },
+          { key: "法术抗性", value: "一阶段 90 → 二阶段 45" },
+          { key: "攻击间隔 / 移速", value: "4.0s (二阶段 2.8s) / 0.5" },
+          { key: "重量 / 目标扣除", value: "7 级 / 扣除 2 点目标生命" },
         ],
-        tagNames: ["虚空属性", "物理破甲", "首领掉落", "占位模板", "高难首领"],
-        minutesAgo: 260,
-        content: `## 首领背景与出没位置
+        tagNames: ["领袖敌人", "近战位", "物理伤害", "整合运动", "高双抗"],
+        minutesAgo: 280,
+        content: `## 基础三维与阶段姿态对比
 
-镇守于 [[第一区域 · 灰烬前哨站]] 中央反应炉的巨型防卫构装体，是检验玩家是否掌握 [[核心机制 · 属性共鸣与破韧系统]] 的首个守门首领。
+主要登场关卡：[[7-18 爱国者之死]]。完全免疫**晕眩、睡眠、冻结、浮空**。
 
-## 阶段招式与应对策略
+| 状态阶段 | 生命上限 | 攻击力 | 防御力 | 法术抗性 | 攻击间隔 | 移动速度 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **第一阶段 · 行军姿态** | 45,000 | 1,600 | **2,100** (基础500+1600) | **90** (基础45+45) | 4.0 秒 | 0.50 |
+| **第二阶段 · 毁灭姿态** | 45,000 | **1,920** | **500** | **45** | 2.8 秒 | 0.60 |
+| **7-18 突袭附加（HP+30%）** | **58,500** | 同上 | 同上 | 同上 | 同上 | 同上 |
 
-### 第一阶段（100% ~ 50% HP）
-- **重锤震地**：双臂红光闪烁 1.2 秒后砸地并扩散环形冲击波，建议触发极限闪避反击。
-- **矩阵激光扫射**：顺时针 180 度横扫，绕至背部集中攻击**散热核心**可累积额外部位破坏值。
+## 阶段技能与特殊能力参数
 
-### 第二阶段（50% HP 以下 · 过载模式）
-- 首领展开高额充能护盾，需利用 [[示例角色 · 零号观测者]] 与 [[示例角色 · 战术信使艾可]] 在 **15 秒** 内完成破盾，成功击破后首领陷入长达 **10 秒** 的全抗性归零虚弱态。
-
-## 战利品掉落一览
-
-| 掉落物品 | 稀有度 | 掉落率 | 用途说明 |
-| :--- | :--- | :--- | :--- |
-| 高纯度机芯 | 史诗 | 100% (1~2个) | 角色高阶突破与传说武器锻造核心素材 |
-| 脉冲刃原型图谱 | 传说 | 首次必掉 / 25% | 解锁 [[制式武装 · 星轨脉冲刃]] 工坊制造 |
-| 旧世加密芯片 | 稀有 | 65% | 据点商店兑换技能升级模组 |`,
+1. **行军姿态（第一阶段）**：
+   - 自身防御力 **+1600**，法术抗性 **+45**；
+   - 普通攻击变为连续 **4 次** 攻击力 100% 的物理斩击（单轮理论总伤 6,400）；
+   - 光环：全场所有敌方单位攻击力 **+10%**，防御力 **+200**。
+2. **转阶段复苏**：
+   - 首次生命归零时进入持续 **30 秒** 的复苏读条，期间每秒对半径 **1.7 格** 内我方单位造成 **300 点真实伤害**。
+3. **毁灭姿态（第二阶段）**：
+   - 失去行军姿态的额外双抗加成，攻击力提升至 **120% (1,920)**；
+   - **投掷长矛**（冷却 15 秒）：锁定距离最远的高台我方单位，造成相当于攻击力 **145% (2,784)** 的物理伤害。`,
       },
     ],
   });
 
-  // 词条 6：世界地图区域模板
+  // 5. 敌人数据：粉碎攻坚手
   await seedArticleWithHistory({
-    slug: "ash-outpost-sector",
-    categoryId: catWorld.id,
-    authorId: admin.id,
+    slug: "crusher",
+    categoryId: catEnemies.id,
+    authorId: editor.id,
     isFeatured: false,
-    isPlaceholder: true,
-    viewCount: 167,
+    viewCount: 235,
     tagSlugs: [
-      "exploration-loot",
-      "story-unlock",
-      "template-entry",
-      "beginner-friendly",
+      "enemy-elite",
+      "pos-melee",
+      "dmg-physical",
+      "faction-reunion",
     ],
     revisions: [
       {
-        editorId: admin.id,
-        changeSummary: "建立地图区域探索收集指南模板",
-        title: "第一区域 · 灰烬前哨站",
-        subtitle: "序章开放探索地图 · 区域收集模板",
+        editorId: editor.id,
+        changeSummary: "录入精英敌方单位「粉碎攻坚手」三维与眩晕计数参数",
+        title: "粉碎攻坚手",
+        subtitle: "SD · 整合运动重装近战精英敌人",
         summary:
-          "展示游戏地图/关卡词条的探索路线、宝箱点位、环境交互机关与驻守首领指引。",
+          "高护甲低法抗精英敌方单位（编号 SD），防御力高达 1000 且法术抗性为 0，每第 3 次攻击造成 3.5 秒晕眩。",
         rarity: "EPIC",
+        coverEmoji: "🔨",
+        infobox: [
+          { key: "敌人编号 / 级别", value: "SD · 精英", highlight: true },
+          { key: "所属势力 / 种族", value: "整合运动 / 常规" },
+          { key: "攻击方式", value: "近战物理（附带计数晕眩）", highlight: true },
+          { key: "耐久 (生命值)", value: "10,000 (评级 A)" },
+          { key: "攻击力", value: "1,000 (评级 A)" },
+          { key: "防御力", value: "1,000 (评级 A)" },
+          { key: "法术抗性", value: "0 (评级 E)" },
+          { key: "攻击间隔 / 移速", value: "3.8s / 0.65" },
+          { key: "重量 / 目标扣除", value: "4 级 / 扣除 1 点目标生命" },
+        ],
+        tagNames: ["精英敌人", "近战位", "物理伤害", "整合运动"],
+        minutesAgo: 860,
+        content: `## 敌方三维属性与抗性表
+
+| 档案编号 | 级别 | 耐久 | 攻击力 | 防御力 | 法术抗性 | 攻击间隔 | 移速 | 重量 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **SD** | 精英 | **10,000** | **1,000** | **1,000** | **0** | 3.8 秒 | 0.65 | 4 |
+
+## 异常抗性与特殊能力参数
+
+- **特殊机制（震荡重锤）**：每次攻击积攒 1 层计数；**第 3 次攻击**命中我方单位时清空计数，并使目标陷入 **晕眩 3.5 秒**（晕眩期间阻挡数归零）。
+- **抗性特征**：物理防御极高（1000），但法术抗性为 **0**，受到 [[艾雅法拉]] 等术师干员的法术伤害无任何减免。`,
+      },
+    ],
+  });
+
+  // 6. 敌人数据：源石虫
+  await seedArticleWithHistory({
+    slug: "originium-slug",
+    categoryId: catEnemies.id,
+    authorId: editor.id,
+    isFeatured: false,
+    viewCount: 192,
+    tagSlugs: ["pos-melee", "dmg-physical"],
+    revisions: [
+      {
+        editorId: editor.id,
+        changeSummary: "录入基础敌方单位「源石虫 (B1)」标准三维数据",
+        title: "源石虫",
+        subtitle: "B1 · 基础野生感染生物档案",
+        summary:
+          "泰拉最常见的基础感染生物（编号 B1），双抗均为 0，重量等级 0，大量分布于第一章等前期主线关卡。",
+        rarity: "COMMON",
+        coverEmoji: "🐞",
+        infobox: [
+          { key: "敌人编号 / 级别", value: "B1 · 普通", highlight: true },
+          { key: "所属势力 / 种族", value: "无阵营 / 感染生物" },
+          { key: "攻击方式", value: "近战物理", highlight: true },
+          { key: "耐久 (生命值)", value: "550 (评级 D)" },
+          { key: "攻击力", value: "130 (评级 D)" },
+          { key: "防御力", value: "0 (评级 E)" },
+          { key: "法术抗性", value: "0 (评级 E)" },
+          { key: "攻击间隔 / 移速", value: "1.7s / 1.0" },
+          { key: "重量 / 目标扣除", value: "0 级 / 扣除 1 点目标生命" },
+        ],
+        tagNames: ["近战位", "物理伤害"],
+        minutesAgo: 780,
+        content: `## 敌方三维属性表
+
+| 档案编号 | 名称 | 耐久 | 攻击力 | 防御力 | 法术抗性 | 攻击间隔 | 移动速度 | 重量 |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **B1** | 源石虫 | **550** | **130** | **0** | **0** | 1.7 秒 | 1.0 | 0 |
+| **B2**（亚种对照） | 源石虫·α | **1,050** | **180** | **0** | **0** | 1.7 秒 | 1.0 | 0 |
+
+## 出没关卡记录
+
+- [[1-7 暴君]]（该关卡共计刷新 **28 只** 源石虫与 12 只源石虫·α）`,
+      },
+    ],
+  });
+
+  // 7. 关卡数据：1-7 暴君
+  const stage17 = await seedArticleWithHistory({
+    slug: "stage-1-7",
+    categoryId: catStages.id,
+    authorId: admin.id,
+    isFeatured: true,
+    viewCount: 742,
+    tagSlugs: ["mainline-stage", "drop-orirock"],
+    revisions: [
+      {
+        editorId: admin.id,
+        changeSummary: "录入主线关卡 1-7 基础场地参数与敌方构成",
+        title: "1-7 暴君",
+        subtitle: "第一章 黑暗时代·下 · 主线作战关卡数据",
+        summary:
+          "主线第一章核心资源关卡，理智消耗仅 6 点，固定掉落固源岩（1~2 个），收录关卡场地参数、敌方列表与掉落样本。",
+        rarity: "MECHANIC",
+        coverEmoji: "🪨",
+        infobox: [
+          { key: "关卡编号", value: "1-7", highlight: true },
+          { key: "所属章节", value: "第一章 · 黑暗时代·下" },
+          { key: "推荐平均等级", value: "普通 Lv.12" },
+          { key: "理智消耗", value: "6 理智（失败返还 5）", highlight: true },
+          { key: "部署上限 / 目标生命", value: "8 人 / 3 点（突袭 1 点）" },
+          { key: "初始费用 / 上限", value: "10 / 99" },
+          { key: "敌方单位总数", value: "57" },
+          { key: "常规固定掉落", value: "固源岩 × 1~2" },
+        ],
+        tagNames: ["主线关卡", "固源岩系"],
+        minutesAgo: 2000,
+        content: `## 关卡基础参数
+
+- **解锁条件**：3星通关主线 1-6 灾难
+- **场景预置装置**：震撼装置 × 2（手动触发后晕眩范围内敌方单位）
+- **突袭附加条件**：我方防御点可承受的敌方数量变为 **1**`,
+      },
+      {
+        editorId: editor.id,
+        changeSummary: "补充企鹅物流掉落统计概率表与敌方波次数量明细",
+        title: "1-7 暴君",
+        subtitle: "第一章 黑暗时代·下 · 主线作战关卡数据",
+        summary:
+          "主线第一章核心资源关卡，理智消耗仅 6 点，固定掉落固源岩（单件期望 4.82 理智）。完整收录场地参数、敌方构成与材料掉率表。",
+        rarity: "MECHANIC",
+        coverEmoji: "🪨",
+        infobox: [
+          { key: "关卡编号", value: "1-7", highlight: true },
+          { key: "所属章节", value: "第一章 · 黑暗时代·下" },
+          { key: "推荐平均等级", value: "普通 Lv.12" },
+          { key: "理智消耗", value: "6 理智（单件固源岩 ≈ 4.82 理智）", highlight: true },
+          { key: "部署上限 / 目标生命", value: "8 人 / 3 点（突袭 1 点）" },
+          { key: "初始费用 / 上限", value: "10 / 99" },
+          { key: "敌方单位总数", value: "57" },
+          { key: "常规固定掉落", value: "固源岩 × 1~2 (掉率 124.5%)" },
+        ],
+        tagNames: ["主线关卡", "固源岩系"],
+        minutesAgo: 210,
+        content: `## 关卡场地与突袭参数
+
+| 参数项 | 普通作战 | 突袭作战 |
+| :--- | :--- | :--- |
+| 理智消耗 | 6 | 6 |
+| 目标生命点 | 3 | **1**（突袭条件：防御点生命变为 1） |
+| 初始部署费用 / 上限 | 10 / 99 | 10 / 99 |
+| 部署人数上限 | 8 | 8 |
+| 场景装置 | 震撼装置 × 2（消耗 5 费用引爆眩晕） | 震撼装置 × 2 |
+
+## 敌方出没单位明细（总计 57）
+
+| 敌方单位 | 编号 | 级别 | 数量 | 关键属性备注 |
+| :--- | :--- | :--- | :--- | :--- |
+| [[源石虫]] | B1 | 普通 | **28** | 生命 550 / 双抗 0 |
+| 源石虫·α | B2 | 普通 | **12** | 生命 1050 / 双抗 0 |
+| 士兵 | S1 | 普通 | **10** | 生命 1650 / 防御 100 |
+| 暴徒 | K1 | 普通 | **6** | 生命 1500 / 攻击 260 |
+| 萨卡兹大剑手 | W1 | 精英 | **1** | 生命 10000 / 攻击 600 / 法抗 20 |
+
+## 材料掉落率统计表
+
+| 掉落材料 | 掉落类别 | 综合掉落率 | 单件期望理智 |
+| :--- | :--- | :--- | :--- |
+| **固源岩** | 常规固定（1~2个） | **124.5%** | **4.82 理智** |
+| 基础作战记录 | 常规额外 | 24.8% | 24.19 理智 |
+| 酯原料 | 常规小概率 | 10.2% | 58.82 理智 |
+| 代糖 / 破损装置 / 源岩 | 常规次要掉落 | 4.5% ~ 8.1% | — |`,
+      },
+    ],
+  });
+
+  // 8. 关卡数据：7-18 爱国者之死
+  await seedArticleWithHistory({
+    slug: "stage-7-18",
+    categoryId: catStages.id,
+    authorId: admin.id,
+    isFeatured: true,
+    viewCount: 495,
+    tagSlugs: ["mainline-stage", "enemy-boss"],
+    revisions: [
+      {
+        editorId: admin.id,
+        changeSummary: "录入第七章关底 7-18 场地参数与首领波次数据",
+        title: "7-18 爱国者之死",
+        subtitle: "第七章 苦难摇篮 · 关底首领关卡数据",
+        summary:
+          "第七章关底首领作战关卡，驻守领袖为「爱国者」。收录关卡初始费用、战术地雷参数、突袭生命加成及全新装置掉率。",
+        rarity: "MECHANIC",
         coverEmoji: "🗺️",
         infobox: [
-          { key: "所属章节", value: "第一章 · 边境苏醒", highlight: true },
-          { key: "推荐等级", value: "Lv.1 ~ Lv.15", highlight: true },
-          { key: "环境机制", value: "电磁尘暴（未激活信标区域视野受限）" },
-          { key: "传送锚点数", value: "5 处" },
-          { key: "收集要素", value: "补给箱 × 12 / 录音日志 × 4" },
-          { key: "驻守首领", value: "区域首领 · 自律机关阿尔法" },
+          { key: "关卡编号", value: "7-18", highlight: true },
+          { key: "所属章节", value: "第七章 · 苦难摇篮" },
+          { key: "推荐平均等级", value: "精英二 Lv.20" },
+          { key: "理智消耗", value: "21 理智", highlight: true },
+          { key: "部署上限 / 目标生命", value: "8 人 / 3 点生命" },
+          { key: "初始费用 / 上限", value: "20 / 99" },
+          { key: "敌方单位总数", value: "44（含领袖：爱国者）" },
+          { key: "核心常规掉落", value: "全新装置（罕见）/ 固源岩组" },
         ],
-        tagNames: ["探索收集", "主线解锁", "占位模板", "开荒推荐"],
-        minutesAgo: 1400,
-        content: `## 区域概览
+        tagNames: ["主线关卡", "领袖敌人"],
+        minutesAgo: 520,
+        content: `## 关卡基础与突袭参数
 
-**灰烬前哨站**是玩家进入游戏后接触的首个箱庭探索区域模板。地图由「废弃停机坪」「北侧瞭望塔」与「中央熔炉」三个子区块连通构成。
+| 参数项 | 普通作战 | 突袭作战 |
+| :--- | :--- | :--- |
+| 理智消耗 | 21 | 21 |
+| 初始费用 / 费用上限 | 20 / 99 | 20 / 99 |
+| 部署人数上限 | 8 | 8 |
+| 预置战术道具 | **干扰地雷 × 3**（部署费用 5，造成 2500 真实伤害并使目标受到伤害 +50% 持续 10s） | 干扰地雷 × 3 |
+| 突袭附加条件 | — | [[爱国者]] 的生命值提升至 **130%（58,500）** |
 
-## 关键探索收集点
+## 核心敌方单位构成（总计 44）
 
-1. **北侧瞭望塔顶层**：攀爬折叠梯激活第 2 处信标后，开启金色补给箱可获得 [[防具模组 · 守望者战术披风]]。
-2. **废弃工坊暗室**：接通两处导流阀可提前收集 **星铁矿簇 × 8**，用于后续锻造 [[制式武装 · 星轨脉冲刃]]。
-3. **中央熔炉升降梯**：集齐两枚门禁密钥后解锁关底首领 [[区域首领 · 自律机关阿尔法]] 讨伐战。`,
+| 敌方单位 | 编号 | 级别 | 数量 | 核心三维数据 |
+| :--- | :--- | :--- | :--- | :--- |
+| [[爱国者]] | R6 | 领袖 | **1** | 生命 45,000 / 一阶段防御 2,100 & 法抗 90 |
+| 游击队盾卫 | — | 精英 | **5** | 生命 15,000 / 防御 1,200 / 法抗 30（嘲讽周围远程攻击） |
+| 游击队传令兵 | — | 普通 | **8** | 生命 6,500 / 在场令敌方全体攻防提升 |
+| 萨卡兹狙击手 / 战士 | — | 普通 | **30** | 常规萨卡兹作战编制 |
+
+## 常规掉落概率表
+
+| 掉落物品 | 稀有度 | 掉落率 |
+| :--- | :--- | :--- |
+| **全新装置** | 3级蓝色材料 | **23.8%** |
+| 固源岩组 | 3级蓝色材料 | 18.2% |
+| 装置 | 2级绿色材料 | 31.5% |`,
       },
     ],
   });
 
-  // 词条 7：核心战斗机制模板
+  // 9. 材料数据：D32钢（包含一个未创建的红链 [[双极纳米片]] 方便演示点击红链直接创建新材料数据！）
   await seedArticleWithHistory({
-    slug: "elemental-resonance-system",
-    categoryId: catMechanics.id,
+    slug: "d32-steel",
+    categoryId: catMaterials.id,
     authorId: editor.id,
     isFeatured: true,
-    isPlaceholder: true,
-    viewCount: 245,
-    tagSlugs: [
-      "elemental-resonance",
-      "order-affinity",
-      "template-entry",
-      "beginner-friendly",
-    ],
+    viewCount: 368,
+    tagSlugs: ["faction-rhodes"],
     revisions: [
       {
         editorId: editor.id,
-        changeSummary: "编写底层战斗破韧与共鸣公式初稿",
-        title: "核心机制 · 属性共鸣与破韧系统",
-        subtitle: "底层战斗乘区与失衡机制详解",
+        changeSummary: "录入五级材料「D32钢」加工站配方与六星干员需求统计",
+        title: "D32钢",
+        subtitle: "MTL-SL-DS · 五级精英化与技能专精合成材料",
         summary:
-          "解析游戏核心战斗中的白条韧性削减规则、双属性交汇共鸣效果与伤害乘区公式。",
-        rarity: "MECHANIC",
-        coverEmoji: "⚡",
+          "五级高阶金属合成材料（编号 MTL-SL-DS），无法由常规关卡直接掉落，需通过加工站由三水锰矿、五水研磨石与 RMA70-24 合成。",
+        rarity: "LEGENDARY",
+        coverEmoji: "🔩",
         infobox: [
-          { key: "系统分类", value: "核心战斗底层机制", highlight: true },
-          { key: "适用阶段", value: "全时期核心" },
-          { key: "解锁条件", value: "默认开启" },
-          { key: "核心乘区", value: "失衡易伤 150% 独立乘区", highlight: true },
-          { key: "适用版本", value: "v0.1.0 模板版" },
+          { key: "物品分类", value: "5级养成材料（金色）", highlight: true },
+          { key: "物品档案编号", value: "MTL-SL-DS" },
+          { key: "主要用途", value: "六星干员精二 / 技能专精三", highlight: true },
+          { key: "加工站配方", value: "三水锰矿×1 + 五水研磨石×1 + RMA70-24×1" },
+          { key: "合成龙门币消耗", value: "400 龙门币" },
+          { key: "基建心情消耗", value: "8 点心情" },
+          { key: "关卡直接掉落", value: "无常规掉落（仅加工站合成/活动兑换）" },
         ],
-        tagNames: ["元素共鸣", "秩序属性", "占位模板", "开荒推荐"],
-        minutesAgo: 1700,
-        content: `## 韧性条与失衡状态
+        tagNames: ["罗德岛"],
+        minutesAgo: 410,
+        content: `## 加工站合成配方表
 
-精英敌怪与首领生命条下方均设有一条**白值韧性槽**。当角色使用战技或重击命中弱点属性时，将按技能削韧系数削减目标韧性。
+| 产出物品 | 子材料 1 | 子材料 2 | 子材料 3 | 龙门币消耗 | 心情消耗 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **D32钢 × 1** | 三水锰矿 × 1 | 五水研磨石 × 1 | RMA70-24 × 1 | 400 | 8 点 |
 
-当韧性归零时，敌方进入 **失衡瘫痪** 状态：
-- 强制打断当前蓄力招式；
-- 受到的所有最终伤害乘以 **1.5 倍** 独立易伤系数。`,
-      },
-      {
-        editorId: admin.id,
-        changeSummary: "补充双属性共鸣反应对照表与实战案例",
-        title: "核心机制 · 属性共鸣与破韧系统",
-        subtitle: "底层战斗乘区与失衡机制详解",
-        summary:
-          "解析游戏核心战斗中的韧性削减规则、双属性共鸣连携反应表与独立易伤乘区公式。",
-        rarity: "MECHANIC",
-        coverEmoji: "⚡",
-        infobox: [
-          { key: "系统分类", value: "核心战斗底层机制", highlight: true },
-          { key: "适用阶段", value: "全时期核心" },
-          { key: "解锁条件", value: "序章教学自动解锁" },
-          { key: "核心乘区", value: "失衡易伤 150% ~ 200% 独立乘区", highlight: true },
-          { key: "代表联动", value: "零号观测者 + 战术信使艾可" },
-        ],
-        tagNames: ["元素共鸣", "秩序属性", "占位模板", "开荒推荐"],
-        minutesAgo: 210,
-        content: `## 韧性条与失衡状态
+> 同级五级养成材料还包括 [[双极纳米片]] 与聚合剂（点击虚线红链可直接新建对应五级材料数据词条）。
 
-精英敌怪与首领（如 [[区域首领 · 自律机关阿尔法]]）生命条下方均设有**韧性槽**。当角色使用战技、终结技或匹配弱点属性攻击时，将快速削减目标韧性。
+## 部分需求干员消耗统计
 
-当韧性归零时，敌方进入 **失衡瘫痪** 状态：
-- 强制中断当前蓄力动作；
-- 暴露弱点部位，全队对其造成的最终伤害享受 **150%** 基础独立易伤乘区。
-
-## 属性共鸣对照表（占位示例）
-
-| 先手附着 | 后手触发 | 共鸣反应名称 | 实战效果说明 |
-| :--- | :--- | :--- | :--- |
-| 秩序属性 | 元素共鸣 | **谐振坍缩** | 立即削减目标 25% 剩余韧性上限，并返还全队 8 点能量 |
-| 虚空属性 | 物理破甲 | **裂隙侵蚀** | 持续 10 秒降低目标 25% 物理与全属性防御力 |
-| 秩序属性 | 虚空属性 | **湮灭冲击** | 造成一次基于角色等级与精通倍率的范围真实伤害 |
-
-## 典型应用阵容
-
-使用 [[示例角色 · 战术信使艾可]] 后台持续施加「元素共鸣」底色，再由佩戴 [[制式武装 · 星轨脉冲刃]] 的 [[示例角色 · 零号观测者]] 前台高频触发**谐振坍缩**，是目前模板示例中最标准的速破盾体系。`,
+| 干员名称 | 消耗阶段 / 项目 | 需求数量 |
+| :--- | :--- | :--- |
+| [[银灰]] | 精英化阶段二 | **× 4** |
+| [[银灰]] | 三技能「真银斩」专精等级三 | **× 6** |
+| 风笛 / 陈 / 棘刺 | 精英化阶段二 | **× 4** |`,
       },
     ],
   });
 
-  // 词条 8：站点替换指南（含未创建词条红链示例）
-  await seedArticleWithHistory({
-    slug: "how-to-customize-game-wiki",
-    categoryId: catMechanics.id,
-    authorId: admin.id,
-    isFeatured: true,
-    isPlaceholder: false,
-    viewCount: 412,
-    tagSlugs: ["beginner-friendly"],
-    revisions: [
-      {
-        editorId: admin.id,
-        changeSummary: "发布通用游戏百科自定义配置与编辑语法指南",
-        title: "站点指南 · 如何替换为具体游戏百科",
-        subtitle: "三步将留空底座切换为任意游戏的专属 Wiki",
-        summary:
-          "介绍如何通过后台游戏壳配置、自定义图鉴分类 Infobox 模板以及 [[双向内链]] 语法快速搭建任意游戏百科。",
-        rarity: "MECHANIC",
-        coverEmoji: "🛠️",
-        infobox: [
-          { key: "文档性质", value: "站点配置与协作手册", highlight: true },
-          { key: "所需权限", value: "管理员 (ADMIN) / 编辑者 (EDITOR)" },
-          { key: "默认管理员", value: "admin / admin123", highlight: true },
-          { key: "默认协作者", value: "curator / editor123" },
-          { key: "支持语法", value: "GFM Markdown + [[词条内链]]" },
-        ],
-        tagNames: ["开荒推荐"],
-        minutesAgo: 90,
-        content: `## 为什么采用「具体游戏先留空」架构？
-
-本系统将**游戏外壳信息**、**图鉴分类字典**与**结构化信息卡（Infobox）字段模板**全部纳入数据库动态驱动，无需改动前端组件即可适配：
-
-- **角色收集 / 二次元 RPG**：干员、光锥/武器、圣遗物/驱动盘、深渊首领
-- **魂系 / 动作角色扮演**：武器战技、法术祷告、Boss 弱点表、地图篝火收集
-- **肉鸽 / 卡牌构筑 (Roguelike)**：卡牌图鉴、遗物道具、事件选项、流派套路
-- **生存建造 / 沙盒模拟**：合成配方表、生物群系、科技树建筑、作物产率
-
-## 三步切换为你的目标游戏
-
-1. **修改游戏壳全局配置**：使用管理员账号（\`admin\` / \`admin123\`）登录，进入顶部导航的 **【游戏壳配置】**，一键修改游戏名称、版本号、主题配色（5 套主题色实时切换）与全站公告。
-2. **定制分类与 Infobox 默认字段**：在后台为每个图鉴分类定义专属推荐属性（如将装备字段改为「法力消耗」「冷却缩减」），新建词条时可一键载入模板字段。
-3. **清理或替换占位词条**：后台支持一键批量清理带有「占位模板」标记的演示词条，保留你正式编写的游戏内容。
-
-## Wiki 特色编辑语法演示
-
-在正文中输入双括号语法即可自动生成词条内链：
-
-- **已存在的词条内链（高亮可跳转）**：例如 [[示例角色 · 零号观测者]] 或 [[制式武装 · 星轨脉冲刃]]。
-- **尚未创建的词条红链（点击直接创建）**：例如 [[待补充词条 · 隐藏首领欧米茄]] —— 点击该虚线链接会自动跳转至新建词条页并预填标题！`,
-      },
-    ],
-  });
-
-  // 5. 预置词条讨论评论
+  // 5. 预置数据校对讨论记录
   await prisma.comment.createMany({
     data: [
       {
-        articleId: zeroArticle.id,
+        articleId: silverAsh.id,
         authorId: editor.id,
         content:
-          "已核对 v0.1.0 模板面板数据，零号观测者在携带「星轨脉冲刃」时的四段普攻削韧值非常可观，可以点击右上角【历史版本】查看我补充的满级白值对比。",
+          "已补充银灰 LOR-X 三级模组（雪境猎手徽记）的 +230 生命与 +65 攻击白值，可在【历史版本】中对比 v2 与 v3 的面板变化。",
       },
       {
-        articleId: bladeArticle.id,
+        articleId: patriot.id,
         authorId: admin.id,
         content:
-          "后续确定具体游戏后，可以把锻造配方表格直接替换成对应游戏的合成树素材。",
+          "已核对 7-18 突袭条件下爱国者的生命倍率（45000 × 1.3 = 58500），一阶段法术抗性确认为 45+45=90。",
       },
       {
-        articleId: bossArticle.id,
+        articleId: stage17.id,
         authorId: editor.id,
         content:
-          "补充了背部散热核心的部位破坏提示，实测双人共鸣队可以在一轮过载护盾内直接打进瘫痪！",
+          "更新了 1-7 固源岩大样本统计掉率（124.5%，折合单件约 4.82 理智），方便与后续章节关卡对比理智效率。",
       },
     ],
   });
 
   console.log(
-    "✅ 种子数据写入完成！共创建 2 位演示用户、5 个图鉴分类、15 个多维标签与 8 篇多版本词条。"
+    "✅ 《明日方舟 · 罗德岛数据图鉴》种子数据写入完成！共创建 2 位用户、4 个数据分类、18 个多维标签与 9 篇干员/敌人/关卡/材料数据词条。"
   );
 }
 
