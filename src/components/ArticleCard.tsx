@@ -19,22 +19,26 @@ export function ArticleCard({ article }: { article: ArticleSummaryDTO }) {
       className={`group flex flex-col justify-between rounded-2xl border bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md ${rarity.borderClass}`}
     >
       <div>
-        {/* Top bar: Emoji + Category + Rarity */}
+        {/* Top bar: Icon + Category + Rarity */}
         <div className="flex items-start justify-between gap-3">
-          <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-2xl">
-              {article.coverEmoji}
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-slate-700">
+              {article.coverImage ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={article.coverImage}
+                  alt={article.title}
+                  className="h-9 w-9 object-contain"
+                />
+              ) : (
+                article.coverEmoji
+              )}
             </span>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="text-[11px] font-medium text-accent-soft">
                   {article.category.name}
                 </span>
-                {article.isPlaceholder && (
-                  <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-500">
-                    占位模板
-                  </span>
-                )}
               </div>
               <h3 className="mt-0.5 line-clamp-1 text-base font-bold text-slate-900 transition group-hover:text-accent-soft">
                 {article.title}
@@ -51,7 +55,7 @@ export function ArticleCard({ article }: { article: ArticleSummaryDTO }) {
 
         {/* Summary */}
         <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-slate-600">
-          {article.summary || article.subtitle || "暂无词条简介"}
+          {article.summary || article.subtitle || "暂无档案简介"}
         </p>
 
         {/* Highlighted Infobox preview */}
@@ -91,7 +95,7 @@ export function ArticleCard({ article }: { article: ArticleSummaryDTO }) {
           <span className="flex items-center gap-1" title="修订版本数">
             <History className="h-3 w-3" />v{article.currentRevNum}
           </span>
-          <span className="flex items-center gap-1" title="浏览次数">
+          <span className="flex items-center gap-1" title="调阅次数">
             <Eye className="h-3 w-3" />
             {article.viewCount}
           </span>

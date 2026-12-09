@@ -15,6 +15,7 @@ export interface ArticleSummaryDTO {
   summary: string;
   rarity: RarityKey;
   coverEmoji: string;
+  coverImage: string;
   infobox: InfoboxField[];
   isFeatured: boolean;
   isPlaceholder: boolean;
@@ -140,6 +141,7 @@ export async function queryArticles(
     summary: row.summary,
     rarity: normalizeRarity(row.rarity),
     coverEmoji: row.coverEmoji,
+    coverImage: row.coverImage,
     infobox: safeParseJson<InfoboxField[]>(row.infoboxData, []),
     isFeatured: row.isFeatured,
     isPlaceholder: row.isPlaceholder,

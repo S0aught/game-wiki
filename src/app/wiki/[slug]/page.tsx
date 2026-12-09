@@ -89,7 +89,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
         <div>
           <nav className="flex items-center gap-1.5 text-xs text-slate-500">
             <Link href="/codex" className="hover:text-slate-900">
-              图鉴数据库
+              档案一览
             </Link>
             <ChevronRight className="h-3.5 w-3.5" />
             <Link
@@ -104,11 +104,6 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
             <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
               {article.title}
             </h1>
-            {article.isPlaceholder && (
-              <span className="rounded-md border border-slate-200 bg-slate-100 px-2 py-0.5 text-xs text-slate-600">
-                通用占位模板
-              </span>
-            )}
           </div>
 
           {article.tags.length > 0 && (
@@ -183,6 +178,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
               title={article.title}
               subtitle={article.subtitle}
               coverEmoji={article.coverEmoji}
+              coverImage={article.coverImage}
               rarity={rarity}
               categoryName={article.category.name}
               categorySlug={article.category.slug}

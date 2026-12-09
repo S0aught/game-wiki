@@ -48,6 +48,7 @@ interface ArticleEditorFormProps {
     categoryId: string;
     rarity: RarityKey;
     coverEmoji: string;
+    coverImage?: string;
     isFeatured: boolean;
     infobox: InfoboxField[];
     tagIds: string[];
@@ -55,7 +56,18 @@ interface ArticleEditorFormProps {
   prefillTitle?: string;
 }
 
-const PRESET_EMOJIS = ["⚔️", "🗡️", "🛡️", "📡", "🤖", "🗺️", "⚡", "💠", "🔥", "💎"];
+const PRESET_ICONS = [
+  { label: "近卫", path: "/images/prts/guard.svg" },
+  { label: "术师", path: "/images/prts/caster.svg" },
+  { label: "狙击", path: "/images/prts/sniper.svg" },
+  { label: "重装", path: "/images/prts/defender.svg" },
+  { label: "先锋", path: "/images/prts/vanguard.svg" },
+  { label: "领袖敌方", path: "/images/prts/enemy-boss.svg" },
+  { label: "常规敌方", path: "/images/prts/enemy-normal.svg" },
+  { label: "作战关卡", path: "/images/prts/stage.svg" },
+  { label: "物资道具", path: "/images/prts/material.svg" },
+  { label: "专属模组", path: "/images/prts/module.svg" },
+];
 
 export function ArticleEditorForm({
   mode,
@@ -89,8 +101,9 @@ export function ArticleEditorForm({
   const [rarity, setRarity] = useState<RarityKey>(
     initialData?.rarity ?? "COMMON"
   );
-  const [coverEmoji, setCoverEmoji] = useState(
-    initialData?.coverEmoji ?? "⚔️"
+  const [coverEmoji] = useState(initialData?.coverEmoji ?? "PRTS");
+  const [coverImage, setCoverImage] = useState(
+    initialData?.coverImage || "/images/prts/guard.svg"
   );
   const [isFeatured, setIsFeatured] = useState(
     initialData?.isFeatured ?? false
@@ -173,6 +186,7 @@ export function ArticleEditorForm({
           categoryId,
           rarity,
           coverEmoji,
+          coverImage,
           isFeatured,
           infobox,
           tagIds: selectedTagIds,
@@ -330,29 +344,42 @@ export function ArticleEditorForm({
 
           <div>
             <label className="mb-1.5 block text-xs font-medium text-slate-700">
-              图标徽章 (Emoji)
+              档案图标 URL / 职业徽标
             </label>
-            <div className="flex items-center gap-2">
-              <input
-                type="text"
-                maxLength={4}
-                value={coverEmoji}
-                onChange={(e) => setCoverEmoji(e.target.value)}
-                className="w-16 rounded-xl border border-slate-300 bg-white py-2 text-center text-base text-slate-900 outline-none focus:border-accent"
-              />
-              <div className="flex flex-wrap gap-1">
-                {PRESET_EMOJIS.slice(0, 6).map((em) => (
-                  <button
-                    key={em}
-                    type="button"
-                    onClick={() => setCoverEmoji(em)}
-                    className="rounded-lg border border-slate-200 bg-slate-50 px-1.5 py-1 text-sm hover:border-accent hover:bg-white"
-                  >
-                    {em}
-                  </button>
-                ))}
-              </div>
-            </div>
+            <input
+              type="text"
+              value={coverImage}
+              onChange={(e) => setCoverImage(e.target.value)}
+              placeholder="/images/prts/guard.svg 或图片 URL"
+              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 outline-none focus:border-accent"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label className="mb-1.5 block text-xs font-medium text-slate-700">
+            快捷选择 PRTS 职业 / 档案图标
+          </label>
+          <div className="flex flex-wrap gap-1.5">
+            {PRESET_ICONS.map((icon) => {
+              const active = coverImage === icon.path;
+              return (
+                <button
+                  key={icon.path}
+                  type="button"
+                  onClick={() => setCoverImage(icon.path)}
+                  className={`inline-flex items-center gap-1.5 rounded-lg border px-2 py-1 text-xs transition ${
+                    active
+                      ? "border-accent bg-accent/10 font-semibold text-slate-900"
+                      : "border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 hover:bg-white"
+                  }`}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={icon.path} alt={icon.label} className="h-4 w-4" />
+                  {icon.label}
+                </button>
+              );
+            })}
           </div>
         </div>
 

@@ -91,6 +91,7 @@ export default async function EditArticlePage({
           categoryId: article.categoryId,
           rarity: normalizeRarity(article.rarity),
           coverEmoji: article.coverEmoji,
+          coverImage: article.coverImage,
           isFeatured: article.isFeatured,
           infobox: safeParseJson<InfoboxField[]>(article.infoboxData, []),
           tagIds: article.tags.map((t) => t.tagId),

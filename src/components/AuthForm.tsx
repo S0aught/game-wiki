@@ -226,7 +226,7 @@ export function AuthForm() {
               <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
               <div>
                 <div className="text-xs font-semibold text-amber-900">
-                  总编管理员
+                  PRTS 终端管理员
                 </div>
                 <div className="mt-0.5 font-mono text-[11px] text-slate-500">
                   admin / admin123
@@ -242,7 +242,7 @@ export function AuthForm() {
               <Users className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
               <div>
                 <div className="text-xs font-semibold text-emerald-900">
-                  图鉴协作者
+                  人事部数据员
                 </div>
                 <div className="mt-0.5 font-mono text-[11px] text-slate-500">
                   curator / editor123

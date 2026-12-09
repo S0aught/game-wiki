@@ -5,6 +5,7 @@ interface InfoboxCardProps {
   title: string;
   subtitle: string;
   coverEmoji: string;
+  coverImage?: string;
   rarity: RarityKey;
   categoryName: string;
   categorySlug: string;
@@ -18,6 +19,7 @@ export function InfoboxCard({
   title,
   subtitle,
   coverEmoji,
+  coverImage,
   rarity,
   categoryName,
   categorySlug,
@@ -41,8 +43,17 @@ export function InfoboxCard({
       <div
         className={`bg-gradient-to-br ${rarityCfg.glowClass} border-b border-slate-200 p-5 text-center`}
       >
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-slate-200 bg-white text-4xl shadow-sm">
-          {coverEmoji}
+        <div className="mx-auto flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border border-slate-200 bg-white text-sm font-bold text-slate-700 shadow-sm">
+          {coverImage ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={coverImage}
+              alt={title}
+              className="h-12 w-12 object-contain"
+            />
+          ) : (
+            coverEmoji
+          )}
         </div>
         <div className="mt-3 flex justify-center">
           <span
@@ -58,7 +69,7 @@ export function InfoboxCard({
       {/* Structured Infobox Key-Value Rows */}
       <div className="divide-y divide-slate-100">
         <div className="bg-slate-50 px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-          结构化图鉴属性 (Infobox)
+          PRTS 档案基础数据
         </div>
 
         {infobox.length > 0 ? (
@@ -72,7 +83,9 @@ export function InfoboxCard({
               </span>
               <span
                 className={`col-span-7 text-right font-medium ${
-                  field.highlight ? "font-semibold text-accent-soft" : "text-slate-600"
+                  field.highlight
+                    ? "font-semibold text-accent-soft"
+                    : "text-slate-600"
                 }`}
               >
                 {field.value}
@@ -81,7 +94,7 @@ export function InfoboxCard({
           ))
         ) : (
           <div className="px-4 py-4 text-center text-xs text-slate-400">
-            暂未配置结构化属性
+            暂未录入档案参数
           </div>
         )}
       </div>
@@ -89,7 +102,7 @@ export function InfoboxCard({
       {/* Meta Footer */}
       <div className="border-t border-slate-200 bg-slate-50 px-4 py-3 text-[11px] text-slate-500">
         <div className="flex items-center justify-between py-0.5">
-          <span>所属分类</span>
+          <span>所属板块</span>
           <Link
             href={`/codex?category=${categorySlug}`}
             className="font-medium text-accent-soft hover:underline"
@@ -102,7 +115,7 @@ export function InfoboxCard({
           <span className="font-mono text-slate-700">v{currentRevNum}</span>
         </div>
         <div className="flex items-center justify-between py-0.5">
-          <span>累计浏览 / 更新</span>
+          <span>累计调阅 / 更新</span>
           <span>
             {viewCount} 次 · {formattedDate}
           </span>

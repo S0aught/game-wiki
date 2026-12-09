@@ -9,12 +9,12 @@ datasource db {
 
 model SiteConfig {
   id              String   @id @default("default")
-  gameName        String   @default("待命名游戏 · Project Wiki")
-  wikiSubtitle    String   @default("通用可配置游戏图鉴与机制百科底座")
-  gameDescription String   @default("这是一个面向任意游戏品类的模块化全栈百科底座。当前展示词条为标准占位模板，确定具体游戏后可在后台一键替换站点信息与图鉴分类。")
-  gameVersion     String   @default("v0.1.0 模板占位版")
-  genreTags       String   @default("游戏待定, 图鉴数据库, 协作百科")
-  announcement    String   @default("提示：当前处于「通用游戏留空模板」模式。管理员可前往【游戏壳配置】随时填入目标游戏的名称、主题色与专属分类字段。")
+  gameName        String   @default("PRTS · 明日方舟数据百科")
+  wikiSubtitle    String   @default("玩家共同构筑的明日方舟中文数据图鉴")
+  gameDescription String   @default("参考 PRTS Wiki 架构构建的《明日方舟》结构化资料库，收录干员属性与专精数据、敌方档案、作战关卡参数、物资道具及专属模组资料。")
+  gameVersion     String   @default("PRTS 终端数据库 v2.4")
+  genreTags       String   @default("干员一览, 敌人一览, 关卡一览, 道具资料")
+  announcement    String   @default("欢迎来到 PRTS 罗德岛终端资料库：支持按多维标签检索干员/敌人/关卡参数，并可通过【历史版本】对比数值修订记录。")
   accentTheme     String   @default("neutral")
   updatedAt       DateTime @updatedAt
 }
@@ -72,8 +72,8 @@ model Article {
   summary       String       @default("")
   content       String
   rarity        String       @default("COMMON") // LEGENDARY | EPIC | RARE | COMMON | MECHANIC
-  coverEmoji    String       @default("💠")
-  coverImage    String       @default("")
+  coverEmoji    String       @default("PRTS")
+  coverImage    String       @default("/images/prts/guard.svg")
   infoboxData   String       @default("[]") // JSON: Array<{ key: string; value: string; highlight?: boolean }>
   status        String       @default("PUBLISHED") // PUBLISHED | DRAFT
   isFeatured    Boolean      @default(false)
@@ -110,8 +110,8 @@ model Revision {
   summary        String   @default("")
   content        String
   rarity         String   @default("COMMON")
-  coverEmoji     String   @default("💠")
-  coverImage     String   @default("")
+  coverEmoji     String   @default("PRTS")
+  coverImage     String   @default("/images/prts/guard.svg")
   infoboxData    String   @default("[]")
   tagsSnapshot   String   @default("[]")
   changeSummary  String   @default("编辑词条")

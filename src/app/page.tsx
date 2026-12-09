@@ -179,9 +179,9 @@ export default async function HomePage() {
       <section>
         <div className="mb-4 flex items-center justify-between">
           <div>
-            <h2 className="text-lg font-bold text-slate-900">图鉴分类导航</h2>
+            <h2 className="text-lg font-bold text-slate-900">游戏数据导航</h2>
             <p className="text-xs text-slate-500">
-              点击分类直接进入多维筛选图鉴，每个分类均内置独立 Infobox 属性模板
+              参考 PRTS Wiki 核心资料板块划分，每个板块内置专属档案属性字段
             </p>
           </div>
           <Link
@@ -193,7 +193,7 @@ export default async function HomePage() {
           </Link>
         </div>
 
-        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-5">
           {categories.map((cat) => {
             const Icon = CATEGORY_ICONS[cat.icon] ?? BookOpen;
             return (
@@ -226,9 +226,9 @@ export default async function HomePage() {
       <section>
         <div className="mb-4 flex items-center justify-between">
           <div>
-            <h2 className="text-lg font-bold text-slate-900">精选与核心词条</h2>
+            <h2 className="text-lg font-bold text-slate-900">核心数据档案速览</h2>
             <p className="text-xs text-slate-500">
-              卡片直接预览词条稀有度与关键结构化 Infobox 属性
+              预览干员面板、敌方抗性、作战关卡与物资模组的关键数值摘要
             </p>
           </div>
           <Link
@@ -253,9 +253,9 @@ export default async function HomePage() {
           <div className="flex items-center gap-2">
             <History className="h-5 w-5 text-accent-soft" />
             <div>
-              <h2 className="text-base font-bold text-slate-900">最近百科修订动态</h2>
+              <h2 className="text-base font-bold text-slate-900">最近更改</h2>
               <p className="text-xs text-slate-500">
-                记录每一次词条内容与 Infobox 数值的版本快照更新
+                同步记录每一次档案正文与数值面板的版本修订快照
               </p>
             </div>
           </div>

@@ -11,11 +11,13 @@ interface SearchPageProps {
 
 const HOT_KEYWORDS = [
   "银灰",
-  "艾雅法拉",
-  "桃金娘",
+  "能天使",
+  "塞雷娅",
   "爱国者",
   "1-7",
+  "CE-6",
   "D32钢",
+  "雪境猎手徽记",
 ];
 
 export default async function SearchPage({ searchParams }: SearchPageProps) {

@@ -54,7 +54,11 @@ export async function PUT(request: Request, context: RouteContext) {
     const categoryId = String(body.categoryId ?? existing.categoryId).trim();
     const rarity = normalizeRarity(body.rarity);
     const coverEmoji =
-      String(body.coverEmoji ?? existing.coverEmoji).trim() || "💠";
+      String(body.coverEmoji ?? existing.coverEmoji).trim() || "PRTS";
+    const coverImage =
+      typeof body.coverImage === "string"
+        ? body.coverImage.trim()
+        : existing.coverImage;
     const changeSummary =
       String(body.changeSummary ?? "").trim() || "修订词条内容与属性";
     const isFeatured =
@@ -106,6 +110,7 @@ export async function PUT(request: Request, context: RouteContext) {
           content,
           rarity,
           coverEmoji,
+          coverImage,
           infoboxData: infoboxJson,
           categoryId,
           isFeatured,
@@ -126,6 +131,7 @@ export async function PUT(request: Request, context: RouteContext) {
           content,
           rarity,
           coverEmoji,
+          coverImage,
           infoboxData: infoboxJson,
           tagsSnapshot: tagsSnapshotJson,
           changeSummary,

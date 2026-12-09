@@ -78,6 +78,7 @@ export async function POST(request: Request, context: RouteContext) {
           content: targetRevision.content,
           rarity: targetRevision.rarity,
           coverEmoji: targetRevision.coverEmoji,
+          coverImage: targetRevision.coverImage,
           infoboxData: targetRevision.infoboxData,
           currentRevNum: nextRevNum,
           tags: {
@@ -96,6 +97,7 @@ export async function POST(request: Request, context: RouteContext) {
           content: targetRevision.content,
           rarity: targetRevision.rarity,
           coverEmoji: targetRevision.coverEmoji,
+          coverImage: targetRevision.coverImage,
           infoboxData: targetRevision.infoboxData,
           tagsSnapshot: targetRevision.tagsSnapshot,
           changeSummary: `回滚至历史版本 v${targetRevNum}`,

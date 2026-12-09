@@ -56,7 +56,8 @@ export async function POST(request: Request) {
     const content = String(body.content ?? "").trim();
     const categoryId = String(body.categoryId ?? "").trim();
     const rarity = normalizeRarity(body.rarity);
-    const coverEmoji = String(body.coverEmoji ?? "💠").trim() || "💠";
+    const coverEmoji = String(body.coverEmoji ?? "PRTS").trim() || "PRTS";
+    const coverImage = String(body.coverImage ?? "/images/prts/guard.svg").trim();
     const isFeatured = Boolean(body.isFeatured);
     const changeSummary =
       String(body.changeSummary ?? "").trim() || "初始创建词条";
@@ -105,6 +106,7 @@ export async function POST(request: Request) {
           content,
           rarity,
           coverEmoji,
+          coverImage,
           infoboxData: infoboxJson,
           status: "PUBLISHED",
           isFeatured: user.role === "ADMIN" ? isFeatured : false,
@@ -128,6 +130,7 @@ export async function POST(request: Request) {
           content,
           rarity,
           coverEmoji,
+          coverImage,
           infoboxData: infoboxJson,
           tagsSnapshot: tagsSnapshotJson,
           changeSummary,
