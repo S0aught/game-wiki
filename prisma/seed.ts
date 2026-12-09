@@ -29,7 +29,7 @@ async function main() {
       genreTags: "干员数据, 敌人档案, 关卡参数, 材料配方",
       announcement:
         "PRTS 数据库提示：当前收录干员满级信赖/模组面板、敌方三维抗性评级（S~E）及主线关卡理智掉率数据。协作者可通过【历史版本】对比数值修订记录。",
-      accentTheme: "cyan",
+      accentTheme: "neutral",
     },
   });
 

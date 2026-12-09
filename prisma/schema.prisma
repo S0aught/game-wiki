@@ -15,7 +15,7 @@ model SiteConfig {
   gameVersion     String   @default("v0.1.0 模板占位版")
   genreTags       String   @default("游戏待定, 图鉴数据库, 协作百科")
   announcement    String   @default("提示：当前处于「通用游戏留空模板」模式。管理员可前往【游戏壳配置】随时填入目标游戏的名称、主题色与专属分类字段。")
-  accentTheme     String   @default("indigo")
+  accentTheme     String   @default("neutral")
   updatedAt       DateTime @updatedAt
 }
 

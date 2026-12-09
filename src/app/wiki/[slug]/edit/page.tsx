@@ -62,14 +62,14 @@ export default async function EditArticlePage({
               修订词条 · 当前版本 v{article.currentRevNum}
             </span>
           </div>
-          <h1 className="mt-1 text-2xl font-bold text-white">
+          <h1 className="mt-1 text-2xl font-bold text-slate-900">
             编辑：{article.title}
           </h1>
         </div>
 
         <Link
           href={`/wiki/${article.slug}`}
-          className="inline-flex items-center gap-1 text-xs text-slate-400 transition hover:text-white"
+          className="inline-flex items-center gap-1 text-xs text-slate-500 transition hover:text-slate-900"
         >
           <ChevronLeft className="h-4 w-4" />
           返回词条详情

@@ -30,7 +30,7 @@ export default async function RootLayout({
     getCurrentUser(),
   ]);
 
-  const theme = ACCENT_THEMES[siteConfig.accentTheme] ?? ACCENT_THEMES.indigo;
+  const theme = ACCENT_THEMES[siteConfig.accentTheme] ?? ACCENT_THEMES.neutral;
 
   return (
     <html
@@ -42,9 +42,9 @@ export default async function RootLayout({
         } as React.CSSProperties
       }
     >
-      <body className="flex min-h-screen flex-col bg-[#090d16] text-slate-100 antialiased">
+      <body className="flex min-h-screen flex-col bg-white text-slate-900 antialiased">
         {siteConfig.announcement.trim() && (
-          <div className="border-b border-accent/25 bg-accent/10 px-4 py-2 text-center text-xs text-slate-200">
+          <div className="border-b border-accent/20 bg-accent/5 px-4 py-2 text-center text-xs text-slate-700">
             <div className="mx-auto flex max-w-7xl items-center justify-center gap-2">
               <Megaphone className="h-3.5 w-3.5 shrink-0 text-accent-soft" />
               <span>{siteConfig.announcement}</span>

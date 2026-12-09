@@ -62,10 +62,10 @@ export function CommentSection({
   }
 
   return (
-    <section className="mt-10 rounded-2xl border border-slate-800 bg-[#0e1424] p-6">
+    <section className="mt-10 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
       <div className="mb-5 flex items-center gap-2">
         <MessageSquare className="h-5 w-5 text-accent-soft" />
-        <h2 className="text-base font-bold text-white">
+        <h2 className="text-base font-bold text-slate-900">
           词条讨论与补充 ({comments.length})
         </h2>
       </div>
@@ -76,7 +76,7 @@ export function CommentSection({
           {comments.map((c) => (
             <div
               key={c.id}
-              className="rounded-xl border border-slate-800/80 bg-slate-900/50 p-4"
+              className="rounded-xl border border-slate-200/80 bg-slate-50 p-4"
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
@@ -86,41 +86,41 @@ export function CommentSection({
                   >
                     {c.author.displayName.slice(0, 1).toUpperCase()}
                   </span>
-                  <span className="text-xs font-semibold text-slate-100">
+                  <span className="text-xs font-semibold text-slate-800">
                     {c.author.displayName}
                   </span>
                   {c.author.role === "ADMIN" && (
-                    <ShieldCheck className="h-3.5 w-3.5 text-amber-400" />
+                    <ShieldCheck className="h-3.5 w-3.5 text-amber-500" />
                   )}
                 </div>
-                <span className="text-[11px] text-slate-500">
+                <span className="text-[11px] text-slate-400">
                   {c.createdAt}
                 </span>
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-slate-300">
+              <p className="mt-2 text-xs leading-relaxed text-slate-700">
                 {c.content}
               </p>
             </div>
           ))}
         </div>
       ) : (
-        <p className="rounded-xl border border-dashed border-slate-800 py-6 text-center text-xs text-slate-500">
+        <p className="rounded-xl border border-dashed border-slate-200 py-6 text-center text-xs text-slate-400">
           暂无讨论，欢迎补充实测数据或机制细节。
         </p>
       )}
 
       {/* Post Form */}
-      <div className="mt-5 border-t border-slate-800 pt-5">
+      <div className="mt-5 border-t border-slate-200 pt-5">
         {isLoggedIn ? (
           <form onSubmit={handleSubmit} className="space-y-3">
-            {error && <p className="text-xs text-rose-400">{error}</p>}
+            {error && <p className="text-xs text-rose-600">{error}</p>}
             <textarea
               rows={3}
               required
               value={content}
               onChange={(e) => setContent(e.target.value)}
               placeholder="补充测试结论、配装心得或勘误建议..."
-              className="w-full rounded-xl border border-slate-700 bg-slate-950/90 p-3 text-xs text-white placeholder-slate-500 outline-none focus:border-accent"
+              className="w-full rounded-xl border border-slate-300 bg-white p-3 text-xs text-slate-900 placeholder-slate-400 outline-none focus:border-accent"
             />
             <div className="flex justify-end">
               <button
@@ -134,7 +134,7 @@ export function CommentSection({
             </div>
           </form>
         ) : (
-          <div className="flex items-center justify-between rounded-xl border border-slate-800 bg-slate-950/50 px-4 py-3 text-xs text-slate-400">
+          <div className="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-600">
             <span>登录后可参与词条讨论与勘误补充</span>
             <Link
               href={`/login?next=/wiki/${slug}`}

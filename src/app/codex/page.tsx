@@ -68,23 +68,23 @@ export default async function CodexPage({ searchParams }: CodexPageProps) {
               Codex Database
             </span>
           </div>
-          <h1 className="mt-1 text-2xl font-bold text-white sm:text-3xl">
+          <h1 className="mt-1 text-2xl font-bold text-slate-900 sm:text-3xl">
             图鉴数据库与多维筛选
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-slate-500">
             按分类、稀有度、多维标签与关键词（含 Infobox 属性值）组合筛选词条
           </p>
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-slate-400">
+        <div className="flex items-center gap-2 text-xs text-slate-500">
           <span>
-            当前匹配 <strong className="text-white">{articles.length}</strong>{" "}
+            当前匹配 <strong className="text-slate-900">{articles.length}</strong>{" "}
             条记录
           </span>
           {hasFilter && (
             <Link
               href="/codex"
-              className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-slate-300 transition hover:border-slate-500 hover:text-white"
+              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-slate-700 shadow-sm transition hover:border-slate-400 hover:text-slate-900"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               重置筛选
@@ -94,9 +94,9 @@ export default async function CodexPage({ searchParams }: CodexPageProps) {
       </div>
 
       {/* Multi-dimensional Filter Panel */}
-      <section className="space-y-4 rounded-2xl border border-slate-800 bg-[#0e1424] p-5">
+      <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2 text-xs font-semibold text-slate-300">
+          <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
             <Filter className="h-4 w-4 text-accent-soft" />
             筛选条件
           </div>
@@ -110,13 +110,13 @@ export default async function CodexPage({ searchParams }: CodexPageProps) {
             )}
             {activeTag && <input type="hidden" name="tag" value={activeTag} />}
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-500" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-slate-400" />
               <input
                 type="text"
                 name="q"
                 defaultValue={activeQuery || ""}
                 placeholder="筛选标题、属性关键词..."
-                className="w-full rounded-lg border border-slate-700 bg-slate-900/90 py-1.5 pl-8 pr-3 text-xs text-white placeholder-slate-500 outline-none focus:border-accent"
+                className="w-full rounded-lg border border-slate-300 bg-slate-50 py-1.5 pl-8 pr-3 text-xs text-slate-900 placeholder-slate-400 outline-none focus:border-accent focus:bg-white"
               />
             </div>
             <button
@@ -129,8 +129,8 @@ export default async function CodexPage({ searchParams }: CodexPageProps) {
         </div>
 
         {/* Category row */}
-        <div className="flex flex-wrap items-center gap-2 border-t border-slate-800/80 pt-3.5">
-          <span className="w-16 shrink-0 text-xs font-medium text-slate-400">
+        <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3.5">
+          <span className="w-16 shrink-0 text-xs font-medium text-slate-500">
             图鉴分类
           </span>
           <Link
@@ -142,7 +142,7 @@ export default async function CodexPage({ searchParams }: CodexPageProps) {
             className={`rounded-lg px-3 py-1 text-xs font-medium transition ${
               !activeCategory
                 ? "bg-accent text-white"
-                : "bg-slate-900 text-slate-300 hover:bg-slate-800"
+                : "bg-slate-100 text-slate-700 hover:bg-slate-200/70"
             }`}
           >
             全部
@@ -161,7 +161,7 @@ export default async function CodexPage({ searchParams }: CodexPageProps) {
                 className={`rounded-lg px-3 py-1 text-xs font-medium transition ${
                   isSelected
                     ? "bg-accent text-white"
-                    : "bg-slate-900 text-slate-300 hover:bg-slate-800"
+                    : "bg-slate-100 text-slate-700 hover:bg-slate-200/70"
                 }`}
               >
                 {cat.name}
@@ -172,8 +172,8 @@ export default async function CodexPage({ searchParams }: CodexPageProps) {
         </div>
 
         {/* Rarity row */}
-        <div className="flex flex-wrap items-center gap-2 border-t border-slate-800/80 pt-3.5">
-          <span className="w-16 shrink-0 text-xs font-medium text-slate-400">
+        <div className="flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3.5">
+          <span className="w-16 shrink-0 text-xs font-medium text-slate-500">
             稀有度
           </span>
           <Link
@@ -185,7 +185,7 @@ export default async function CodexPage({ searchParams }: CodexPageProps) {
             className={`rounded-lg px-3 py-1 text-xs font-medium transition ${
               !activeRarity
                 ? "bg-accent text-white"
-                : "bg-slate-900 text-slate-300 hover:bg-slate-800"
+                : "bg-slate-100 text-slate-700 hover:bg-slate-200/70"
             }`}
           >
             全部
@@ -205,7 +205,7 @@ export default async function CodexPage({ searchParams }: CodexPageProps) {
                 className={`rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
                   isSelected
                     ? cfg.badgeClass
-                    : "border-slate-800 bg-slate-900 text-slate-300 hover:border-slate-700"
+                    : "border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-slate-100"
                 }`}
               >
                 {cfg.label}
@@ -215,10 +215,10 @@ export default async function CodexPage({ searchParams }: CodexPageProps) {
         </div>
 
         {/* Multi-dimensional Tag Groups */}
-        <div className="space-y-2.5 border-t border-slate-800/80 pt-3.5">
+        <div className="space-y-2.5 border-t border-slate-100 pt-3.5">
           {Object.entries(tagsGrouped).map(([groupName, groupTags]) => (
             <div key={groupName} className="flex flex-wrap items-center gap-2">
-              <span className="w-16 shrink-0 text-xs font-medium text-slate-400">
+              <span className="w-16 shrink-0 text-xs font-medium text-slate-500">
                 {groupName}
               </span>
               {groupTags.map((tag) => {
@@ -234,8 +234,8 @@ export default async function CodexPage({ searchParams }: CodexPageProps) {
                     })}
                     className={`rounded-md border px-2.5 py-0.5 text-xs transition ${
                       isSelected
-                        ? "border-accent/60 bg-accent/20 text-accent-soft"
-                        : "border-slate-800 bg-slate-900/70 text-slate-400 hover:border-slate-700 hover:text-slate-200"
+                        ? "border-accent/50 bg-accent/10 font-medium text-accent-soft"
+                        : "border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 hover:text-slate-900"
                     }`}
                   >
                     #{tag.name}
@@ -255,11 +255,11 @@ export default async function CodexPage({ searchParams }: CodexPageProps) {
           ))}
         </div>
       ) : (
-        <div className="rounded-2xl border border-dashed border-slate-700 bg-slate-900/40 px-6 py-16 text-center">
-          <p className="text-base font-semibold text-slate-200">
+        <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-6 py-16 text-center">
+          <p className="text-base font-semibold text-slate-800">
             没有找到符合当前筛选条件的词条
           </p>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 text-xs text-slate-500">
             你可以放宽筛选维度，或直接重置全部筛选条件查看所有图鉴条目。
           </p>
           <Link

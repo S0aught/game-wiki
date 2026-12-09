@@ -33,60 +33,60 @@ export function WikiMarkdown({
   const processed = transformWikiLinks(content, titleToSlug);
 
   return (
-    <div className="space-y-4 text-sm leading-7 text-slate-200">
+    <div className="space-y-4 text-sm leading-7 text-slate-700">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
           h2: ({ children }) => (
-            <h2 className="mt-8 border-b border-slate-800 pb-2 text-xl font-bold text-white first:mt-0">
+            <h2 className="mt-8 border-b border-slate-200 pb-2 text-xl font-bold text-slate-900 first:mt-0">
               {children}
             </h2>
           ),
           h3: ({ children }) => (
-            <h3 className="mt-6 text-base font-bold text-slate-100">
+            <h3 className="mt-6 text-base font-bold text-slate-800">
               {children}
             </h3>
           ),
           p: ({ children }) => (
-            <p className="leading-7 text-slate-300">{children}</p>
+            <p className="leading-7 text-slate-700">{children}</p>
           ),
           ul: ({ children }) => (
-            <ul className="list-disc space-y-1.5 pl-5 text-slate-300">
+            <ul className="list-disc space-y-1.5 pl-5 text-slate-700">
               {children}
             </ul>
           ),
           ol: ({ children }) => (
-            <ol className="list-decimal space-y-1.5 pl-5 text-slate-300">
+            <ol className="list-decimal space-y-1.5 pl-5 text-slate-700">
               {children}
             </ol>
           ),
           blockquote: ({ children }) => (
-            <blockquote className="rounded-r-xl border-l-4 border-accent bg-accent/10 px-4 py-3 text-xs text-slate-200">
+            <blockquote className="rounded-r-xl border-l-4 border-accent bg-accent/5 px-4 py-3 text-xs text-slate-700">
               {children}
             </blockquote>
           ),
           code: ({ children }) => (
-            <code className="rounded bg-slate-800/90 px-1.5 py-0.5 font-mono text-xs text-accent-soft">
+            <code className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-accent-soft">
               {children}
             </code>
           ),
           table: ({ children }) => (
-            <div className="my-4 overflow-x-auto rounded-xl border border-slate-800">
+            <div className="my-4 overflow-x-auto rounded-xl border border-slate-200">
               <table className="w-full border-collapse text-left text-xs">
                 {children}
               </table>
             </div>
           ),
           thead: ({ children }) => (
-            <thead className="bg-slate-900/90 text-slate-200">{children}</thead>
+            <thead className="bg-slate-50 text-slate-700">{children}</thead>
           ),
           th: ({ children }) => (
-            <th className="border-b border-slate-800 px-3.5 py-2.5 font-semibold">
+            <th className="border-b border-slate-200 px-3.5 py-2.5 font-semibold">
               {children}
             </th>
           ),
           td: ({ children }) => (
-            <td className="border-b border-slate-800/60 px-3.5 py-2.5 text-slate-300">
+            <td className="border-b border-slate-100 px-3.5 py-2.5 text-slate-700">
               {children}
             </td>
           ),
@@ -99,8 +99,8 @@ export function WikiMarkdown({
                   href={url}
                   className={
                     isRedLink
-                      ? "border-b border-dashed border-amber-400/70 font-medium text-amber-300 transition hover:text-amber-200"
-                      : "font-medium text-accent-soft underline decoration-accent/40 underline-offset-4 transition hover:text-white"
+                      ? "border-b border-dashed border-amber-500/70 font-medium text-amber-700 transition hover:text-amber-800"
+                      : "font-medium text-accent-soft underline decoration-accent/40 underline-offset-4 transition hover:opacity-80"
                   }
                   title={isRedLink ? "该词条尚未创建，点击立即创建" : undefined}
                 >
@@ -113,7 +113,7 @@ export function WikiMarkdown({
                 href={url}
                 target="_blank"
                 rel="noreferrer"
-                className="text-accent-soft underline"
+                className="text-accent-soft underline hover:opacity-80"
               >
                 {children}
               </a>

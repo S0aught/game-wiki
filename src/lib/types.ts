@@ -1,6 +1,12 @@
 export type RarityKey = "LEGENDARY" | "EPIC" | "RARE" | "COMMON" | "MECHANIC";
 
-export type AccentThemeKey = "indigo" | "amber" | "emerald" | "rose" | "cyan";
+export type AccentThemeKey =
+  | "neutral"
+  | "indigo"
+  | "amber"
+  | "emerald"
+  | "rose"
+  | "cyan";
 
 export interface InfoboxField {
   key: string;
@@ -28,42 +34,42 @@ export const RARITY_CONFIG: Record<
   LEGENDARY: {
     label: "6★ · 六星 / 领袖",
     shortLabel: "6★ / 领袖",
-    badgeClass: "bg-amber-500/15 text-amber-300 border-amber-500/40",
-    borderClass: "border-amber-500/40 hover:border-amber-400/70",
-    glowClass: "from-amber-500/20 via-amber-500/5 to-transparent",
-    dotClass: "bg-amber-400",
+    badgeClass: "bg-amber-50 text-amber-700 border-amber-200",
+    borderClass: "border-amber-200 hover:border-amber-400",
+    glowClass: "from-amber-100/70 via-amber-50/40 to-white",
+    dotClass: "bg-amber-500",
   },
   EPIC: {
     label: "5★ · 五星 / 精英",
     shortLabel: "5★ / 精英",
-    badgeClass: "bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/40",
-    borderClass: "border-fuchsia-500/40 hover:border-fuchsia-400/70",
-    glowClass: "from-fuchsia-500/20 via-fuchsia-500/5 to-transparent",
-    dotClass: "bg-fuchsia-400",
+    badgeClass: "bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200",
+    borderClass: "border-fuchsia-200 hover:border-fuchsia-400",
+    glowClass: "from-fuchsia-100/70 via-fuchsia-50/40 to-white",
+    dotClass: "bg-fuchsia-500",
   },
   RARE: {
     label: "4★ · 四星 / 常规",
     shortLabel: "4★",
-    badgeClass: "bg-sky-500/15 text-sky-300 border-sky-500/40",
-    borderClass: "border-sky-500/40 hover:border-sky-400/70",
-    glowClass: "from-sky-500/20 via-sky-500/5 to-transparent",
-    dotClass: "bg-sky-400",
+    badgeClass: "bg-sky-50 text-sky-700 border-sky-200",
+    borderClass: "border-sky-200 hover:border-sky-400",
+    glowClass: "from-sky-100/70 via-sky-50/40 to-white",
+    dotClass: "bg-sky-500",
   },
   COMMON: {
     label: "3★ · 基础 / 普通",
     shortLabel: "基础",
-    badgeClass: "bg-slate-500/20 text-slate-300 border-slate-500/40",
-    borderClass: "border-slate-700 hover:border-slate-500",
-    glowClass: "from-slate-500/15 via-slate-500/5 to-transparent",
-    dotClass: "bg-slate-400",
+    badgeClass: "bg-slate-100 text-slate-700 border-slate-200",
+    borderClass: "border-slate-200 hover:border-slate-300",
+    glowClass: "from-slate-100/80 via-slate-50/40 to-white",
+    dotClass: "bg-slate-500",
   },
   MECHANIC: {
     label: "STAGE · 关卡数据",
     shortLabel: "关卡",
-    badgeClass: "bg-cyan-500/15 text-cyan-300 border-cyan-500/40",
-    borderClass: "border-cyan-500/35 hover:border-cyan-400/65",
-    glowClass: "from-cyan-500/20 via-cyan-500/5 to-transparent",
-    dotClass: "bg-cyan-400",
+    badgeClass: "bg-cyan-50 text-cyan-700 border-cyan-200",
+    borderClass: "border-cyan-200 hover:border-cyan-400",
+    glowClass: "from-cyan-100/70 via-cyan-50/40 to-white",
+    dotClass: "bg-cyan-500",
   },
 };
 
@@ -77,40 +83,47 @@ export const ACCENT_THEMES: Record<
     swatch: string;
   }
 > = {
+  neutral: {
+    name: "简约中性灰 (默认)",
+    desc: "克制干净的黑白灰中性强调色",
+    accentRgb: "24 24 27",
+    accentSoftRgb: "39 39 42",
+    swatch: "#18181b",
+  },
   cyan: {
-    name: "罗德岛终端青 (PRTS 默认)",
+    name: "罗德岛终端青",
     desc: "契合明日方舟罗德岛人事与作战终端界面风格",
-    accentRgb: "6 182 212",
-    accentSoftRgb: "34 211 238",
-    swatch: "#06b6d4",
+    accentRgb: "8 145 178",
+    accentSoftRgb: "14 116 144",
+    swatch: "#0891b2",
   },
   amber: {
     name: "源石琥珀金",
     desc: "契合至纯源石与高阶六星档案视觉色调",
-    accentRgb: "245 158 11",
-    accentSoftRgb: "251 191 36",
-    swatch: "#f59e0b",
+    accentRgb: "217 119 6",
+    accentSoftRgb: "180 83 9",
+    swatch: "#d97706",
   },
   indigo: {
     name: "深海靛蓝 (阿戈尔)",
-    desc: "冷静沉稳的深色数据库配色",
-    accentRgb: "99 102 241",
-    accentSoftRgb: "129 140 248",
-    swatch: "#6366f1",
+    desc: "冷静沉稳的经典数据库配色",
+    accentRgb: "79 70 229",
+    accentSoftRgb: "67 56 202",
+    swatch: "#4f46e5",
   },
   rose: {
     name: "危机合约绯红",
     desc: "高对比度战术警报与首领档案色调",
-    accentRgb: "244 63 94",
-    accentSoftRgb: "251 113 133",
-    swatch: "#f43f5e",
+    accentRgb: "225 29 72",
+    accentSoftRgb: "190 18 60",
+    swatch: "#e11d48",
   },
   emerald: {
     name: "医疗部翠绿",
     desc: "清爽高可读性的生物与医疗档案配色",
-    accentRgb: "16 185 129",
-    accentSoftRgb: "52 211 153",
-    swatch: "#10b981",
+    accentRgb: "5 150 105",
+    accentSoftRgb: "4 120 87",
+    swatch: "#059669",
   },
 };
 

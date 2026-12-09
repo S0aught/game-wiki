@@ -16,13 +16,13 @@ export function ArticleCard({ article }: { article: ArticleSummaryDTO }) {
   return (
     <Link
       href={`/wiki/${article.slug}`}
-      className={`group flex flex-col justify-between rounded-2xl border bg-[#0e1424] p-5 transition duration-200 hover:-translate-y-0.5 hover:bg-[#121a2e] ${rarity.borderClass}`}
+      className={`group flex flex-col justify-between rounded-2xl border bg-white p-5 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md ${rarity.borderClass}`}
     >
       <div>
         {/* Top bar: Emoji + Category + Rarity */}
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-700/80 bg-slate-900 text-2xl">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-2xl">
               {article.coverEmoji}
             </span>
             <div className="min-w-0">
@@ -31,12 +31,12 @@ export function ArticleCard({ article }: { article: ArticleSummaryDTO }) {
                   {article.category.name}
                 </span>
                 {article.isPlaceholder && (
-                  <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-400">
+                  <span className="rounded bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-500">
                     占位模板
                   </span>
                 )}
               </div>
-              <h3 className="mt-0.5 line-clamp-1 text-base font-bold text-white transition group-hover:text-accent-soft">
+              <h3 className="mt-0.5 line-clamp-1 text-base font-bold text-slate-900 transition group-hover:text-accent-soft">
                 {article.title}
               </h3>
             </div>
@@ -50,7 +50,7 @@ export function ArticleCard({ article }: { article: ArticleSummaryDTO }) {
         </div>
 
         {/* Summary */}
-        <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-slate-400">
+        <p className="mt-3 line-clamp-2 text-xs leading-relaxed text-slate-600">
           {article.summary || article.subtitle || "暂无词条简介"}
         </p>
 
@@ -60,12 +60,12 @@ export function ArticleCard({ article }: { article: ArticleSummaryDTO }) {
             {previewStats.map((stat) => (
               <div
                 key={stat.key}
-                className="rounded-lg border border-slate-800/90 bg-slate-900/70 px-2.5 py-1.5"
+                className="rounded-lg border border-slate-200/80 bg-slate-50 px-2.5 py-1.5"
               >
                 <div className="truncate text-[10px] text-slate-500">
                   {stat.key}
                 </div>
-                <div className="truncate text-xs font-medium text-slate-200">
+                <div className="truncate text-xs font-medium text-slate-800">
                   {stat.value}
                 </div>
               </div>
@@ -75,19 +75,19 @@ export function ArticleCard({ article }: { article: ArticleSummaryDTO }) {
       </div>
 
       {/* Footer: Tags + Meta */}
-      <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-800/80 pt-3">
+      <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
         <div className="flex flex-wrap gap-1">
           {article.tags.slice(0, 2).map((tag) => (
             <span
               key={tag.id}
-              className="rounded-md bg-slate-800/80 px-2 py-0.5 text-[11px] text-slate-300"
+              className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600"
             >
               #{tag.name}
             </span>
           ))}
         </div>
 
-        <div className="flex shrink-0 items-center gap-3 text-[11px] text-slate-500">
+        <div className="flex shrink-0 items-center gap-3 text-[11px] text-slate-400">
           <span className="flex items-center gap-1" title="修订版本数">
             <History className="h-3 w-3" />v{article.currentRevNum}
           </span>

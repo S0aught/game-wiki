@@ -3,8 +3,9 @@
 @tailwind utilities;
 
 :root {
-  --accent-rgb: 99 102 241;
-  --accent-soft-rgb: 129 140 248;
+  color-scheme: light;
+  --accent-rgb: 24 24 27;
+  --accent-soft-rgb: 39 39 42;
 }
 
 html {
@@ -12,8 +13,8 @@ html {
 }
 
 body {
-  background-color: #090d16;
-  color: #e2e8f0;
+  background-color: #ffffff;
+  color: #0f172a;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
@@ -24,14 +25,14 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #090d16;
+  background: #f8fafc;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #cbd5e1;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #94a3b8;
 }

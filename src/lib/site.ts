@@ -21,14 +21,14 @@ const DEFAULT_SITE_CONFIG: SiteConfigDTO = {
   gameVersion: "PRTS 数据终端 v2.4",
   genreTags: "干员数据, 敌人档案, 关卡参数, 材料配方",
   announcement: "",
-  accentTheme: "cyan",
+  accentTheme: "neutral",
 };
 
 export function normalizeAccentTheme(val?: string | null): AccentThemeKey {
   if (val && val in ACCENT_THEMES) {
     return val as AccentThemeKey;
   }
-  return "cyan";
+  return "neutral";
 }
 
 export async function getSiteConfig(): Promise<SiteConfigDTO> {

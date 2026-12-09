@@ -26,9 +26,9 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
   return (
     <div className="mx-auto max-w-6xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
       {/* Search Header */}
-      <section className="rounded-2xl border border-slate-800 bg-[#0e1424] p-6 sm:p-8">
-        <h1 className="text-2xl font-bold text-white">全站百科检索</h1>
-        <p className="mt-1 text-sm text-slate-400">
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+        <h1 className="text-2xl font-bold text-slate-900">全站百科检索</h1>
+        <p className="mt-1 text-sm text-slate-500">
           支持检索词条标题、副标题、摘要、Markdown 正文以及 Infobox 结构化属性值
         </p>
 
@@ -41,7 +41,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
               defaultValue={query}
               placeholder="输入关键词开始搜索..."
               autoFocus
-              className="w-full rounded-xl border border-slate-700 bg-slate-950/90 py-2.5 pl-10 pr-4 text-sm text-white placeholder-slate-500 outline-none focus:border-accent focus:ring-1 focus:ring-accent"
+              className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-4 text-sm text-slate-900 placeholder-slate-400 outline-none focus:border-accent focus:ring-1 focus:ring-accent"
             />
           </div>
           <button
@@ -58,7 +58,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
             <Link
               key={kw}
               href={`/search?q=${encodeURIComponent(kw)}`}
-              className="rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1 text-slate-300 transition hover:border-accent/50 hover:text-accent-soft"
+              className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-slate-700 transition hover:border-accent/50 hover:bg-white hover:text-accent-soft"
             >
               {kw}
             </Link>
@@ -69,15 +69,15 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
       {/* Results */}
       {query ? (
         <section className="space-y-4">
-          <div className="flex items-center justify-between text-sm text-slate-300">
+          <div className="flex items-center justify-between text-sm text-slate-600">
             <span>
-              关键词「<strong className="text-white">{query}</strong>」共找到{" "}
+              关键词「<strong className="text-slate-900">{query}</strong>」共找到{" "}
               <strong className="text-accent-soft">{results.length}</strong>{" "}
               条相关词条
             </span>
             <Link
               href="/codex"
-              className="text-xs text-slate-400 transition hover:text-white"
+              className="text-xs text-slate-500 transition hover:text-slate-900"
             >
               前往多维图鉴筛选 →
             </Link>
@@ -90,11 +90,11 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
               ))}
             </div>
           ) : (
-            <div className="rounded-2xl border border-dashed border-slate-700 bg-slate-900/40 px-6 py-14 text-center">
-              <p className="text-base font-semibold text-slate-200">
+            <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-6 py-14 text-center">
+              <p className="text-base font-semibold text-slate-800">
                 暂未收录与「{query}」相关的词条
               </p>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-slate-500">
                 你可以尝试更换关键词，或直接作为协作者创建该词条。
               </p>
               <Link
@@ -108,7 +108,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
           )}
         </section>
       ) : (
-        <div className="rounded-2xl border border-slate-800/80 bg-slate-900/30 px-6 py-12 text-center text-sm text-slate-400">
+        <div className="rounded-2xl border border-slate-200 bg-slate-50 px-6 py-12 text-center text-sm text-slate-500">
           在上方输入关键词或点击热门标签，即可检索百科词条与图鉴属性数据。
         </div>
       )}

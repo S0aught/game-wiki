@@ -44,8 +44,8 @@ export default async function NewArticlePage({
             Create Entry
           </span>
         </div>
-        <h1 className="mt-1 text-2xl font-bold text-white">创建新百科词条</h1>
-        <p className="mt-1 text-xs text-slate-400">
+        <h1 className="mt-1 text-2xl font-bold text-slate-900">创建新百科词条</h1>
+        <p className="mt-1 text-xs text-slate-500">
           支持根据分类一键生成结构化 Infobox 属性字段，提交后将自动记录初始修订版本 v1
         </p>
       </div>

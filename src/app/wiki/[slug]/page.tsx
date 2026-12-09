@@ -85,10 +85,10 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
       {/* Top Breadcrumb & Actions */}
-      <div className="mb-6 flex flex-col justify-between gap-4 border-b border-slate-800/80 pb-5 sm:flex-row sm:items-center">
+      <div className="mb-6 flex flex-col justify-between gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-center">
         <div>
-          <nav className="flex items-center gap-1.5 text-xs text-slate-400">
-            <Link href="/codex" className="hover:text-white">
+          <nav className="flex items-center gap-1.5 text-xs text-slate-500">
+            <Link href="/codex" className="hover:text-slate-900">
               图鉴数据库
             </Link>
             <ChevronRight className="h-3.5 w-3.5" />
@@ -101,11 +101,11 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
           </nav>
 
           <div className="mt-2 flex flex-wrap items-center gap-2.5">
-            <h1 className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+            <h1 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
               {article.title}
             </h1>
             {article.isPlaceholder && (
-              <span className="rounded-md border border-slate-700 bg-slate-800/90 px-2 py-0.5 text-xs text-slate-300">
+              <span className="rounded-md border border-slate-200 bg-slate-100 px-2 py-0.5 text-xs text-slate-600">
                 通用占位模板
               </span>
             )}
@@ -117,7 +117,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
                 <Link
                   key={tag.id}
                   href={`/codex?tag=${tag.slug}`}
-                  className="rounded-md border border-slate-800 bg-slate-900 px-2 py-0.5 text-xs text-slate-300 transition hover:border-accent/50 hover:text-accent-soft"
+                  className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs text-slate-600 transition hover:border-accent/50 hover:text-accent-soft"
                 >
                   #{tag.name}
                 </Link>
@@ -130,7 +130,7 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
         <div className="flex shrink-0 items-center gap-2.5">
           <Link
             href={`/wiki/${article.slug}/history`}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:border-slate-500 hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 shadow-sm transition hover:border-slate-400 hover:text-slate-900"
           >
             <History className="h-3.5 w-3.5 text-accent-soft" />
             历史版本 (v{article.currentRevNum})
@@ -153,9 +153,9 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
       <div className="grid gap-8 lg:grid-cols-12">
         {/* Main Article Content */}
         <div className="order-2 lg:order-1 lg:col-span-8">
-          <article className="rounded-2xl border border-slate-800 bg-[#0e1424] p-6 sm:p-8">
+          <article className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
             {article.summary && (
-              <div className="mb-6 rounded-xl border border-slate-800 bg-slate-900/70 p-4 text-xs leading-relaxed text-slate-300">
+              <div className="mb-6 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-700">
                 <span className="mr-2 font-semibold text-accent-soft">
                   词条摘要
                 </span>

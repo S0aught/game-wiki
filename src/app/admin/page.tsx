@@ -17,10 +17,10 @@ export default async function AdminPage() {
   if (user.role !== "ADMIN") {
     return (
       <div className="mx-auto max-w-lg px-4 py-20 text-center">
-        <div className="rounded-2xl border border-rose-500/30 bg-[#0e1424] p-8">
-          <ShieldAlert className="mx-auto h-10 w-10 text-rose-400" />
-          <h1 className="mt-3 text-lg font-bold text-white">权限不足</h1>
-          <p className="mt-1 text-xs text-slate-400">
+        <div className="rounded-2xl border border-rose-200 bg-white p-8 shadow-sm">
+          <ShieldAlert className="mx-auto h-10 w-10 text-rose-500" />
+          <h1 className="mt-3 text-lg font-bold text-slate-900">权限不足</h1>
+          <p className="mt-1 text-xs text-slate-500">
             当前账号（@{user.username}）为协作者权限，仅终端管理员（ADMIN）可访问全局配置页。
           </p>
           <Link
@@ -57,10 +57,10 @@ export default async function AdminPage() {
             PRTS Terminal Configuration
           </span>
         </div>
-        <h1 className="mt-1 text-2xl font-bold text-white">
+        <h1 className="mt-1 text-2xl font-bold text-slate-900">
           终端后台配置与数据分类管理
         </h1>
-        <p className="mt-1 text-xs text-slate-400">
+        <p className="mt-1 text-xs text-slate-500">
           在线调整站点名称、客户端数据版本号、终端主题色以及各个图鉴分类的默认 Infobox 字段模板
         </p>
       </div>

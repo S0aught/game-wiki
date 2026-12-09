@@ -224,19 +224,19 @@ export function ArticleEditorForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {error && (
-        <div className="flex items-center gap-2 rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-xs text-rose-300">
+        <div className="flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-600">
           <AlertCircle className="h-4 w-4 shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       {/* Section 1: Basic Info */}
-      <section className="space-y-4 rounded-2xl border border-slate-800 bg-[#0e1424] p-6">
-        <h2 className="text-base font-bold text-white">1. 基础词条信息</h2>
+      <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <h2 className="text-base font-bold text-slate-900">1. 基础词条信息</h2>
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
+            <label className="mb-1.5 block text-xs font-medium text-slate-700">
               词条标题 *
             </label>
             <input
@@ -245,13 +245,13 @@ export function ArticleEditorForm({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="例如：银灰 或 7-18 爱国者之死"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-3.5 py-2 text-sm text-white outline-none focus:border-accent"
+              className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 outline-none focus:border-accent"
             />
           </div>
 
           {mode === "create" ? (
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-slate-300">
+              <label className="mb-1.5 block text-xs font-medium text-slate-700">
                 自定义 URL 标识 (可选，留空自动生成)
               </label>
               <input
@@ -259,12 +259,12 @@ export function ArticleEditorForm({
                 value={slug}
                 onChange={(e) => setSlug(e.target.value)}
                 placeholder="例如：silverash"
-                className="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-3.5 py-2 text-sm text-white outline-none focus:border-accent"
+                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 outline-none focus:border-accent"
               />
             </div>
           ) : (
             <div>
-              <label className="mb-1.5 block text-xs font-medium text-slate-300">
+              <label className="mb-1.5 block text-xs font-medium text-slate-700">
                 副标题 / 称号
               </label>
               <input
@@ -272,7 +272,7 @@ export function ArticleEditorForm({
                 value={subtitle}
                 onChange={(e) => setSubtitle(e.target.value)}
                 placeholder="例如：六星近卫 · 领主分支"
-                className="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-3.5 py-2 text-sm text-white outline-none focus:border-accent"
+                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 outline-none focus:border-accent"
               />
             </div>
           )}
@@ -280,7 +280,7 @@ export function ArticleEditorForm({
 
         {mode === "create" && (
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
+            <label className="mb-1.5 block text-xs font-medium text-slate-700">
               副标题 / 称号
             </label>
             <input
@@ -288,20 +288,20 @@ export function ArticleEditorForm({
               value={subtitle}
               onChange={(e) => setSubtitle(e.target.value)}
               placeholder="可选：展示在信息卡标题下方的称号或简短说明"
-              className="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-3.5 py-2 text-sm text-white outline-none focus:border-accent"
+              className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 outline-none focus:border-accent"
             />
           </div>
         )}
 
         <div className="grid gap-4 sm:grid-cols-3">
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
+            <label className="mb-1.5 block text-xs font-medium text-slate-700">
               所属图鉴分类 *
             </label>
             <select
               value={categoryId}
               onChange={(e) => setCategoryId(e.target.value)}
-              className="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-3 py-2 text-sm text-white outline-none focus:border-accent"
+              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-accent"
             >
               {categories.map((cat) => (
                 <option key={cat.id} value={cat.id}>
@@ -312,13 +312,13 @@ export function ArticleEditorForm({
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
+            <label className="mb-1.5 block text-xs font-medium text-slate-700">
               稀有度 / 等级标识
             </label>
             <select
               value={rarity}
               onChange={(e) => setRarity(e.target.value as RarityKey)}
-              className="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-3 py-2 text-sm text-white outline-none focus:border-accent"
+              className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-accent"
             >
               {rarityKeys.map((key) => (
                 <option key={key} value={key}>
@@ -329,7 +329,7 @@ export function ArticleEditorForm({
           </div>
 
           <div>
-            <label className="mb-1.5 block text-xs font-medium text-slate-300">
+            <label className="mb-1.5 block text-xs font-medium text-slate-700">
               图标徽章 (Emoji)
             </label>
             <div className="flex items-center gap-2">
@@ -338,7 +338,7 @@ export function ArticleEditorForm({
                 maxLength={4}
                 value={coverEmoji}
                 onChange={(e) => setCoverEmoji(e.target.value)}
-                className="w-16 rounded-xl border border-slate-700 bg-slate-950/90 py-2 text-center text-base text-white outline-none focus:border-accent"
+                className="w-16 rounded-xl border border-slate-300 bg-white py-2 text-center text-base text-slate-900 outline-none focus:border-accent"
               />
               <div className="flex flex-wrap gap-1">
                 {PRESET_EMOJIS.slice(0, 6).map((em) => (
@@ -346,7 +346,7 @@ export function ArticleEditorForm({
                     key={em}
                     type="button"
                     onClick={() => setCoverEmoji(em)}
-                    className="rounded-lg border border-slate-800 bg-slate-900 px-1.5 py-1 text-sm hover:border-accent"
+                    className="rounded-lg border border-slate-200 bg-slate-50 px-1.5 py-1 text-sm hover:border-accent hover:bg-white"
                   >
                     {em}
                   </button>
@@ -357,7 +357,7 @@ export function ArticleEditorForm({
         </div>
 
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-slate-300">
+          <label className="mb-1.5 block text-xs font-medium text-slate-700">
             一句话摘要（展示在图鉴卡片与详情页导语）
           </label>
           <input
@@ -365,13 +365,13 @@ export function ArticleEditorForm({
             value={summary}
             onChange={(e) => setSummary(e.target.value)}
             placeholder="简要概括该角色定位、武器特性或机制核心..."
-            className="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-3.5 py-2 text-sm text-white outline-none focus:border-accent"
+            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 outline-none focus:border-accent"
           />
         </div>
 
         {/* Tags */}
         <div>
-          <label className="mb-2 block text-xs font-medium text-slate-300">
+          <label className="mb-2 block text-xs font-medium text-slate-700">
             多维筛选标签（点击勾选）
           </label>
           <div className="flex flex-wrap gap-1.5">
@@ -384,8 +384,8 @@ export function ArticleEditorForm({
                   onClick={() => toggleTag(tag.id)}
                   className={`rounded-lg border px-2.5 py-1 text-xs transition ${
                     checked
-                      ? "border-accent bg-accent/20 text-accent-soft"
-                      : "border-slate-800 bg-slate-900/80 text-slate-400 hover:border-slate-700"
+                      ? "border-accent bg-accent/10 font-medium text-accent-soft"
+                      : "border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 hover:text-slate-900"
                   }`}
                 >
                   #{tag.name}
@@ -396,12 +396,12 @@ export function ArticleEditorForm({
         </div>
 
         {isAdmin && (
-          <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-slate-300">
+          <label className="inline-flex cursor-pointer items-center gap-2 text-xs text-slate-700">
             <input
               type="checkbox"
               checked={isFeatured}
               onChange={(e) => setIsFeatured(e.target.checked)}
-              className="rounded border-slate-700 bg-slate-900"
+              className="rounded border-slate-300 bg-white"
             />
             设为门户首页精选词条（管理员专属）
           </label>
@@ -409,20 +409,20 @@ export function ArticleEditorForm({
       </section>
 
       {/* Section 2: Dynamic Structured Infobox Editor */}
-      <section className="space-y-4 rounded-2xl border border-slate-800 bg-[#0e1424] p-6">
+      <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
           <div>
-            <h2 className="text-base font-bold text-white">
+            <h2 className="text-base font-bold text-slate-900">
               2. 结构化图鉴信息卡 (Infobox 属性表)
             </h2>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-500">
               自由定义右侧信息卡键值属性，勾选「高亮」将展示在列表卡片预览中
             </p>
           </div>
           <button
             type="button"
             onClick={() => applyCategoryTemplate(categoryId)}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-accent/40 bg-accent/10 px-3 py-1.5 text-xs font-medium text-accent-soft transition hover:bg-accent/20"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-accent/30 bg-accent/10 px-3 py-1.5 text-xs font-medium text-accent-soft transition hover:bg-accent/15"
           >
             <Sparkles className="h-3.5 w-3.5" />
             一键载入当前分类推荐字段
@@ -433,14 +433,14 @@ export function ArticleEditorForm({
           {infobox.map((row, idx) => (
             <div
               key={idx}
-              className="grid grid-cols-12 items-center gap-2 rounded-xl border border-slate-800/90 bg-slate-950/60 p-2.5"
+              className="grid grid-cols-12 items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 p-2.5"
             >
               <input
                 type="text"
                 value={row.key}
                 onChange={(e) => updateInfoboxRow(idx, { key: e.target.value })}
                 placeholder="属性名（如：基础攻击）"
-                className="col-span-4 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white outline-none focus:border-accent"
+                className="col-span-4 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900 placeholder-slate-400 outline-none focus:border-accent"
               />
               <input
                 type="text"
@@ -449,9 +449,9 @@ export function ArticleEditorForm({
                   updateInfoboxRow(idx, { value: e.target.value })
                 }
                 placeholder="属性值（如：148 → 945）"
-                className="col-span-5 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs text-white outline-none focus:border-accent"
+                className="col-span-5 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-900 placeholder-slate-400 outline-none focus:border-accent"
               />
-              <label className="col-span-2 flex cursor-pointer items-center justify-center gap-1 text-xs text-slate-300">
+              <label className="col-span-2 flex cursor-pointer items-center justify-center gap-1 text-xs text-slate-700">
                 <input
                   type="checkbox"
                   checked={Boolean(row.highlight)}
@@ -464,7 +464,7 @@ export function ArticleEditorForm({
               <button
                 type="button"
                 onClick={() => removeInfoboxRow(idx)}
-                className="col-span-1 flex items-center justify-center text-slate-500 transition hover:text-rose-400"
+                className="col-span-1 flex items-center justify-center text-slate-400 transition hover:text-rose-600"
                 title="移除该行"
               >
                 <Trash2 className="h-4 w-4" />
@@ -481,7 +481,7 @@ export function ArticleEditorForm({
               { key: "", value: "", highlight: false },
             ])
           }
-          className="inline-flex items-center gap-1.5 rounded-xl border border-dashed border-slate-700 px-3.5 py-2 text-xs text-slate-300 transition hover:border-slate-500 hover:text-white"
+          className="inline-flex items-center gap-1.5 rounded-xl border border-dashed border-slate-300 px-3.5 py-2 text-xs text-slate-600 transition hover:border-slate-400 hover:bg-slate-50 hover:text-slate-900"
         >
           <Plus className="h-3.5 w-3.5" />
           新增自定义属性行
@@ -489,21 +489,21 @@ export function ArticleEditorForm({
       </section>
 
       {/* Section 3: Markdown Content + Preview */}
-      <section className="space-y-4 rounded-2xl border border-slate-800 bg-[#0e1424] p-6">
+      <section className="space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-base font-bold text-white">
+            <h2 className="text-base font-bold text-slate-900">
               3. 百科正文 (支持 Markdown 与 [[词条名]] 内链)
             </h2>
           </div>
-          <div className="inline-flex rounded-xl border border-slate-800 bg-slate-950 p-1 text-xs">
+          <div className="inline-flex rounded-xl border border-slate-200 bg-slate-100 p-1 text-xs">
             <button
               type="button"
               onClick={() => setPreviewTab("write")}
               className={`flex items-center gap-1 rounded-lg px-3 py-1 font-medium ${
                 previewTab === "write"
-                  ? "bg-accent text-white"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-accent text-white shadow-sm"
+                  : "text-slate-600 hover:text-slate-900"
               }`}
             >
               <FileEdit className="h-3.5 w-3.5" />
@@ -514,8 +514,8 @@ export function ArticleEditorForm({
               onClick={() => setPreviewTab("preview")}
               className={`flex items-center gap-1 rounded-lg px-3 py-1 font-medium ${
                 previewTab === "preview"
-                  ? "bg-accent text-white"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-accent text-white shadow-sm"
+                  : "text-slate-600 hover:text-slate-900"
               }`}
             >
               <Eye className="h-3.5 w-3.5" />
@@ -531,16 +531,16 @@ export function ArticleEditorForm({
             value={content}
             onChange={(e) => setContent(e.target.value)}
             placeholder="使用 Markdown 编写词条正文..."
-            className="w-full rounded-xl border border-slate-700 bg-slate-950/90 p-4 font-mono text-xs leading-6 text-slate-100 outline-none focus:border-accent"
+            className="w-full rounded-xl border border-slate-300 bg-white p-4 font-mono text-xs leading-6 text-slate-900 placeholder-slate-400 outline-none focus:border-accent"
           />
         ) : (
-          <div className="min-h-[20rem] rounded-xl border border-slate-800 bg-slate-950/60 p-5">
+          <div className="min-h-[20rem] rounded-xl border border-slate-200 bg-slate-50/50 p-5">
             <WikiMarkdown content={content} />
           </div>
         )}
 
         <div>
-          <label className="mb-1.5 block text-xs font-medium text-slate-300">
+          <label className="mb-1.5 block text-xs font-medium text-slate-700">
             本次修订说明（将记录到 Wiki 历史版本日志中）*
           </label>
           <input
@@ -549,7 +549,7 @@ export function ArticleEditorForm({
             value={changeSummary}
             onChange={(e) => setChangeSummary(e.target.value)}
             placeholder="例如：修正满级攻击力面板数值，补充二阶段破盾技巧"
-            className="w-full rounded-xl border border-slate-700 bg-slate-950/90 px-3.5 py-2 text-sm text-white outline-none focus:border-accent"
+            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 outline-none focus:border-accent"
           />
         </div>
       </section>
@@ -562,7 +562,7 @@ export function ArticleEditorForm({
               type="button"
               onClick={handleDelete}
               disabled={submitting}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-2.5 text-xs font-medium text-rose-300 transition hover:bg-rose-500/20"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-rose-200 bg-rose-50 px-4 py-2.5 text-xs font-medium text-rose-600 transition hover:bg-rose-100"
             >
               <Trash2 className="h-3.5 w-3.5" />
               删除词条
@@ -574,14 +574,14 @@ export function ArticleEditorForm({
           <button
             type="button"
             onClick={() => router.back()}
-            className="rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-xs font-medium text-slate-300 transition hover:text-white"
+            className="rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 hover:text-slate-900"
           >
             取消
           </button>
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-accent px-6 py-2.5 text-xs font-semibold text-white shadow-lg shadow-accent/20 transition hover:opacity-90 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-accent px-6 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:opacity-90 disabled:opacity-50"
           >
             <Save className="h-4 w-4" />
             {submitting
