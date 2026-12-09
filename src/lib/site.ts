@@ -14,7 +14,7 @@ export interface SiteConfigDTO {
 
 const DEFAULT_SITE_CONFIG: SiteConfigDTO = {
   id: "default",
-  gameName: "明日方舟 · 罗德岛数据图鉴",
+  gameName: "明日方舟Wiki",
   wikiSubtitle: "干员面板 · 敌方档案 · 作战关卡数据库",
   gameDescription:
     "聚焦《明日方舟》核心结构化数值的图鉴数据库，收录干员各阶段面板与技能专精参数、敌方单位抗性三维、作战关卡波次参数及养成材料合成掉落数据。",

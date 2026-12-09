@@ -20,7 +20,7 @@ async function main() {
   await prisma.siteConfig.create({
     data: {
       id: "default",
-      gameName: "PRTS · 明日方舟中文 Wiki",
+      gameName: "明日方舟Wiki",
       wikiSubtitle: "玩家共同构筑的明日方舟数据资料库",
       gameDescription:
         "参考 prts.wiki 结构整理的《明日方舟》数据图鉴，涵盖干员一览、敌人一览、关卡一览、道具一览与干员模组五大资料模块，聚焦面板属性、抗性评级、关卡参数与合成掉率。",

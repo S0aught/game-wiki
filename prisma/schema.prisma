@@ -9,7 +9,7 @@ datasource db {
 
 model SiteConfig {
   id              String   @id @default("default")
-  gameName        String   @default("PRTS · 明日方舟数据百科")
+  gameName        String   @default("明日方舟Wiki")
   wikiSubtitle    String   @default("玩家共同构筑的明日方舟中文数据图鉴")
   gameDescription String   @default("参考 PRTS Wiki 架构构建的《明日方舟》结构化资料库，收录干员属性与专精数据、敌方档案、作战关卡参数、物资道具及专属模组资料。")
   gameVersion     String   @default("PRTS 终端数据库 v2.4")

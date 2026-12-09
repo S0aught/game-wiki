@@ -1,4 +1,4 @@
-# 明日方舟 · 罗德岛数据图鉴 Wiki (PRTS Data Codex)
+# 明日方舟Wiki
 
 基于 **Next.js (App Router) + TypeScript + Tailwind CSS + Prisma + SQLite** 构建的全栈动态数据百科网站。  
 站点采用数据驱动的可配置图鉴引擎架构，聚焦于《明日方舟》核心结构化数值：**干员面板与专精数据、敌方三维与抗性档案、作战关卡参数、高阶材料合成配方**。
