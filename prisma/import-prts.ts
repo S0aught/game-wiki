@@ -14,7 +14,10 @@ function sourceLink(title: string, revision: number, anchor?: string) {
   return `[${title}](<https://prts.wiki/w/${page}${section}>)（修订 ${revision}）`;
 }
 
-export async function importPrtsSnapshot(prisma: PrismaClient) {
+export async function importPrtsSnapshot(
+  prisma: PrismaClient,
+  { updateOperators = false } = {},
+) {
   return prisma.$transaction(async (tx) => {
     const editor = await tx.user.findUnique({ where: { username: "curator" } });
     if (!editor) {
@@ -90,7 +93,7 @@ export async function importPrtsSnapshot(prisma: PrismaClient) {
       const sources = [sourceLink(entry.source.title, entry.source.revision, entry.source.anchor)];
       const indexTitle = indexTitles[entry.category];
       if (indexTitle) {
-        sources.push(sourceLink(indexTitle, indexRevisions[entry.category]));
+        sources.push(sourceLink(indexTitle, entry.source.indexRevision ?? indexRevisions[entry.category]));
       }
       const attribution = `资料由 PRTS Wiki 的贡献者维护，采集于 ${snapshot.collectedOn}，并整理为本地结构化词条。${sources.join("、")}。[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)`;
       const content = `${entry.content || entry.summary}\n\n## 数据来源\n\n${attribution}`;
@@ -126,13 +129,34 @@ export async function importPrtsSnapshot(prisma: PrismaClient) {
       created[entry.category] = (created[entry.category] ?? 0) + 1;
     }
 
-    return { created, coversUpdated, skipped };
+    let operatorsRemoved = 0;
+    if (updateOperators) {
+      const categoryId = categoryIds.get("operators");
+      if (!categoryId) {
+        throw new Error("缺少干员分类，请先初始化数据库。");
+      }
+
+      const { add, remove } = snapshot.operatorUpdate;
+      const importedCount = await tx.article.count({
+        where: { categoryId, status: "PUBLISHED", OR: add },
+      });
+      if (importedCount !== add.length) {
+        throw new Error("指定的新干员尚未全部发布，已取消本次导入和删除。");
+      }
+
+      const deleted = await tx.article.deleteMany({
+        where: { categoryId, OR: remove },
+      });
+      operatorsRemoved = deleted.count;
+    }
+
+    return { created, coversUpdated, skipped, operatorsRemoved };
   }, { timeout: 30_000 });
 }
 
 if (require.main === module) {
   const prisma = new PrismaClient();
-  importPrtsSnapshot(prisma)
+  importPrtsSnapshot(prisma, { updateOperators: process.argv.includes("--update-operators") })
     .then((result) => console.log("PRTS Wiki 数据导入完成", result))
     .catch((error) => {
       console.error("PRTS Wiki 数据导入失败", error);

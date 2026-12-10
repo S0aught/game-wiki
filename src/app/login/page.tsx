@@ -17,7 +17,7 @@ export default async function LoginPage() {
           协作者通行证
         </h1>
         <p className="mt-3 text-sm text-ink-secondary">
-          登录后可创建或修订词条、维护 Infobox 属性、回滚历史版本与参与讨论。
+          登录后可创建或修订词条、维护 Infobox 属性并回滚历史版本。
         </p>
       </div>
 

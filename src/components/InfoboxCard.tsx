@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { normalizeCoverImage, RARITY_CONFIG, type InfoboxField, type RarityKey } from "@/lib/types";
+import { OperatorPortrait } from "./OperatorPortrait";
 
 const RARITY_GLOW: Record<RarityKey, string> = {
   LEGENDARY: "rgba(31,53,255,0.75)",
@@ -36,6 +37,7 @@ export function InfoboxCard({
 }: InfoboxCardProps) {
   const rarityCfg = RARITY_CONFIG[rarity];
   const image = normalizeCoverImage(coverImage);
+  const imageMotion = "drop-shadow-[0_24px_32px_rgba(0,0,0,0.55)] transition-transform duration-700 ease-expo hover:scale-[1.06]";
   const formattedDate = new Intl.DateTimeFormat("zh-CN", {
     year: "numeric",
     month: "2-digit",
@@ -67,12 +69,22 @@ export function InfoboxCard({
 
         {image && (
           <div className="relative mx-auto flex h-64 w-full items-center justify-center p-2">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={image}
-              alt={title}
-              className="h-full w-full object-contain drop-shadow-[0_24px_32px_rgba(0,0,0,0.55)] transition-transform duration-700 ease-expo hover:scale-[1.06]"
-            />
+            {categorySlug === "operators" ? (
+              <OperatorPortrait
+                src={image}
+                alt={title}
+                className="h-full w-full"
+                imageClassName={imageMotion}
+              />
+            ) : (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src={image}
+                alt={title}
+                data-category={categorySlug}
+                className={`article-cover h-full w-full object-contain ${imageMotion}`}
+              />
+            )}
           </div>
         )}
 

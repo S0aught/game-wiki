@@ -2,25 +2,11 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight, Search } from "lucide-react";
 import { getSiteConfig } from "@/lib/site";
 import { getCurrentUser } from "@/lib/auth";
-import {
-  getCategoriesWithCount,
-  getRecentRevisions,
-  getWikiStats,
-} from "@/lib/wiki";
+import { getCategoriesWithCount, getWikiStats } from "@/lib/wiki";
 import { SectionHeading } from "@/components/SectionHeading";
 import { HeroScene } from "@/components/HeroScene";
 
 export const dynamic = "force-dynamic";
-
-function formatDateTime(date: Date) {
-  return new Intl.DateTimeFormat("zh-CN", {
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  }).format(date);
-}
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -46,19 +32,13 @@ function InlineCategoryIcon({ category }: { category: keyof typeof categoryIconP
 }
 
 export default async function HomePage() {
-  const [siteConfig, user, categories, recentRevisions, stats] =
+  const [siteConfig, user, categories, stats] =
     await Promise.all([
       getSiteConfig(),
       getCurrentUser(),
       getCategoriesWithCount(),
-      getRecentRevisions(6),
       getWikiStats(),
     ]);
-
-  const genres = siteConfig.genreTags
-    .split(/[,，]/)
-    .map((s) => s.trim())
-    .filter(Boolean);
 
   const telemetry = [
     { label: "收录词条", value: stats.articleCount },
@@ -93,29 +73,16 @@ export default async function HomePage() {
 
         {/* 舞台 */}
         <div className="relative isolate h-[min(82vh,860px)] min-h-[560px] animate-fade-in overflow-hidden rounded-[28px] bg-stage text-white">
-          <div className="absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_55%_45%,#1a1f45_0%,#0b0d17_70%)]" />
+          <div className="absolute inset-0 -z-10 bg-[radial-gradient(70%_60%_at_55%_45%,#1a1c26_0%,#101116_70%)]" />
           <HeroScene />
           <div className="stage-vignette pointer-events-none absolute inset-0" />
           <div className="bg-noise pointer-events-none absolute inset-0 opacity-[0.05] mix-blend-overlay" />
 
-          {/* 顶部标签 */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between p-6 sm:p-8">
-            <div className="flex flex-wrap gap-2">
-              {genres.map((g) => (
-                <span
-                  key={g}
-                  className="rounded-full bg-white/[0.08] px-3 py-1.5 text-[11px] font-medium text-white/80 ring-1 ring-inset ring-white/10 backdrop-blur-md"
-                >
-                  {g}
-                </span>
-              ))}
-            </div>
-            <span className="hidden text-right text-[11px] uppercase leading-relaxed tracking-[0.18em] text-white/40 sm:block">
-              Realtime
-              <br />
-              Interactive
-            </span>
-          </div>
+          <span className="pointer-events-none absolute right-8 top-8 hidden text-right text-[11px] uppercase leading-relaxed tracking-[0.18em] text-white/40 sm:block">
+            Realtime
+            <br />
+            Interactive
+          </span>
 
           {/* 底部标题 + 检索 */}
           <div className="absolute inset-x-0 bottom-0 flex flex-col gap-8 p-6 sm:p-8 lg:flex-row lg:items-end lg:justify-between lg:p-10">
@@ -228,62 +195,6 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* ==============================================================
-            LEDGER — 最近更改
-           ============================================================== */}
-        <section className="grid gap-10 pb-28 lg:grid-cols-12 lg:pb-32">
-          <div className="lg:col-span-4">
-            <div className="lg:sticky lg:top-28">
-              <SectionHeading
-                eyebrow="最近更改"
-                title="Revision Stream"
-                description="每一次编辑、回滚都会生成可追溯的版本快照。"
-              />
-            </div>
-          </div>
-          <ol className="panel divide-y divide-hairline/70 p-2 lg:col-span-8">
-            {recentRevisions.map((rev) => (
-              <li
-                key={rev.id}
-                className="group flex items-center gap-4 rounded-2xl px-4 py-4 transition-colors duration-300 hover:bg-canvas sm:px-5"
-              >
-                <span
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-white"
-                  style={{ backgroundColor: rev.editor.avatarColor }}
-                >
-                  {rev.editor.displayName.slice(0, 1).toUpperCase()}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Link
-                      href={`/wiki/${rev.article.slug}`}
-                      className="text-[15px] font-semibold tracking-[-0.01em] text-ink transition-colors hover:text-cobalt"
-                    >
-                      {rev.article.title}
-                    </Link>
-                    <Link
-                      href={`/wiki/${rev.article.slug}/history`}
-                      className="tabular-nums rounded-full bg-canvas px-2 py-0.5 text-[11px] font-medium text-ink-secondary transition group-hover:bg-white hover:!bg-cobalt hover:!text-white"
-                    >
-                      v{rev.revisionNumber}
-                    </Link>
-                    {rev.isRollback && (
-                      <span className="rounded-full bg-cobalt-50 px-2 py-0.5 text-[11px] font-medium text-cobalt">
-                        回滚
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-0.5 truncate text-[13px] text-ink-secondary">
-                    <span className="text-ink">{rev.editor.displayName}</span> · {rev.changeSummary}
-                  </p>
-                </div>
-                <span className="tabular-nums hidden shrink-0 text-xs text-ink-muted sm:block">
-                  {formatDateTime(rev.createdAt)}
-                </span>
-              </li>
-            ))}
-          </ol>
-        </section>
       </div>
 
       {/* ==============================================================

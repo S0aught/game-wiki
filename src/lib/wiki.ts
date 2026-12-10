@@ -7,6 +7,14 @@ import {
   type RarityKey,
 } from "@/lib/types";
 
+const RARITY_RANK: Record<RarityKey, number> = {
+  LEGENDARY: 5,
+  EPIC: 4,
+  RARE: 3,
+  COMMON: 2,
+  MECHANIC: 0,
+};
+
 export interface ArticleSummaryDTO {
   id: string;
   slug: string;
@@ -46,6 +54,18 @@ export interface ArticleQueryFilter {
   q?: string;
   featured?: boolean;
   limit?: number;
+}
+
+function rarityRank(article: ArticleSummaryDTO): number {
+  // T1 和 T2 道具共用 COMMON 筛选档，排序时保留原有等级区别。
+  if (
+    article.rarity === "COMMON" &&
+    article.category.slug === "items" &&
+    article.infobox.some(({ key, value }) => key === "道具分类" && /\bT1\b/.test(value))
+  ) {
+    return 1;
+  }
+  return RARITY_RANK[article.rarity];
 }
 
 export async function getCategoriesWithCount() {
@@ -114,8 +134,7 @@ export async function queryArticles(
 
   const rows = await prisma.article.findMany({
     where,
-    take: filter.limit,
-    orderBy: [{ isFeatured: "desc" }, { updatedAt: "desc" }],
+    orderBy: [{ isFeatured: "desc" }, { updatedAt: "desc" }, { slug: "asc" }],
     include: {
       category: {
         select: { id: true, slug: true, name: true },
@@ -133,7 +152,7 @@ export async function queryArticles(
     },
   });
 
-  return rows.map((row) => ({
+  const articles = rows.map((row) => ({
     id: row.id,
     slug: row.slug,
     title: row.title,
@@ -152,6 +171,8 @@ export async function queryArticles(
     author: row.author,
     tags: row.tags.map((item) => item.tag),
   }));
+  articles.sort((a, b) => rarityRank(b) - rarityRank(a));
+  return articles.slice(0, filter.limit);
 }
 
 export async function getRecentRevisions(limit = 6) {

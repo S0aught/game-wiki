@@ -10,7 +10,6 @@ import {
 } from "@/lib/types";
 import { WikiMarkdown } from "@/components/WikiMarkdown";
 import { InfoboxCard } from "@/components/InfoboxCard";
-import { CommentSection } from "@/components/CommentSection";
 
 export const dynamic = "force-dynamic";
 
@@ -28,19 +27,6 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
         category: true,
         author: { select: { displayName: true, username: true } },
         tags: { include: { tag: true } },
-        comments: {
-          orderBy: { createdAt: "asc" },
-          include: {
-            author: {
-              select: {
-                displayName: true,
-                username: true,
-                role: true,
-                avatarColor: true,
-              },
-            },
-          },
-        },
       },
     }),
     getCurrentUser(),
@@ -69,18 +55,6 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
 
   const infobox = safeParseJson<InfoboxField[]>(article.infoboxData, []);
   const rarity = normalizeRarity(article.rarity);
-
-  const formattedComments = article.comments.map((c) => ({
-    id: c.id,
-    content: c.content,
-    createdAt: new Intl.DateTimeFormat("zh-CN", {
-      month: "2-digit",
-      day: "2-digit",
-      hour: "2-digit",
-      minute: "2-digit",
-    }).format(c.createdAt),
-    author: c.author,
-  }));
 
   return (
     <div className="mx-auto max-w-[1440px] px-5 py-10 sm:px-8 lg:px-10">
@@ -168,12 +142,6 @@ export default async function ArticleDetailPage({ params }: ArticlePageProps) {
               titleToSlug={titleToSlug}
             />
           </article>
-
-          <CommentSection
-            slug={article.slug}
-            comments={formattedComments}
-            isLoggedIn={Boolean(user)}
-          />
         </div>
 
         {/* Right Sticky Infobox */}

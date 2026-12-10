@@ -32,7 +32,6 @@ model User {
   sessions     Session[]
   articles     Article[]
   revisions    Revision[]
-  comments     Comment[]
 }
 
 model Session {
@@ -73,7 +72,7 @@ model Article {
   content       String
   rarity        String       @default("COMMON") // LEGENDARY | EPIC | RARE | COMMON | MECHANIC
   coverEmoji    String       @default("PRTS")
-  coverImage    String       @default("/images/prts/guard.svg")
+  coverImage    String       @default("")
   infoboxData   String       @default("[]") // JSON: Array<{ key: string; value: string; highlight?: boolean }>
   status        String       @default("PUBLISHED") // PUBLISHED | DRAFT
   isFeatured    Boolean      @default(false)
@@ -88,7 +87,6 @@ model Article {
   updatedAt     DateTime     @updatedAt
   tags          ArticleTag[]
   revisions     Revision[]
-  comments      Comment[]
 }
 
 model ArticleTag {
@@ -111,7 +109,7 @@ model Revision {
   content        String
   rarity         String   @default("COMMON")
   coverEmoji     String   @default("PRTS")
-  coverImage     String   @default("/images/prts/guard.svg")
+  coverImage     String   @default("")
   infoboxData    String   @default("[]")
   tagsSnapshot   String   @default("[]")
   changeSummary  String   @default("编辑词条")
@@ -121,14 +119,4 @@ model Revision {
   createdAt      DateTime @default(now())
 
   @@unique([articleId, revisionNumber])
-}
-
-model Comment {
-  id        String   @id @default(cuid())
-  content   String
-  articleId String
-  article   Article  @relation(fields: [articleId], references: [id], onDelete: Cascade)
-  authorId  String
-  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
-  createdAt DateTime @default(now())
 }

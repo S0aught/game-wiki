@@ -36,10 +36,14 @@ export function Navbar({ siteConfig, user }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
 
-  const navLinks = [
+  const primaryLinks = [
     { href: "/", label: "门户", en: "Portal" },
     { href: "/codex", label: "图鉴数据库", en: "Codex" },
     { href: "/search", label: "全站检索", en: "Search" },
+  ];
+  const menuLinks = [
+    ...primaryLinks,
+    { href: "/recent-changes", label: "最近更改", en: "Recent changes" },
     ...(user ? [{ href: "/wiki/new", label: "新建词条", en: "Create" }] : []),
     ...(user?.role === "ADMIN" ? [{ href: "/admin", label: "终端配置", en: "Admin" }] : []),
   ];
@@ -110,7 +114,7 @@ export function Navbar({ siteConfig, user }: NavbarProps) {
 
         {/* 桌面中部快捷导航 */}
         <nav className="hidden items-center gap-1 lg:flex">
-          {navLinks.slice(0, 3).map((item) => (
+          {primaryLinks.map((item) => (
             <Link
               key={item.href}
               href={item.href}
@@ -185,7 +189,7 @@ export function Navbar({ siteConfig, user }: NavbarProps) {
             onClick={() => setMenuOpen(false)}
           />
           <div className="absolute right-4 top-[4.5rem] w-[calc(100%-2rem)] max-w-md animate-menu-in sm:right-8 lg:right-10">
-            <div className="overflow-hidden rounded-4xl bg-white p-3 shadow-[0_40px_80px_-20px_rgba(14,16,32,0.35)]">
+            <div className="max-h-[calc(100dvh-5.5rem)] overflow-y-auto rounded-4xl bg-white p-3 shadow-[0_40px_80px_-20px_rgba(14,16,32,0.35)]">
               <form onSubmit={handleSearchSubmit} className="relative">
                 <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
                 <input
@@ -201,11 +205,13 @@ export function Navbar({ siteConfig, user }: NavbarProps) {
                 </kbd>
               </form>
 
-              <nav className="stagger mt-2 flex flex-col px-3 py-2">
-                {navLinks.map((item) => (
+              <nav aria-label="菜单导航" className="stagger mt-2 flex flex-col px-3 py-2">
+                {menuLinks.map((item) => (
                   <Link
                     key={item.href}
                     href={item.href}
+                    aria-current={isActive(item.href) ? "page" : undefined}
+                    onClick={() => setMenuOpen(false)}
                     className="group flex items-center justify-between border-b border-hairline/70 py-4 last:border-0"
                   >
                     <span className="flex items-baseline gap-3">

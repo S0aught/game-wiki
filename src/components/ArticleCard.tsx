@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, Eye, History } from "lucide-react";
 import { normalizeCoverImage, RARITY_CONFIG, type RarityKey } from "@/lib/types";
 import type { ArticleSummaryDTO } from "@/lib/wiki";
+import { OperatorPortrait } from "./OperatorPortrait";
 
 const RARITY_STARS: Record<RarityKey, number> = {
   LEGENDARY: 6,
@@ -32,6 +33,7 @@ export function ArticleCard({ article, index, size = "default" }: ArticleCardPro
   const rarity = RARITY_CONFIG[article.rarity];
   const stars = RARITY_STARS[article.rarity];
   const coverImage = normalizeCoverImage(article.coverImage);
+  const imageMotion = "drop-shadow-[0_30px_40px_rgba(0,0,0,0.55)] transition-transform duration-[1.2s] ease-expo group-hover:scale-[1.08]";
   const highlighted = article.infobox.filter((i) => i.highlight);
   const stats = (highlighted.length > 0 ? highlighted : article.infobox).slice(0, large ? 3 : 2);
 
@@ -52,13 +54,24 @@ export function ArticleCard({ article, index, size = "default" }: ArticleCardPro
           />
           <div className="bg-dark-grid absolute inset-0 -z-10 opacity-40 [mask-image:radial-gradient(70%_70%_at_50%_50%,black,transparent)]" />
 
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={coverImage}
-            alt={article.title}
-            loading="lazy"
-            className="absolute inset-0 h-full w-full object-contain p-6 drop-shadow-[0_30px_40px_rgba(0,0,0,0.55)] transition-transform duration-[1.2s] ease-expo group-hover:scale-[1.08]"
-          />
+          {article.category.slug === "operators" ? (
+            <OperatorPortrait
+              src={coverImage}
+              alt={article.title}
+              className="absolute inset-6"
+              imageClassName={imageMotion}
+              loading="lazy"
+            />
+          ) : (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img
+              src={coverImage}
+              alt={article.title}
+              data-category={article.category.slug}
+              loading="lazy"
+              className={`article-cover absolute inset-0 h-full w-full object-contain p-6 ${imageMotion}`}
+            />
+          )}
 
           {/* 顶部胶囊 */}
           <div className="absolute inset-x-0 top-0 flex items-start justify-between p-4 sm:p-5">

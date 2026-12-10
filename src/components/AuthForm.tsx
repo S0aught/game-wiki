@@ -166,7 +166,7 @@ export function AuthForm() {
                   required
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
-                  placeholder="展示在修订历史和评论区的称呼"
+                  placeholder="展示在修订历史中的称呼"
                   className="field"
                 />
               </div>

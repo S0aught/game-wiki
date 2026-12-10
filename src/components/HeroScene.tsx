@@ -19,7 +19,7 @@ interface Body {
 }
 
 function hollowTube(outer: number, inner: number, half: number) {
-  const b = 0.12; // 倒角
+  const b = 0.045; // 窄倒角保留平整的端面
   const pts = [
     new THREE.Vector2(inner, -half + b),
     new THREE.Vector2(inner + b * 0.6, -half),
@@ -31,12 +31,22 @@ function hollowTube(outer: number, inner: number, half: number) {
     new THREE.Vector2(inner, half - b),
     new THREE.Vector2(inner, -half + b),
   ];
-  return new THREE.LatheGeometry(pts, 40);
+  const geometry = new THREE.LatheGeometry(pts, 40);
+  const positions = geometry.getAttribute("position");
+  const colors = new Float32Array(positions.count * 3);
+  for (let i = 0; i < positions.count; i++) {
+    const radius = Math.hypot(positions.getX(i), positions.getZ(i));
+    const light = THREE.MathUtils.smoothstep(radius, inner, inner + b * 0.6);
+    const shade = THREE.MathUtils.lerp(0.3, 1, light);
+    colors.fill(shade, i * 3, i * 3 + 3);
+  }
+  geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+  return geometry;
 }
 
 function buildPiece(axes: 2 | 3) {
   const tubes: THREE.BufferGeometry[] = [];
-  const y = hollowTube(0.62, 0.3, 1.75);
+  const y = hollowTube(0.62, 0.225, 1.75);
   tubes.push(y);
   tubes.push(y.clone().rotateZ(Math.PI / 2));
   if (axes === 3) tubes.push(y.clone().rotateX(Math.PI / 2));
@@ -64,9 +74,11 @@ export function HeroScene({ className = "" }: { className?: string }) {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.9;
+    renderer.toneMapping = THREE.NeutralToneMapping;
+    renderer.toneMappingExposure = 0.82;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     host.appendChild(renderer.domElement);
     renderer.domElement.style.display = "block";
     renderer.domElement.style.width = "100%";
@@ -74,54 +86,72 @@ export function HeroScene({ className = "" }: { className?: string }) {
 
     const scene = new THREE.Scene();
     const pmrem = new THREE.PMREMGenerator(renderer);
-    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environment = envTex;
+    const room = new RoomEnvironment();
+    const environment = pmrem.fromScene(room, 0.04);
+    room.dispose();
+    const envMap = environment.texture;
 
     const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
     camera.position.set(0, 0, 24);
 
-    // 灯光：主光 + 钴蓝轮廓光
-    const key = new THREE.DirectionalLight(0xffffff, 1.95);
-    key.position.set(6, 10, 8);
+    const isSmall = host.clientWidth < 768;
+
+    // 侧上方主光和较弱的冷色轮廓光
+    const key = new THREE.DirectionalLight(0xfffbf5, 1.75);
+    key.position.set(-6, 9, 6);
+    key.castShadow = true;
+    const shadowSize = isSmall ? 512 : 1024;
+    key.shadow.mapSize.set(shadowSize, shadowSize);
+    const shadowCamera = key.shadow.camera;
+    shadowCamera.left = -10;
+    shadowCamera.right = 10;
+    shadowCamera.top = 10;
+    shadowCamera.bottom = -10;
+    shadowCamera.far = 28;
+    shadowCamera.updateProjectionMatrix();
+    key.shadow.normalBias = 0.025;
     scene.add(key);
-    const rim = new THREE.DirectionalLight(0x4a5cff, 3.0);
-    rim.position.set(-10, -4, -6);
+    const rim = new THREE.DirectionalLight(0x526bff, 0.95);
+    rim.position.set(8, -2, -6);
     scene.add(rim);
-    scene.add(new THREE.AmbientLight(0x8890ff, 0.15));
 
     const geoPlus = buildPiece(2);
     const geoJack = buildPiece(3);
 
     const materials = [
       new THREE.MeshPhysicalMaterial({
-        color: 0x1f35ff,
-        roughness: 0.32,
-        metalness: 0,
-        clearcoat: 0.5,
-        clearcoatRoughness: 0.35,
-        envMapIntensity: 0.9,
+        color: 0x0615bd,
+        vertexColors: true,
+        roughness: 0.34,
+        specularIntensity: 0.5,
+        clearcoat: 0.12,
+        clearcoatRoughness: 0.18,
+        envMap,
+        envMapIntensity: 0.32,
       }),
       new THREE.MeshPhysicalMaterial({
-        color: 0xeef0f6,
-        roughness: 0.5,
-        metalness: 0,
-        clearcoat: 0.2,
-        envMapIntensity: 0.8,
+        color: 0xcbd0d4,
+        vertexColors: true,
+        roughness: 0.47,
+        clearcoat: 0.06,
+        envMap,
+        envMapIntensity: 0.3,
       }),
       new THREE.MeshPhysicalMaterial({
-        color: 0x0b0c12,
-        roughness: 0.18,
-        metalness: 0.1,
-        clearcoat: 1,
-        clearcoatRoughness: 0.08,
-        envMapIntensity: 1.15,
+        color: 0x191a1e,
+        vertexColors: true,
+        roughness: 0.38,
+        specularIntensity: 0.7,
+        clearcoat: 0.16,
+        clearcoatRoughness: 0.3,
+        envMap,
+        envMapIntensity: 0.55,
       }),
     ];
 
     const group = new THREE.Group();
     scene.add(group);
 
-    const isSmall = host.clientWidth < 768;
     const COUNT = isSmall ? 18 : 30;
     const bodies: Body[] = [];
     for (let i = 0; i < COUNT; i++) {
@@ -129,6 +159,8 @@ export function HeroScene({ className = "" }: { className?: string }) {
       const r = i / COUNT;
       const mat = r < 0.45 ? materials[0] : r < 0.75 ? materials[1] : materials[2];
       const mesh = new THREE.Mesh(i % 3 === 0 ? geoPlus : geoJack, mat);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
       const s = 0.8 + Math.random() * 0.45;
       mesh.scale.setScalar(s);
       mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
@@ -278,7 +310,8 @@ export function HeroScene({ className = "" }: { className?: string }) {
       geoPlus.dispose();
       geoJack.dispose();
       materials.forEach((m) => m.dispose());
-      envTex.dispose();
+      key.shadow.dispose();
+      environment.dispose();
       pmrem.dispose();
       renderer.dispose();
       renderer.domElement.remove();

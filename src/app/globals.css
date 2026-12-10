@@ -46,6 +46,14 @@ body {
     font-variant-numeric: tabular-nums;
   }
 
+  .article-cover[data-category="items"] {
+    scale: 0.52;
+  }
+
+  .article-cover[data-category="enemies"] {
+    scale: 0.75;
+  }
+
   /* 大段落式标题 */
   .text-statement {
     font-weight: 500;

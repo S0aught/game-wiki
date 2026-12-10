@@ -10,7 +10,7 @@ interface SearchPageProps {
 }
 
 const HOT_KEYWORDS = [
-  "银灰",
+  "凛御银灰",
   "能天使",
   "塞雷娅",
   "爱国者",

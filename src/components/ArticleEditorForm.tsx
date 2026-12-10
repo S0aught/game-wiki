@@ -58,12 +58,12 @@ interface ArticleEditorFormProps {
 }
 
 const PRESET_ICONS = [
-  { label: "银灰立绘", path: "/images/entries/silverash.png" },
-  { label: "艾雅法拉立绘", path: "/images/entries/eyjafjalla.png" },
+  { label: "凛御银灰立绘", path: "/images/entries/operator-char-1045-svash2.webp" },
+  { label: "黍立绘", path: "/images/entries/operator-char-2025-shu.webp" },
   { label: "能天使立绘", path: "/images/entries/exusiai.png" },
   { label: "塞雷娅立绘", path: "/images/entries/saria.png" },
   { label: "桃金娘立绘", path: "/images/entries/myrtle.png" },
-  { label: "爱国者立绘", path: "/images/entries/patriot.png" },
+  { label: "爱国者头像", path: "/images/entries/patriot.png" },
   { label: "粉碎攻坚手", path: "/images/entries/crusher.png" },
   { label: "源石虫", path: "/images/entries/originium-slug.png" },
   { label: "1-7 地图", path: "/images/entries/stage-1-7.png" },
@@ -119,7 +119,7 @@ export function ArticleEditorForm({
   );
   const [content, setContent] = useState(
     initialData?.content ??
-      `## 基础面板数据\n\n在此录入干员各阶段属性、敌方三维抗性或关卡基础参数，可使用 [[银灰]] 或 [[D32钢]] 语法关联其他数据条目。\n\n## 详细参数表\n\n| 项目 | 数值 | 备注 |\n| :--- | :--- | :--- |\n| 示例字段 | 100 | 满级数值 |`
+      `## 基础面板数据\n\n在此录入干员各阶段属性、敌方三维抗性或关卡基础参数，可使用 [[凛御银灰]] 或 [[D32钢]] 语法关联其他数据条目。\n\n## 详细参数表\n\n| 项目 | 数值 | 备注 |\n| :--- | :--- | :--- |\n| 示例字段 | 100 | 满级数值 |`
   );
   const [changeSummary, setChangeSummary] = useState(
     mode === "create" ? "创建新词条" : ""
@@ -261,7 +261,7 @@ export function ArticleEditorForm({
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="例如：银灰 或 7-18 爱国者之死"
+              placeholder="例如：凛御银灰 或 7-18 爱国者之死"
               className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm text-slate-900 placeholder-slate-400 outline-none focus:border-accent"
             />
           </div>

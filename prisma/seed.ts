@@ -7,7 +7,6 @@ const prisma = new PrismaClient();
 async function main() {
   console.log("🌱 正在写入 PRTS 风格《明日方舟》代表性数据档案...");
 
-  await prisma.comment.deleteMany();
   await prisma.revision.deleteMany();
   await prisma.articleTag.deleteMany();
   await prisma.article.deleteMany();
@@ -269,268 +268,9 @@ async function main() {
         },
       });
     }
-
-    return article;
   }
 
   // ==================== 一、干员一览 (Operators) ====================
-
-  const silverAsh = await seedEntry({
-    slug: "silverash",
-    categoryId: catOperators.id,
-    authorId: admin.id,
-    isFeatured: true,
-    viewCount: 842,
-    tagSlugs: [
-      "class-guard",
-      "pos-melee",
-      "dmg-physical",
-      "faction-karlan",
-      "trait-anti-stealth",
-    ],
-    revisions: [
-      {
-        editorId: admin.id,
-        changeSummary: "录入干员银灰基础档案与精英二满级白值",
-        title: "银灰",
-        subtitle: "SilverAsh · 近卫 / 领主",
-        summary:
-          "喀兰贸易公司董事长，谢拉格军阀，六星领主近卫干员。收录各阶段属性面板、双天赋、技能专精与精英化消耗。",
-        rarity: "LEGENDARY",
-        coverImage: "/images/entries/silverash.png",
-        infobox: [
-          { key: "职业 / 分支", value: "近卫 / 领主", highlight: true },
-          { key: "英文代号 / 编号", value: "SilverAsh · JC01" },
-          { key: "阵营 / 出身", value: "喀兰贸易 / 谢拉格" },
-          { key: "位置 / 标签", value: "近战位 · 输出 / 支援" },
-          { key: "部署费用", value: "18 → 20", highlight: true },
-          { key: "再部署 / 阻挡数", value: "70s / 2" },
-          { key: "攻击间隔", value: "1.3s" },
-          { key: "精二满级生命", value: "2560" },
-          { key: "精二满级攻击", value: "713" },
-          { key: "精二满级防御 / 法抗", value: "397 / 10" },
-        ],
-        tagNames: ["近卫", "近战位", "物理伤害", "喀兰贸易"],
-        minutesAgo: 3200,
-        content: `## 分支特性
-
-可以进行远程攻击，但此时攻击力降低至 **80%**。
-
-## 属性面板
-
-| 属性 | 精英0 1级 | 精英0 满级 | 精英1 满级 | 精英2 满级 |
-| :--- | :--- | :--- | :--- | :--- |
-| 生命上限 | 1106 | 1480 | 1922 | **2560** |
-| 攻击 | 297 | 425 | 556 | **713** |
-| 防御 | 189 | 263 | 334 | **397** |
-| 法术抗性 | 5.0 | 5.0 | 10.0 | **10.0** |
-
-## 技能数据（三技能：真银斩）
-
-| 等级 | 初始技力 | 技力消耗 | 持续时间 | 技能效果 |
-| :--- | :--- | :--- | :--- | :--- |
-| 7级 | 65 | 90 | 24 秒 | 防御力-70%，攻击力+155%，攻击范围扩大，同时攻击至多 5 个目标 |
-| 专精三 | 75 | 90 | 30 秒 | 防御力-70%，攻击力**+200%**，攻击范围扩大，同时攻击至多 **6** 个目标 |`,
-      },
-      {
-        editorId: editor.id,
-        changeSummary: "补充信赖加成、画师配音档案及精二/专三材料需求",
-        title: "银灰",
-        subtitle: "SilverAsh · 近卫 / 领主",
-        summary:
-          "喀兰贸易公司董事长，六星领主近卫干员。收录各阶段属性面板、信赖潜能加成、双天赋参数及精英化专精材料消耗。",
-        rarity: "LEGENDARY",
-        coverImage: "/images/entries/silverash.png",
-        infobox: [
-          { key: "职业 / 分支", value: "近卫 / 领主", highlight: true },
-          { key: "英文代号 / 编号", value: "SilverAsh · JC01" },
-          { key: "阵营 / 出身", value: "喀兰贸易 / 谢拉格" },
-          { key: "位置 / 标签", value: "近战位 · 输出 / 支援" },
-          { key: "部署费用", value: "18 → 20 (潜能-2)", highlight: true },
-          { key: "再部署 / 阻挡数", value: "70s / 2" },
-          { key: "攻击间隔", value: "1.3s" },
-          { key: "精二满级生命", value: "2560" },
-          { key: "精二满级攻击", value: "713 (+50 信赖)" },
-          { key: "精二满级防御 / 法抗", value: "397 (+45 信赖) / 10" },
-          { key: "画师 / 配音", value: "唯@W / 小西克幸 · 吴磊" },
-        ],
-        tagNames: ["近卫", "近战位", "物理伤害", "喀兰贸易", "反隐"],
-        minutesAgo: 1200,
-        content: `## 分支特性
-
-可以进行远程攻击，但此时攻击力降低至 **80%**。
-
-## 属性面板
-
-| 属性 | 精英0 1级 | 精英0 满级 | 精英1 满级 | 精英2 满级 | 信赖加成上限 |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| 生命上限 | 1106 | 1480 | 1922 | **2560** | — |
-| 攻击 | 297 | 425 | 556 | **713** | **+50** |
-| 防御 | 189 | 263 | 334 | **397** | **+45** |
-| 法术抗性 | 5.0 | 5.0 | 10.0 | **10.0** | — |
-
-## 天赋
-
-- **第一天赋 · 领袖**（精英2 / 潜能5）：攻击力 **+10% (+12%)**，所有干员的再部署时间 **-10% (-12%)**。
-- **第二天赋 · 鹰眼视觉**（精英2）：攻击范围内敌人的**隐匿效果失效**。
-
-## 技能数据（专精等级三）
-
-| 技能 | 回复 / 触发 | 初始 / 消耗 / 持续 | 专精三 (Rank 10) 效果 |
-| :--- | :--- | :--- | :--- |
-| 强力击·γ型 | 攻击回复 / 自动 | 0 / 3 / — | 下次攻击的攻击力提高至 **290%** |
-| 雪境生存法则 | 自动回复 / 手动 | 0 / 4 / 切换 | 攻击范围缩小，防御力 **+100%**，每秒恢复最大生命的 **6.0%** |
-| **真银斩** | 自动回复 / 手动 | 75 / 90 / 30s | 防御力 -70%，攻击力 **+200%**，攻击范围扩大，同时攻击至多 **6** 个目标（视作近战攻击） |
-
-## 精英化与专精材料
-
-- **精英阶段 2**：龙门币 × 180,000、近卫双芯片 × 4、[[D32钢]] × 4、提纯源岩 × 6
-- **真银斩 专精三**：技巧概要·卷3 × 15、[[D32钢]] × 6、白马醇 × 5`,
-      },
-      {
-        editorId: admin.id,
-        changeSummary: "关联专属模组「雪境猎手徽记 (LOR-X)」面板与特性数据",
-        title: "银灰",
-        subtitle: "SilverAsh · 近卫 / 领主",
-        summary:
-          "喀兰贸易公司董事长，六星领主近卫干员。收录满级信赖属性面板、双天赋、三技能专精倍率、精英化材料及 LOR-X 模组关联数据。",
-        rarity: "LEGENDARY",
-        coverImage: "/images/entries/silverash.png",
-        infobox: [
-          { key: "职业 / 分支", value: "近卫 / 领主", highlight: true },
-          { key: "英文代号 / 编号", value: "SilverAsh · JC01" },
-          { key: "阵营 / 出身", value: "喀兰贸易 / 谢拉格" },
-          { key: "位置 / 标签", value: "近战位 · 输出 / 支援" },
-          { key: "部署费用", value: "18 → 20 (潜能-2)", highlight: true },
-          { key: "再部署 / 阻挡数", value: "70s / 2" },
-          { key: "攻击间隔", value: "1.3s" },
-          { key: "精二满级生命", value: "2560 (+230 模组)" },
-          { key: "精二满级攻击", value: "713 (+50 信赖 / +65 模组)" },
-          { key: "精二满级防御 / 法抗", value: "397 (+45 信赖) / 10" },
-          { key: "专属模组", value: "LOR-X · 雪境猎手徽记" },
-          { key: "画师 / 配音", value: "唯@W / 小西克幸 · 吴磊" },
-        ],
-        tagNames: ["近卫", "近战位", "物理伤害", "喀兰贸易", "反隐"],
-        minutesAgo: 150,
-        content: `## 分支特性与专属模组
-
-- **基础特性**：可以进行远程攻击，但此时攻击力降低至 **80%**。
-- **专属模组**：[[雪境猎手徽记]]（` + "`LOR-X`" + ` Stage 3）—— 远程攻击不再降低攻击力，攻击被阻挡敌人时攻击力提升至 **110%**，并提供 **生命+230、攻击+65** 与第一天赋再部署缩减强化。
-
-## 属性面板
-
-| 属性 | 精英0 1级 | 精英0 满级 | 精英1 满级 | 精英2 满级 | 信赖加成上限 |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| 生命上限 | 1106 | 1480 | 1922 | **2560** | — |
-| 攻击 | 297 | 425 | 556 | **713** | **+50** |
-| 防御 | 189 | 263 | 334 | **397** | **+45** |
-| 法术抗性 | 5.0 | 5.0 | 10.0 | **10.0** | — |
-
-## 天赋
-
-- **第一天赋 · 领袖**（精英2 / 潜能5）：攻击力 **+10% (+12%)**，所有干员的再部署时间 **-10% (-12%)**。
-- **第二天赋 · 鹰眼视觉**（精英2）：攻击范围内敌人的**隐匿效果失效**。
-
-## 技能数据（专精等级三）
-
-| 技能 | 回复 / 触发 | 初始 / 消耗 / 持续 | 专精三 (Rank 10) 效果 |
-| :--- | :--- | :--- | :--- |
-| 强力击·γ型 | 攻击回复 / 自动 | 0 / 3 / — | 下次攻击的攻击力提高至 **290%** |
-| 雪境生存法则 | 自动回复 / 手动 | 0 / 4 / 切换 | 攻击范围缩小，防御力 **+100%**，每秒恢复最大生命的 **6.0%** |
-| **真银斩** | 自动回复 / 手动 | 75 / 90 / 30s | 防御力 -70%，攻击力 **+200%**，攻击范围扩大，同时攻击至多 **6** 个目标（视作近战攻击） |
-
-## 精英化与专精材料
-
-- **精英阶段 2**：龙门币 × 180,000、近卫双芯片 × 4、[[D32钢]] × 4、提纯源岩 × 6
-- **真银斩 专精三**：技巧概要·卷3 × 15、[[D32钢]] × 6、白马醇 × 5`,
-      },
-    ],
-  });
-
-  await seedEntry({
-    slug: "eyjafjalla",
-    categoryId: catOperators.id,
-    authorId: editor.id,
-    isFeatured: true,
-    viewCount: 635,
-    tagSlugs: ["class-caster", "pos-ranged", "dmg-arts", "faction-rhodes"],
-    revisions: [
-      {
-        editorId: editor.id,
-        changeSummary: "录入干员艾雅法拉属性面板",
-        title: "艾雅法拉",
-        subtitle: "Eyjafjalla · 术师 / 中坚术师",
-        summary:
-          "莱塔尼亚火山地质学者，六星中坚术师干员。收录满级法术面板、术师全局攻击光环及点燃/火山专精倍率。",
-        rarity: "LEGENDARY",
-        coverImage: "/images/entries/eyjafjalla.png",
-        infobox: [
-          { key: "职业 / 分支", value: "术师 / 中坚术师", highlight: true },
-          { key: "英文代号 / 编号", value: "Eyjafjalla · LM04" },
-          { key: "阵营 / 出身", value: "罗德岛 / 莱塔尼亚" },
-          { key: "位置 / 标签", value: "远程位 · 输出 / 削弱" },
-          { key: "部署费用", value: "19 → 21", highlight: true },
-          { key: "再部署 / 阻挡数", value: "70s / 1" },
-          { key: "攻击间隔", value: "1.6s" },
-          { key: "精二满级生命", value: "1743" },
-          { key: "精二满级攻击", value: "645 (+90 信赖)" },
-          { key: "精二满级防御 / 法抗", value: "122 / 20" },
-        ],
-        tagNames: ["术师", "远程位", "法术伤害", "罗德岛"],
-        minutesAgo: 2100,
-        content: `## 分支特性\n\n攻击造成**法术伤害**。`,
-      },
-      {
-        editorId: admin.id,
-        changeSummary: "补全炎息/乱火双天赋及点燃、火山专精三参数表",
-        title: "艾雅法拉",
-        subtitle: "Eyjafjalla · 术师 / 中坚术师",
-        summary:
-          "莱塔尼亚火山地质学者，六星中坚术师干员。收录满级法术面板、术师全局攻击光环及点燃/火山专精倍率。",
-        rarity: "LEGENDARY",
-        coverImage: "/images/entries/eyjafjalla.png",
-        infobox: [
-          { key: "职业 / 分支", value: "术师 / 中坚术师", highlight: true },
-          { key: "英文代号 / 编号", value: "Eyjafjalla · LM04" },
-          { key: "阵营 / 出身", value: "罗德岛 / 莱塔尼亚" },
-          { key: "位置 / 标签", value: "远程位 · 输出 / 削弱" },
-          { key: "部署费用", value: "19 → 21 (潜能-2)", highlight: true },
-          { key: "再部署 / 阻挡数", value: "70s / 1" },
-          { key: "攻击间隔", value: "1.6s" },
-          { key: "精二满级生命", value: "1743" },
-          { key: "精二满级攻击", value: "645 (+90 信赖)" },
-          { key: "精二满级防御 / 法抗", value: "122 / 20" },
-          { key: "画师 / 配音", value: "Anmi / 种田梨沙 · 陶典" },
-        ],
-        tagNames: ["术师", "远程位", "法术伤害", "罗德岛"],
-        minutesAgo: 320,
-        content: `## 分支特性
-
-攻击造成**法术伤害**。面对高防御低法抗敌方单位（如 [[粉碎攻坚手]]）具备极高有效输出。
-
-## 属性面板
-
-| 属性 | 精英0 1级 | 精英0 满级 | 精英1 满级 | 精英2 满级 | 信赖加成上限 |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| 生命上限 | 732 | 1046 | 1345 | **1743** | — |
-| 攻击 | 292 | 412 | 535 | **645** | **+90** |
-| 防御 | 46 | 77 | 106 | **122** | — |
-| 法术抗性 | 10.0 | 10.0 | 15.0 | **20.0** | — |
-
-## 天赋
-
-- **第一天赋 · 炎息**（精英2 / 潜能5）：在场时，所有【术师】干员的攻击力 **+14% (+16%)**。
-- **第二天赋 · 乱火**（精英2 / 潜能3）：部署后立即随机获得 **7~15 (9~17)** 点技力。
-
-## 核心技能专精三 (Rank 10)
-
-| 技能 | 初始 / 消耗 / 持续 | 专精三参数 |
-| :--- | :--- | :--- |
-| **点燃** (二技能) | 0 / 5 / 瞬发（可充能 3 次） | 下次攻击造成 **370%** 法术伤害，周围敌人受到一半伤害，主目标法术抗性 **-25%**（持续 6 秒） |
-| **火山** (三技能) | 55 / 80 / 15s | 攻击力 **+130%**，攻击范围扩大，攻击间隔缩短（**-1.1s**，实际 **0.5s**），同时攻击至多 **6** 个随机目标 |`,
-      },
-    ],
-  });
 
   await seedEntry({
     slug: "exusiai",
@@ -698,7 +438,7 @@ async function main() {
 
   // ==================== 二、敌人一览 (Enemies) ====================
 
-  const patriot = await seedEntry({
+  await seedEntry({
     slug: "patriot",
     categoryId: catEnemies.id,
     authorId: admin.id,
@@ -866,7 +606,7 @@ async function main() {
 
   // ==================== 三、关卡一览 (Stages) ====================
 
-  const stage17 = await seedEntry({
+  await seedEntry({
     slug: "stage-1-7",
     categoryId: catStages.id,
     authorId: admin.id,
@@ -1154,32 +894,8 @@ async function main() {
     ],
   });
 
-  // 6. 档案校对评论
-  await prisma.comment.createMany({
-    data: [
-      {
-        articleId: silverAsh.id,
-        authorId: editor.id,
-        content:
-          "已将银灰 LOR-X 模组（雪境猎手徽记）拆分为独立模组词条并建立双向内链，可在【历史版本】中对比 v1~v3 的档案修订过程。",
-      },
-      {
-        articleId: patriot.id,
-        authorId: admin.id,
-        content:
-          "核对了 PRTS 敌人一览评级标准：爱国者基础防御 500（A级），行军姿态加算 1600 后达到 2100，法术抗性达 90。",
-      },
-      {
-        articleId: stage17.id,
-        authorId: editor.id,
-        content:
-          "已将掉落汇报中的 [[固源岩]] 与敌方情报中的 [[源石虫]] 全部关联为可点击跳转的档案词条。",
-      },
-    ],
-  });
-
   console.log(
-    "✅ PRTS 风格《明日方舟》数据写入完成！共创建 5 大板块、23 个标签与 14 篇代表性干员/敌人/关卡/道具/模组档案。"
+    "✅ PRTS 风格《明日方舟》数据写入完成！共创建 5 大板块、23 个标签与 12 篇代表性干员/敌人/关卡/道具/模组档案。"
   );
 
   console.log("PRTS Wiki 数据导入完成", await importPrtsSnapshot(prisma));
