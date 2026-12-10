@@ -30,3 +30,7 @@ next-env.d.ts
 # sqlite db
 prisma/*.db
 prisma/*.db-journal
+
+# local docs
+DESIGN.md
+design.md
