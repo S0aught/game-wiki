@@ -26,63 +26,52 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
   const results = query ? await queryArticles({ q: query }) : [];
 
   return (
-    <div className="mx-auto max-w-6xl space-y-10 px-4 py-10 sm:px-6 lg:px-8">
-      {/* Immersive Dark Command Search Header */}
-      <section className="relative overflow-hidden rounded-2xl border border-zinc-800 bg-ink p-6 text-white shadow-xl sm:p-10">
-        <div className="bg-dark-grid pointer-events-none absolute inset-0 opacity-60" />
-        <div
-          className="animate-light-drift pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full blur-[100px]"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(255,79,0,0.22) 0%, rgba(56,189,248,0.14) 55%, transparent 75%)",
-          }}
-        />
+    <div className="mx-auto max-w-[1440px] space-y-12 px-5 py-8 sm:px-8 lg:px-10">
+      {/* Deep-Space Stage Search Header */}
+      <section className="relative isolate overflow-hidden rounded-[28px] bg-stage px-6 py-12 text-white sm:px-10 sm:py-16 lg:px-14">
+        <div className="absolute -right-32 -top-32 -z-10 h-96 w-96 rounded-full bg-cobalt opacity-45 blur-[130px]" />
+        <div className="absolute -bottom-32 left-1/4 -z-10 h-72 w-72 rounded-full bg-cobalt-400 opacity-20 blur-[110px]" />
+        <div className="bg-dark-grid pointer-events-none absolute inset-0 -z-10 opacity-40" />
+        <div className="bg-noise pointer-events-none absolute inset-0 -z-10 opacity-[0.05] mix-blend-overlay" />
 
-        <div className="relative">
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-400">
-            QUERY // GLOBAL INDEX
-          </span>
-          <h1 className="mt-1.5 text-3xl font-extrabold tracking-[-0.04em] text-white sm:text-4xl">
-            全站百科检索
+        <div className="max-w-3xl">
+          <span className="eyebrow !text-white/50">全站检索</span>
+          <h1 className="text-statement mt-4 text-[clamp(2rem,4.5vw,3.75rem)] text-white">
+            Global Archive Search
           </h1>
-          <p className="mt-2 text-sm text-zinc-400">
-            实时检索词条标题、副标题、摘要、Markdown 正文与 Infobox 结构化属性值
+          <p className="mt-4 text-sm leading-relaxed text-white/60">
+            实时检索词条标题、副标题、摘要、Markdown 正文与 Infobox 结构化属性值。
           </p>
 
           <form
             action="/search"
             method="GET"
-            className="mt-6 flex flex-col gap-3 sm:flex-row"
+            className="mt-8 flex items-center gap-2 rounded-full bg-white/[0.08] p-1.5 pl-5 ring-1 ring-inset ring-white/15 backdrop-blur-xl transition focus-within:bg-white/[0.12] focus-within:ring-white/40"
           >
-            <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-400" />
-              <input
-                type="text"
-                name="q"
-                defaultValue={query}
-                placeholder="输入关键词开始检索..."
-                autoFocus
-                className="w-full rounded-lg border border-white/15 bg-white/[0.07] py-3 pl-11 pr-4 text-sm text-white placeholder-zinc-500 backdrop-blur-md outline-none transition focus:border-white/40 focus:bg-white/[0.12]"
-              />
-            </div>
-            <button
-              type="submit"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:bg-zinc-200"
-            >
+            <Search className="h-4 w-4 shrink-0 text-white/50" />
+            <input
+              type="text"
+              name="q"
+              defaultValue={query}
+              placeholder="输入关键词开始检索…"
+              autoFocus
+              className="min-w-0 flex-1 bg-transparent py-2.5 text-sm text-white placeholder-white/40 outline-none"
+            />
+            <button type="submit" className="btn-accent !py-2.5">
               <span>检索</span>
               <ArrowRight className="h-4 w-4" />
             </button>
           </form>
 
-          <div className="mt-5 flex flex-wrap items-center gap-2 text-xs">
-            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">
-              TRENDING:
+          <div className="mt-6 flex flex-wrap items-center gap-2 text-xs">
+            <span className="mr-1 text-[11px] uppercase tracking-[0.16em] text-white/40">
+              热门检索
             </span>
             {HOT_KEYWORDS.map((kw) => (
               <Link
                 key={kw}
                 href={`/search?q=${encodeURIComponent(kw)}`}
-                className="rounded border border-white/15 bg-white/[0.04] px-2.5 py-1 text-zinc-300 transition hover:border-white/40 hover:bg-white/10 hover:text-white"
+                className="rounded-full bg-white/[0.08] px-3 py-1 text-white/80 ring-1 ring-inset ring-white/10 transition hover:bg-cobalt hover:text-white hover:ring-cobalt"
               >
                 {kw}
               </Link>
@@ -93,43 +82,41 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
 
       {/* Results */}
       {query ? (
-        <section className="space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline pb-4 text-sm text-ink-secondary">
+        <section className="space-y-8">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/10 pb-4 text-sm text-ink-secondary">
             <span>
               关键词「<strong className="text-ink">{query}</strong>」共匹配{" "}
-              <strong className="tabular-nums font-mono text-ink">
+              <strong className="tabular-nums text-cobalt">
                 {results.length}
               </strong>{" "}
               条档案
             </span>
             <Link
               href="/codex"
-              className="font-mono text-xs uppercase tracking-wider text-ink-muted transition hover:text-ink"
+              className="inline-flex items-center gap-1 text-xs font-medium text-ink-secondary transition hover:text-cobalt"
             >
-              ADVANCED FILTER →
+              前往多维图鉴筛选 <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
 
           {results.length > 0 ? (
-            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {results.map((article) => (
-                <ArticleCard key={article.id} article={article} />
+            <div className="grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+              {results.map((article, idx) => (
+                <ArticleCard key={article.id} article={article} index={idx + 1} />
               ))}
             </div>
           ) : (
-            <div className="rounded-xl border border-dashed border-hairline bg-surface px-6 py-16 text-center">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted">
-                NO MATCHING ENTRY
-              </p>
-              <p className="mt-2 text-base font-bold text-ink">
+            <div className="panel px-6 py-20 text-center">
+              <span className="eyebrow">No Matching Entry</span>
+              <p className="mt-4 text-xl font-medium tracking-[-0.02em] text-ink">
                 暂未收录与「{query}」相关的词条
               </p>
-              <p className="mt-1 text-xs text-ink-secondary">
+              <p className="mt-2 text-sm text-ink-secondary">
                 你可以尝试更换关键词，或直接作为协作者创建该词条。
               </p>
               <Link
                 href={`/wiki/new?title=${encodeURIComponent(query)}`}
-                className="mt-6 inline-flex items-center gap-1.5 rounded-lg bg-ink px-4 py-2 text-xs font-semibold text-white transition hover:bg-accent"
+                className="btn-primary mt-8"
               >
                 <Plus className="h-4 w-4" />
                 创建词条「{query}」
@@ -138,11 +125,9 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
           )}
         </section>
       ) : (
-        <div className="rounded-xl border border-hairline bg-surface px-6 py-14 text-center">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted">
-            AWAITING QUERY INPUT
-          </p>
-          <p className="mt-2 text-sm text-ink-secondary">
+        <div className="panel px-6 py-16 text-center">
+          <span className="eyebrow">Ready</span>
+          <p className="mt-3 text-sm text-ink-secondary">
             在上方输入关键词或点击热门标签，即可检索百科词条与图鉴属性数据。
           </p>
         </div>

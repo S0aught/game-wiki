@@ -12,6 +12,7 @@ import {
   Trash2,
 } from "lucide-react";
 import {
+  normalizeCoverImage,
   RARITY_CONFIG,
   safeParseJson,
   type InfoboxField,
@@ -106,9 +107,7 @@ export function ArticleEditorForm({
     initialData?.rarity ?? "COMMON"
   );
   const [coverEmoji] = useState(initialData?.coverEmoji ?? "PRTS");
-  const [coverImage, setCoverImage] = useState(
-    initialData?.coverImage || "/images/prts/guard.svg"
-  );
+  const [coverImage, setCoverImage] = useState(normalizeCoverImage(initialData?.coverImage));
   const [isFeatured, setIsFeatured] = useState(
     initialData?.isFeatured ?? false
   );
@@ -348,13 +347,13 @@ export function ArticleEditorForm({
 
           <div>
             <label className="mb-1.5 block text-xs font-medium text-slate-700">
-              档案立绘 / 封面图 URL
+              封面图片 URL（可选）
             </label>
             <input
               type="text"
               value={coverImage}
               onChange={(e) => setCoverImage(e.target.value)}
-              placeholder="/images/entries/silverash.png 或图片 URL"
+              placeholder="与词条对应的图片网址或本地路径"
               className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 outline-none focus:border-accent"
             />
           </div>

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import { getCurrentUser } from "@/lib/auth";
 import { getSiteConfig } from "@/lib/site";
@@ -41,7 +43,7 @@ export default async function RootLayout({
         } as React.CSSProperties
       }
     >
-      <body className="flex min-h-screen flex-col bg-canvas bg-tech-grid text-ink antialiased">
+      <body className="relative flex min-h-screen flex-col bg-canvas text-ink antialiased">
         <Navbar siteConfig={siteConfig} user={user} />
         <main className="flex-1">{children}</main>
         <Footer siteConfig={siteConfig} />

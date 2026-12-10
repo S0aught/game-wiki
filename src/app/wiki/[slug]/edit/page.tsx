@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { ChevronLeft, Edit3 } from "lucide-react";
+import { ChevronLeft } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import {
@@ -9,6 +9,7 @@ import {
   type InfoboxField,
 } from "@/lib/types";
 import { ArticleEditorForm } from "@/components/ArticleEditorForm";
+import { SectionHeading } from "@/components/SectionHeading";
 
 export const dynamic = "force-dynamic";
 
@@ -53,23 +54,16 @@ export default async function EditArticlePage({
   const canDelete = user.role === "ADMIN" || article.authorId === user.id;
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-6">
-      <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-        <div>
-          <div className="flex items-center gap-2 text-accent-soft">
-            <Edit3 className="h-4 w-4" />
-            <span className="text-xs font-semibold">
-              修订词条 · 当前版本 v{article.currentRevNum}
-            </span>
-          </div>
-          <h1 className="mt-1 text-2xl font-bold text-slate-900">
-            编辑：{article.title}
-          </h1>
-        </div>
+    <div className="mx-auto max-w-5xl space-y-8 px-5 py-10 sm:px-8">
+      <div className="flex flex-col justify-between gap-6 border-b border-ink/10 pb-8 sm:flex-row sm:items-end">
+        <SectionHeading
+          eyebrow={`修订词条 · 当前版本 v${article.currentRevNum}`}
+          title={`编辑：${article.title}`}
+        />
 
         <Link
           href={`/wiki/${article.slug}`}
-          className="inline-flex items-center gap-1 text-xs text-slate-500 transition hover:text-slate-900"
+          className="btn-ghost self-start !py-2 !text-xs sm:self-auto"
         >
           <ChevronLeft className="h-4 w-4" />
           返回词条详情

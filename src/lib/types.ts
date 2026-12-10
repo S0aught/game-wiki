@@ -143,6 +143,11 @@ export function normalizeRarity(val?: string | null): RarityKey {
   return "COMMON";
 }
 
+export function normalizeCoverImage(value?: string | null): string {
+  const image = value?.trim() ?? "";
+  return /^\/images\/prts\/[^/]+\.svg$/.test(image) ? "" : image;
+}
+
 export function slugifyInput(input: string): string {
   const cleaned = input
     .trim()

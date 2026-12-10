@@ -2,20 +2,8 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
-import {
-  ArrowUpRight,
-  BookOpen,
-  Database,
-  LogIn,
-  LogOut,
-  Menu,
-  Plus,
-  Search,
-  Settings,
-  ShieldCheck,
-  X,
-} from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, LogOut, Plus, Search, Settings, ShieldCheck, X } from "lucide-react";
 import type { SessionUser } from "@/lib/auth";
 import type { SiteConfigDTO } from "@/lib/site";
 
@@ -24,18 +12,64 @@ interface NavbarProps {
   user: SessionUser | null;
 }
 
+/** 声波 / 信号图标（参考图中的圆形按钮） */
+function WaveIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
+      <path
+        d="M3 13l3.5-5 4 9 4-11 3.5 7H21"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function Navbar({ siteConfig, user }: NavbarProps) {
   const pathname = usePathname();
   const router = useRouter();
+  const inputRef = useRef<HTMLInputElement>(null);
   const [searchQuery, setSearchQuery] = useState("");
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
 
   const navLinks = [
-    { href: "/", label: "门户", code: "01", icon: BookOpen },
-    { href: "/codex", label: "图鉴库", code: "02", icon: Database },
-    { href: "/search", label: "检索", code: "03", icon: Search },
+    { href: "/", label: "门户", en: "Portal" },
+    { href: "/codex", label: "图鉴数据库", en: "Codex" },
+    { href: "/search", label: "全站检索", en: "Search" },
+    ...(user ? [{ href: "/wiki/new", label: "新建词条", en: "Create" }] : []),
+    ...(user?.role === "ADMIN" ? [{ href: "/admin", label: "终端配置", en: "Admin" }] : []),
   ];
+
+  useEffect(() => setMenuOpen(false), [pathname]);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") setMenuOpen(false);
+      const target = e.target as HTMLElement;
+      if (
+        e.key === "/" &&
+        !["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName) &&
+        !target.isContentEditable
+      ) {
+        e.preventDefault();
+        setMenuOpen(true);
+        setTimeout(() => inputRef.current?.focus(), 60);
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   async function handleLogout() {
     setLoggingOut(true);
@@ -50,283 +84,195 @@ export function Navbar({ siteConfig, user }: NavbarProps) {
   function handleSearchSubmit(e: React.FormEvent) {
     e.preventDefault();
     const q = searchQuery.trim();
-    setMobileOpen(false);
+    setMenuOpen(false);
     router.push(q ? `/search?q=${encodeURIComponent(q)}` : "/search");
   }
 
-  return (
-    <header className="sticky top-0 z-40 border-b border-hairline bg-canvas/85 backdrop-blur-xl">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
-        {/* Brand Emblem */}
-        <Link
-          href="/"
-          className="group flex min-w-0 items-center gap-3 text-ink transition"
-        >
-          <span className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-ink text-white shadow-sm transition group-hover:bg-accent">
-            {/* Geometric Swiss/Rhodes architectural mark */}
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              className="h-4.5 w-4.5"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="square"
-            >
-              <path d="M4 18L12 4L20 18H4Z" />
-              <path d="M9.5 14H14.5" />
-            </svg>
-            <span className="absolute -right-0.5 -top-0.5 h-2 w-2 rounded-full border-2 border-canvas bg-signal" />
-          </span>
+  const isActive = (href: string) =>
+    href === "/" ? pathname === "/" : pathname.startsWith(href);
 
-          <div className="min-w-0">
-            <div className="flex items-center gap-2">
-              <span className="truncate text-sm font-bold tracking-[-0.02em] text-ink sm:text-[15px]">
-                {siteConfig.gameName}
-              </span>
-              <span className="hidden rounded border border-hairline bg-surface px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-ink-secondary xl:inline-block">
-                {siteConfig.gameVersion}
-              </span>
-            </div>
-            <p className="hidden truncate font-mono text-[10px] uppercase tracking-[0.14em] text-ink-muted sm:block">
-              PRTS // {siteConfig.wikiSubtitle}
-            </p>
-          </div>
+  return (
+    <header className="sticky top-0 z-50">
+      <div
+        aria-hidden="true"
+        className={`absolute inset-0 -z-10 border-b border-hairline/80 bg-canvas/90 backdrop-blur-xl transition-opacity duration-500 ${
+          scrolled ? "opacity-100" : "opacity-0"
+        }`}
+      />
+      <div className="flex h-20 items-center justify-between gap-4 px-5 sm:px-8 lg:px-10">
+        {/* 字标 */}
+        <Link href="/" className="group flex items-center gap-3">
+          <span className="text-[19px] font-bold uppercase tracking-[0.08em] text-ink">
+            {siteConfig.gameName}
+          </span>
+          <span className="hidden h-1.5 w-1.5 rounded-full bg-cobalt transition-transform duration-500 ease-expo group-hover:scale-[2.2] sm:inline-block" />
         </Link>
 
-        {/* Desktop Nav */}
-        <nav className="hidden items-center gap-1 rounded-lg border border-hairline bg-surface/80 p-1 shadow-sm md:flex">
-          {navLinks.map((item) => {
-            const active =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition ${
-                  active
-                    ? "bg-ink text-white shadow-sm"
-                    : "text-ink-secondary hover:bg-subtle hover:text-ink"
-                }`}
-              >
-                <span
-                  className={`font-mono text-[10px] ${
-                    active ? "text-zinc-400" : "text-ink-muted"
-                  }`}
-                >
-                  {item.code}
-                </span>
-                <span>{item.label}</span>
-              </Link>
-            );
-          })}
-
-          {user && (
+        {/* 桌面中部快捷导航 */}
+        <nav className="hidden items-center gap-1 lg:flex">
+          {navLinks.slice(0, 3).map((item) => (
             <Link
-              href="/wiki/new"
-              className={`flex items-center gap-1 rounded-md px-3 py-1.5 text-xs font-medium transition ${
-                pathname === "/wiki/new"
-                  ? "bg-ink text-white shadow-sm"
-                  : "text-ink-secondary hover:bg-subtle hover:text-ink"
+              key={item.href}
+              href={item.href}
+              className={`relative rounded-full px-4 py-2 text-[13px] font-medium transition-colors duration-300 ${
+                isActive(item.href) ? "text-ink" : "text-ink-secondary hover:text-ink"
               }`}
             >
-              <Plus className="h-3.5 w-3.5" />
-              <span>新建</span>
+              {item.label}
+              {isActive(item.href) && (
+                <span className="absolute bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-cobalt" />
+              )}
             </Link>
-          )}
-
-          {user?.role === "ADMIN" && (
-            <Link
-              href="/admin"
-              className={`flex items-center gap-1 rounded-md px-3 py-1.5 text-xs font-medium transition ${
-                pathname.startsWith("/admin")
-                  ? "bg-ink text-white shadow-sm"
-                  : "text-amber-700 hover:bg-amber-50 hover:text-amber-900"
-              }`}
-            >
-              <Settings className="h-3.5 w-3.5" />
-              <span>配置</span>
-            </Link>
-          )}
+          ))}
         </nav>
 
-        {/* Right: Command Search + Auth */}
-        <div className="flex items-center gap-2.5">
-          <form onSubmit={handleSearchSubmit} className="hidden lg:block">
-            <div className="group relative">
-              <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-muted transition group-focus-within:text-ink" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="检索词条 / 属性..."
-                className="w-44 rounded-lg border border-hairline bg-surface py-1.5 pl-8 pr-8 text-xs text-ink placeholder-ink-muted shadow-sm outline-none transition-all focus:w-56 focus:border-ink"
-              />
-              <span className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 rounded border border-hairline bg-canvas px-1 font-mono text-[9px] text-ink-muted">
-                ↵
-              </span>
-            </div>
-          </form>
+        {/* 右侧胶囊组 */}
+        <div className="flex items-center gap-2">
+          <Link href="/search" className="btn-icon" aria-label="全站检索" title="全站检索">
+            <WaveIcon />
+          </Link>
 
           {user ? (
-            <div className="hidden items-center gap-2 md:flex">
-              <div className="flex items-center gap-2 rounded-lg border border-hairline bg-surface px-2.5 py-1 shadow-sm">
-                <span
-                  className="flex h-6 w-6 items-center justify-center rounded-md font-mono text-[11px] font-bold text-white"
-                  style={{ backgroundColor: user.avatarColor }}
-                >
-                  {user.displayName.slice(0, 1).toUpperCase()}
-                </span>
-                <div className="leading-tight">
-                  <div className="flex items-center gap-1 text-xs font-semibold text-ink">
-                    <span>{user.displayName}</span>
-                    {user.role === "ADMIN" && (
-                      <ShieldCheck className="h-3.5 w-3.5 text-signal" />
-                    )}
-                  </div>
-                  <span className="font-mono text-[9px] uppercase tracking-wider text-ink-muted">
-                    {user.role === "ADMIN" ? "ADMIN" : "EDITOR"}
-                  </span>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={handleLogout}
-                disabled={loggingOut}
-                title="退出登录"
-                className="flex h-8 items-center gap-1 rounded-lg border border-hairline bg-surface px-2.5 text-xs text-ink-secondary shadow-sm transition hover:border-rose-300 hover:bg-rose-50 hover:text-rose-700 disabled:opacity-50"
+            <span className="btn-primary hidden !normal-case !tracking-normal sm:inline-flex">
+              <span
+                className="flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold text-white"
+                style={{ backgroundColor: user.avatarColor }}
               >
-                <LogOut className="h-3.5 w-3.5" />
-                <span className="hidden xl:inline">退出</span>
-              </button>
-            </div>
+                {user.displayName.slice(0, 1).toUpperCase()}
+              </span>
+              {user.displayName}
+              {user.role === "ADMIN" && <ShieldCheck className="h-3.5 w-3.5 text-cobalt-300" />}
+            </span>
           ) : (
-            <Link
-              href="/login"
-              className="hidden items-center gap-1.5 rounded-lg bg-ink px-3.5 py-2 text-xs font-medium text-white shadow-sm transition hover:bg-accent md:flex"
-            >
-              <LogIn className="h-3.5 w-3.5" />
-              <span>协作者登录</span>
-              <ArrowUpRight className="h-3 w-3 opacity-60" />
+            <Link href="/login" className="btn-primary hidden sm:inline-flex">
+              协作者登录
+              <span className="pill-dot" />
             </Link>
           )}
 
-          {/* Mobile menu toggle */}
           <button
             type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-hairline bg-surface text-ink shadow-sm hover:bg-subtle md:hidden"
-            aria-label="切换导航菜单"
+            onClick={() => {
+              setMenuOpen((v) => !v);
+              setTimeout(() => inputRef.current?.focus(), 60);
+            }}
+            className="btn-ghost"
+            aria-expanded={menuOpen}
+            aria-label="打开菜单"
           >
-            {mobileOpen ? (
-              <X className="h-4.5 w-4.5" />
-            ) : (
-              <Menu className="h-4.5 w-4.5" />
-            )}
+            {menuOpen ? "关闭" : "菜单"}
+            <span className="flex gap-[3px]">
+              {menuOpen ? (
+                <X className="h-3.5 w-3.5" />
+              ) : (
+                <>
+                  <span className="pill-dot" />
+                  <span className="pill-dot" />
+                </>
+              )}
+            </span>
           </button>
         </div>
       </div>
 
-      {/* Mobile Dropdown */}
-      {mobileOpen && (
-        <div className="border-t border-hairline bg-surface px-4 py-4 shadow-lg md:hidden">
-          <form onSubmit={handleSearchSubmit} className="mb-3">
-            <div className="relative">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="搜索词条标题、正文或 Infobox 属性..."
-                className="w-full rounded-lg border border-hairline bg-canvas py-2 pl-9 pr-3 text-sm text-ink placeholder-ink-muted outline-none focus:border-ink focus:bg-surface"
-              />
-            </div>
-          </form>
+      {/* ── 浮层菜单卡 ── */}
+      {menuOpen && (
+        <>
+          <button
+            type="button"
+            aria-label="关闭菜单"
+            className="fixed inset-0 top-0 -z-10 h-screen w-full animate-fade-in cursor-default bg-ink/20 backdrop-blur-sm"
+            onClick={() => setMenuOpen(false)}
+          />
+          <div className="absolute right-4 top-[4.5rem] w-[calc(100%-2rem)] max-w-md animate-menu-in sm:right-8 lg:right-10">
+            <div className="overflow-hidden rounded-4xl bg-white p-3 shadow-[0_40px_80px_-20px_rgba(14,16,32,0.35)]">
+              <form onSubmit={handleSearchSubmit} className="relative">
+                <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="检索干员、敌人、关卡、材料…"
+                  className="w-full rounded-3xl bg-canvas py-4 pl-11 pr-16 text-sm text-ink placeholder-ink-muted outline-none ring-cobalt transition focus:ring-2"
+                />
+                <kbd className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 rounded-md bg-white px-1.5 py-0.5 font-mono text-[10px] text-ink-muted shadow-sm">
+                  ↵
+                </kbd>
+              </form>
 
-          <div className="flex flex-col gap-1">
-            {navLinks.map((item) => {
-              const Icon = item.icon;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-between rounded-lg px-3 py-2 text-sm font-medium text-ink hover:bg-subtle"
-                >
-                  <span className="flex items-center gap-2.5">
-                    <Icon className="h-4 w-4 text-ink-secondary" />
-                    {item.label}
-                  </span>
-                  <span className="font-mono text-[10px] text-ink-muted">
-                    {item.code}
-                  </span>
-                </Link>
-              );
-            })}
-            {user && (
-              <Link
-                href="/wiki/new"
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-ink hover:bg-subtle"
-              >
-                <Plus className="h-4 w-4 text-ink-secondary" />
-                新建词条
-              </Link>
-            )}
-            {user?.role === "ADMIN" && (
-              <Link
-                href="/admin"
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm font-medium text-amber-800 hover:bg-amber-50"
-              >
-                <Settings className="h-4 w-4" />
-                终端配置
-              </Link>
-            )}
-          </div>
-
-          <div className="mt-3 border-t border-hairline pt-3">
-            {user ? (
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2.5">
-                  <span
-                    className="flex h-7 w-7 items-center justify-center rounded-md font-mono text-xs font-bold text-white"
-                    style={{ backgroundColor: user.avatarColor }}
+              <nav className="stagger mt-2 flex flex-col px-3 py-2">
+                {navLinks.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="group flex items-center justify-between border-b border-hairline/70 py-4 last:border-0"
                   >
-                    {user.displayName.slice(0, 1).toUpperCase()}
-                  </span>
-                  <div>
-                    <div className="text-sm font-semibold text-ink">
-                      {user.displayName}
+                    <span className="flex items-baseline gap-3">
+                      <span
+                        className={`text-[28px] font-medium tracking-[-0.03em] transition-colors duration-300 ${
+                          isActive(item.href) ? "text-cobalt" : "text-ink group-hover:text-cobalt"
+                        }`}
+                      >
+                        {item.label}
+                      </span>
+                      <span className="text-xs text-ink-muted">{item.en}</span>
+                    </span>
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-canvas text-ink transition-all duration-500 ease-expo group-hover:rotate-45 group-hover:bg-cobalt group-hover:text-white">
+                      {item.href === "/wiki/new" ? (
+                        <Plus className="h-4 w-4" />
+                      ) : item.href === "/admin" ? (
+                        <Settings className="h-4 w-4" />
+                      ) : (
+                        <ArrowUpRight className="h-4 w-4" />
+                      )}
+                    </span>
+                  </Link>
+                ))}
+              </nav>
+
+              <div className="rounded-3xl bg-stage p-4 text-white">
+                {user ? (
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <span
+                        className="flex h-10 w-10 items-center justify-center rounded-full text-sm font-bold text-white"
+                        style={{ backgroundColor: user.avatarColor }}
+                      >
+                        {user.displayName.slice(0, 1).toUpperCase()}
+                      </span>
+                      <div>
+                        <div className="text-sm font-semibold">{user.displayName}</div>
+                        <div className="text-xs text-white/50">
+                          @{user.username} · {user.role === "ADMIN" ? "管理员" : "协作者"}
+                        </div>
+                      </div>
                     </div>
-                    <div className="font-mono text-[11px] text-ink-muted">
-                      @{user.username} ·{" "}
-                      {user.role === "ADMIN" ? "ADMIN" : "EDITOR"}
-                    </div>
+                    <button
+                      type="button"
+                      onClick={handleLogout}
+                      disabled={loggingOut}
+                      className="btn-pill bg-white/10 !px-4 !py-2 text-white hover:bg-white hover:text-ink"
+                    >
+                      <LogOut className="h-3.5 w-3.5" />
+                      退出
+                    </button>
                   </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={handleLogout}
-                  disabled={loggingOut}
-                  className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-medium text-rose-700"
-                >
-                  退出登录
-                </button>
+                ) : (
+                  <div className="flex items-center justify-between gap-3">
+                    <div>
+                      <div className="text-sm font-semibold">加入协作</div>
+                      <div className="text-xs text-white/50">登录后即可编辑与回滚词条</div>
+                    </div>
+                    <Link href="/login" className="btn-accent !px-4 !py-2">
+                      登录 <span className="pill-dot" />
+                    </Link>
+                  </div>
+                )}
               </div>
-            ) : (
-              <Link
-                href="/login"
-                onClick={() => setMobileOpen(false)}
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-ink py-2.5 text-sm font-medium text-white"
-              >
-                <LogIn className="h-4 w-4" />
-                登录 / 注册账号
-              </Link>
-            )}
+            </div>
           </div>
-        </div>
+        </>
       )}
     </header>
   );

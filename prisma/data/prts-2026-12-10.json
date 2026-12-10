@@ -1,0 +1,3663 @@
+{
+  "collectedOn": "2026-12-10",
+  "indexRevisions": {"operators": 439147, "items": 434142},
+  "entries": [
+    {
+      "category": "operators",
+      "slug": "operator-char-002-amiya",
+      "title": "阿米娅",
+      "subtitle": "Amiya · 术师 / 中坚术师",
+      "summary": "5 星远程位术师干员，分支为中坚术师。",
+      "rarity": "EPIC",
+      "imageSource": "https://media.prts.wiki/thumb/d/dd/%E7%AB%8B%E7%BB%98_%E9%98%BF%E7%B1%B3%E5%A8%85_1.png/640px-%E7%AB%8B%E7%BB%98_%E9%98%BF%E7%B1%B3%E5%A8%85_1.png",
+      "fields": [
+        {"key": "职业 / 分支", "value": "术师 / 中坚术师", "highlight": true},
+        {"key": "稀有度", "value": "5 星"},
+        {"key": "英文代号", "value": "Amiya"},
+        {"key": "干员编号", "value": "R001"},
+        {"key": "所属势力", "value": "罗德岛"},
+        {"key": "出身地", "value": "雷姆必拓"},
+        {"key": "种族", "value": "卡特斯/奇美拉"},
+        {"key": "位置 / 标签", "value": "远程位 · 输出"},
+        {"key": "部署费用", "value": "18→20", "highlight": true},
+        {"key": "再部署 / 阻挡数", "value": "70s / 1"},
+        {"key": "攻击间隔", "value": "1.6s"},
+        {"key": "获得方式", "value": "主线剧情"}
+      ],
+      "tags": [
+        {"name": "术师", "group": "职业与类型"},
+        {"name": "远程位", "group": "位置与伤害"},
+        {"name": "罗德岛", "group": "阵营势力"}
+      ],
+      "source": {"title": "阿米娅", "revision": 446400},
+      "content": "## 基础属性\n\n| 属性 | 精英0 1级 | 精英0 满级 | 精英1 满级 | 精英2 满级 | 信赖加成上限 |\n| --- | --- | --- | --- | --- | --- |\n| 生命上限 | 699 | 958 | 1198 | 1480 | 200 |\n| 攻击 | 276 | 390 | 514 | 612 | 70 |\n| 防御 | 48 | 81 | 110 | 121 | — |\n| 法术抗性 | 10 | 10 | 15 | 20 | — |\n\n## 技能技力与持续时间\n\n| 技能 | 等级 | 初始技力 | 技力消耗 | 持续时间（秒） |\n| --- | --- | --- | --- | --- |\n| 战术咏唱·γ型 | 7 级 | 10 | 32 | 30 |\n| 战术咏唱·γ型 | 专精三 | 15 | 30 | 30 |\n| 精神爆发 | 7 级 | 0 | 100 | 25 |\n| 精神爆发 | 专精三 | 0 | 100 | 25 |\n| 奇美拉 | 7 级 | 0 | 120 | 30 |\n| 奇美拉 | 专精三 | 0 | 120 | 30 |\n\n## 专属模组\n\n[[DWDB-221E]]"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-002-amiya-ccr-y-dwdb-221e",
+      "title": "DWDB-221E",
+      "subtitle": "CCR-Y · 阿米娅",
+      "summary": "阿米娅的中坚术师模组，3个属性阶段。",
+      "rarity": "EPIC",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_002_amiya.png",
+      "fields": [
+        {"key": "模组编号", "value": "CCR-Y", "highlight": true},
+        {"key": "适用干员", "value": "阿米娅", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.50 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "生命 +150 / 攻击 +50", "highlight": true}
+      ],
+      "tags": [
+        {"name": "术师", "group": "职业与类型"}
+      ],
+      "source": {"title": "阿米娅", "revision": 446400, "anchor": "DWDB-221E"},
+      "content": "适用干员：[[阿米娅]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 生命 +100 / 攻击 +30 | 0% | [[模组数据块]] × 2、[[聚酸酯块]] × 3、龙门币 × 4万 |\n| 2 | 生命 +130 / 攻击 +40 | 50% | [[模组数据块]] × 2、[[数据增补条]] × 20、[[酮阵列]] × 4、龙门币 × 5万 |\n| 3 | 生命 +150 / 攻击 +50 | 100% | [[模组数据块]] × 2、[[数据增补仪]] × 8、[[异铁块]] × 5、龙门币 × 6万 |"
+    },
+    {
+      "category": "operators",
+      "slug": "operator-char-112-siege",
+      "title": "推进之王",
+      "subtitle": "Siege · 先锋 / 尖兵",
+      "summary": "6 星近战位先锋干员，分支为尖兵。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://media.prts.wiki/thumb/6/6f/%E7%AB%8B%E7%BB%98_%E6%8E%A8%E8%BF%9B%E4%B9%8B%E7%8E%8B_1.png/640px-%E7%AB%8B%E7%BB%98_%E6%8E%A8%E8%BF%9B%E4%B9%8B%E7%8E%8B_1.png",
+      "fields": [
+        {"key": "职业 / 分支", "value": "先锋 / 尖兵", "highlight": true},
+        {"key": "稀有度", "value": "6 星"},
+        {"key": "英文代号", "value": "Siege"},
+        {"key": "干员编号", "value": "GG01"},
+        {"key": "所属势力", "value": "维多利亚 / 格拉斯哥帮"},
+        {"key": "出身地", "value": "维多利亚"},
+        {"key": "种族", "value": "阿斯兰"},
+        {"key": "位置 / 标签", "value": "近战位 · 费用回复 / 输出"},
+        {"key": "部署费用", "value": "12→14", "highlight": true},
+        {"key": "再部署 / 阻挡数", "value": "70s / 2"},
+        {"key": "攻击间隔", "value": "1.05s"},
+        {"key": "获得方式", "value": "公开招募, 中坚寻访"}
+      ],
+      "tags": [
+        {"name": "先锋", "group": "职业与类型"},
+        {"name": "近战位", "group": "位置与伤害"},
+        {"name": "维多利亚", "group": "阵营势力"},
+        {"name": "格拉斯哥帮", "group": "阵营势力"},
+        {"name": "费用回复", "group": "关键检索"}
+      ],
+      "source": {"title": "推进之王", "revision": 446627},
+      "content": "## 基础属性\n\n| 属性 | 精英0 1级 | 精英0 满级 | 精英1 满级 | 精英2 满级 | 信赖加成上限 |\n| --- | --- | --- | --- | --- | --- |\n| 生命上限 | 911 | 1199 | 1643 | 2251 | — |\n| 攻击 | 212 | 308 | 422 | 515 | 60 |\n| 防御 | 154 | 227 | 307 | 384 | 25 |\n| 法术抗性 | 0 | 0 | 0 | 0 | — |\n\n## 技能技力与持续时间\n\n| 技能 | 等级 | 初始技力 | 技力消耗 | 持续时间（秒） |\n| --- | --- | --- | --- | --- |\n| 冲锋号令·γ型 | 7 级 | 14 | 38 | — |\n| 冲锋号令·γ型 | 专精三 | 20 | 35 | — |\n| 跃空锤 | 7 级 | 6 | 11 | — |\n| 跃空锤 | 专精三 | 10 | 10 | — |\n| 碎颅击 | 7 级 | 10 | 30 | 21 |\n| 碎颅击 | 专精三 | 25 | 30 | 25 |\n\n## 专属模组\n\n[[“糖果盒”]]、[[“初诺”]]"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-112-siege-sol-x-糖果盒",
+      "title": "“糖果盒”",
+      "subtitle": "SOL-X · 推进之王",
+      "summary": "推进之王的尖兵模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_002_siege.png",
+      "fields": [
+        {"key": "模组编号", "value": "SOL-X", "highlight": true},
+        {"key": "适用干员", "value": "推进之王", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "攻击 +75 / 防御 +50", "highlight": true}
+      ],
+      "tags": [
+        {"name": "先锋", "group": "职业与类型"}
+      ],
+      "source": {"title": "推进之王", "revision": 446627, "anchor": "“糖果盒”"},
+      "content": "适用干员：[[推进之王]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 攻击 +60 / 防御 +40 | 0% | [[模组数据块]] × 4、[[D32钢]] × 2、龙门币 × 8万 |\n| 2 | 攻击 +68 / 防御 +46 | 50% | [[模组数据块]] × 4、[[数据增补条]] × 60、[[聚合剂]] × 3、龙门币 × 10万 |\n| 3 | 攻击 +75 / 防御 +50 | 100% | [[模组数据块]] × 4、[[数据增补仪]] × 20、[[双极纳米片]] × 4、龙门币 × 12万 |"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-112-siege-sol-y-初诺",
+      "title": "“初诺”",
+      "subtitle": "SOL-Y · 推进之王",
+      "summary": "推进之王的尖兵模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_003_siege.png",
+      "fields": [
+        {"key": "模组编号", "value": "SOL-Y", "highlight": true},
+        {"key": "适用干员", "value": "推进之王", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "生命 +260 / 攻击 +82", "highlight": true}
+      ],
+      "tags": [
+        {"name": "先锋", "group": "职业与类型"}
+      ],
+      "source": {"title": "推进之王", "revision": 446627, "anchor": "“初诺”"},
+      "content": "适用干员：[[推进之王]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 生命 +200 / 攻击 +65 | 0% | [[模组数据块]] × 4、[[聚合剂]] × 2、龙门币 × 8万 |\n| 2 | 生命 +240 / 攻击 +74 | 50% | [[模组数据块]] × 4、[[数据增补条]] × 60、[[D32钢]] × 3、龙门币 × 10万 |\n| 3 | 生命 +260 / 攻击 +82 | 100% | [[模组数据块]] × 4、[[数据增补仪]] × 20、[[晶体电子单元]] × 4、龙门币 × 12万 |"
+    },
+    {
+      "category": "operators",
+      "slug": "operator-char-102-texas",
+      "title": "德克萨斯",
+      "subtitle": "Texas · 先锋 / 尖兵",
+      "summary": "5 星近战位先锋干员，分支为尖兵。",
+      "rarity": "EPIC",
+      "imageSource": "https://media.prts.wiki/thumb/f/fc/%E7%AB%8B%E7%BB%98_%E5%BE%B7%E5%85%8B%E8%90%A8%E6%96%AF_1.png/640px-%E7%AB%8B%E7%BB%98_%E5%BE%B7%E5%85%8B%E8%90%A8%E6%96%AF_1.png",
+      "fields": [
+        {"key": "职业 / 分支", "value": "先锋 / 尖兵", "highlight": true},
+        {"key": "稀有度", "value": "5 星"},
+        {"key": "英文代号", "value": "Texas"},
+        {"key": "干员编号", "value": "PL02"},
+        {"key": "所属势力", "value": "炎-龙门 / 企鹅物流"},
+        {"key": "出身地", "value": "哥伦比亚"},
+        {"key": "种族", "value": "鲁珀"},
+        {"key": "位置 / 标签", "value": "近战位 · 费用回复 / 控场"},
+        {"key": "部署费用", "value": "11→13", "highlight": true},
+        {"key": "再部署 / 阻挡数", "value": "70s / 2"},
+        {"key": "攻击间隔", "value": "1.05s"},
+        {"key": "获得方式", "value": "公开招募, 中坚寻访, 常驻赠送"}
+      ],
+      "tags": [
+        {"name": "先锋", "group": "职业与类型"},
+        {"name": "近战位", "group": "位置与伤害"},
+        {"name": "炎-龙门", "group": "阵营势力"},
+        {"name": "企鹅物流", "group": "阵营势力"},
+        {"name": "费用回复", "group": "关键检索"}
+      ],
+      "source": {"title": "德克萨斯", "revision": 446418},
+      "content": "## 基础属性\n\n| 属性 | 精英0 1级 | 精英0 满级 | 精英1 满级 | 精英2 满级 | 信赖加成上限 |\n| --- | --- | --- | --- | --- | --- |\n| 生命上限 | 727 | 996 | 1365 | 1950 | — |\n| 攻击 | 203 | 299 | 410 | 500 | 70 |\n| 防御 | 139 | 208 | 274 | 343 | — |\n| 法术抗性 | 0 | 0 | 0 | 0 | — |\n\n## 技能技力与持续时间\n\n| 技能 | 等级 | 初始技力 | 技力消耗 | 持续时间（秒） |\n| --- | --- | --- | --- | --- |\n| 冲锋号令·γ型 | 7 级 | 14 | 38 | — |\n| 冲锋号令·γ型 | 专精三 | 20 | 35 | — |\n| 剑雨 | 7 级 | 26 | 40 | — |\n| 剑雨 | 专精三 | 30 | 40 | — |\n\n## 专属模组\n\n[[外勤私人补给包]]"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-102-texas-sol-y-外勤私人补给包",
+      "title": "外勤私人补给包",
+      "subtitle": "SOL-Y · 德克萨斯",
+      "summary": "德克萨斯的尖兵模组，3个属性阶段。",
+      "rarity": "EPIC",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_002_texas.png",
+      "fields": [
+        {"key": "模组编号", "value": "SOL-Y", "highlight": true},
+        {"key": "适用干员", "value": "德克萨斯", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.50 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "生命 +155 / 攻击 +42 / 防御 +22", "highlight": true}
+      ],
+      "tags": [
+        {"name": "先锋", "group": "职业与类型"}
+      ],
+      "source": {"title": "德克萨斯", "revision": 446418, "anchor": "外勤私人补给包"},
+      "content": "适用干员：[[德克萨斯]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 生命 +100 / 攻击 +35 / 防御 +15 | 0% | [[模组数据块]] × 2、[[RMA70-24]] × 3、龙门币 × 4万 |\n| 2 | 生命 +130 / 攻击 +39 / 防御 +19 | 50% | [[模组数据块]] × 2、[[数据增补条]] × 20、[[五水研磨石]] × 4、龙门币 × 5万 |\n| 3 | 生命 +155 / 攻击 +42 / 防御 +22 | 100% | [[模组数据块]] × 2、[[数据增补仪]] × 8、[[三水锰矿]] × 5、龙门币 × 6万 |"
+    },
+    {
+      "category": "operators",
+      "slug": "operator-char-222-bpipe",
+      "title": "风笛",
+      "subtitle": "Bagpipe · 先锋 / 冲锋手",
+      "summary": "6 星近战位先锋干员，分支为冲锋手。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://media.prts.wiki/thumb/5/5e/%E7%AB%8B%E7%BB%98_%E9%A3%8E%E7%AC%9B_1.png/640px-%E7%AB%8B%E7%BB%98_%E9%A3%8E%E7%AC%9B_1.png",
+      "fields": [
+        {"key": "职业 / 分支", "value": "先锋 / 冲锋手", "highlight": true},
+        {"key": "稀有度", "value": "6 星"},
+        {"key": "英文代号", "value": "Bagpipe"},
+        {"key": "干员编号", "value": "RV02"},
+        {"key": "所属势力", "value": "维多利亚"},
+        {"key": "出身地", "value": "维多利亚"},
+        {"key": "种族", "value": "瓦伊凡"},
+        {"key": "位置 / 标签", "value": "近战位 · 费用回复 / 输出"},
+        {"key": "部署费用", "value": "11→13", "highlight": true},
+        {"key": "再部署 / 阻挡数", "value": "70s / 1"},
+        {"key": "攻击间隔", "value": "1.0s"},
+        {"key": "获得方式", "value": "公开招募, 中坚寻访"}
+      ],
+      "tags": [
+        {"name": "先锋", "group": "职业与类型"},
+        {"name": "近战位", "group": "位置与伤害"},
+        {"name": "维多利亚", "group": "阵营势力"},
+        {"name": "费用回复", "group": "关键检索"}
+      ],
+      "source": {"title": "风笛", "revision": 446446},
+      "content": "## 基础属性\n\n| 属性 | 精英0 1级 | 精英0 满级 | 精英1 满级 | 精英2 满级 | 信赖加成上限 |\n| --- | --- | --- | --- | --- | --- |\n| 生命上限 | 975 | 1355 | 1738 | 2484 | — |\n| 攻击 | 250 | 369 | 492 | 586 | 85 |\n| 防御 | 173 | 241 | 313 | 382 | — |\n| 法术抗性 | 0 | 0 | 0 | 0 | — |\n\n## 技能技力与持续时间\n\n| 技能 | 等级 | 初始技力 | 技力消耗 | 持续时间（秒） |\n| --- | --- | --- | --- | --- |\n| 迅捷打击·γ型 | 7 级 | 10 | 39 | 35 |\n| 迅捷打击·γ型 | 专精三 | 15 | 35 | 35 |\n| 高效冲击 | 7 级 | 0 | 5 | — |\n| 高效冲击 | 专精三 | 0 | 4 | — |\n| 闭膛连发 | 7 级 | 15 | 40 | 20 |\n| 闭膛连发 | 专精三 | 25 | 40 | 20 |\n\n## 专属模组\n\n[[破城矛弹夹]]、[[“棍棒与口袋”]]"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-222-bpipe-chg-x-破城矛弹夹",
+      "title": "破城矛弹夹",
+      "subtitle": "CHG-X · 风笛",
+      "summary": "风笛的冲锋手模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_002_bpipe.png",
+      "fields": [
+        {"key": "模组编号", "value": "CHG-X", "highlight": true},
+        {"key": "适用干员", "value": "风笛", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "生命 +180 / 攻击 +73", "highlight": true}
+      ],
+      "tags": [
+        {"name": "先锋", "group": "职业与类型"}
+      ],
+      "source": {"title": "风笛", "revision": 446446, "anchor": "破城矛弹夹"},
+      "content": "适用干员：[[风笛]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 生命 +150 / 攻击 +50 | 0% | [[模组数据块]] × 4、[[晶体电子单元]] × 2、龙门币 × 8万 |\n| 2 | 生命 +165 / 攻击 +64 | 50% | [[模组数据块]] × 4、[[数据增补条]] × 60、[[双极纳米片]] × 3、龙门币 × 10万 |\n| 3 | 生命 +180 / 攻击 +73 | 100% | [[模组数据块]] × 4、[[数据增补仪]] × 20、[[D32钢]] × 4、龙门币 × 12万 |"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-222-bpipe-chg-y-棍棒与口袋",
+      "title": "“棍棒与口袋”",
+      "subtitle": "CHG-Y · 风笛",
+      "summary": "风笛的冲锋手模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_003_bpipe.png",
+      "fields": [
+        {"key": "模组编号", "value": "CHG-Y", "highlight": true},
+        {"key": "适用干员", "value": "风笛", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "攻击 +85 / 防御 +20", "highlight": true}
+      ],
+      "tags": [
+        {"name": "先锋", "group": "职业与类型"}
+      ],
+      "source": {"title": "风笛", "revision": 446446, "anchor": "“棍棒与口袋”"},
+      "content": "适用干员：[[风笛]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 攻击 +65 / 防御 +13 | 0% | [[模组数据块]] × 4、[[聚合剂]] × 2、龙门币 × 8万 |\n| 2 | 攻击 +75 / 防御 +17 | 50% | [[模组数据块]] × 4、[[数据增补条]] × 60、[[双极纳米片]] × 3、龙门币 × 10万 |\n| 3 | 攻击 +85 / 防御 +20 | 100% | [[模组数据块]] × 4、[[数据增补仪]] × 20、[[D32钢]] × 4、龙门币 × 12万 |"
+    },
+    {
+      "category": "operators",
+      "slug": "operator-char-293-thorns",
+      "title": "棘刺",
+      "subtitle": "Thorns · 近卫 / 领主",
+      "summary": "6 星近战位近卫干员，分支为领主。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://media.prts.wiki/thumb/e/e2/%E7%AB%8B%E7%BB%98_%E6%A3%98%E5%88%BA_1.png/640px-%E7%AB%8B%E7%BB%98_%E6%A3%98%E5%88%BA_1.png",
+      "fields": [
+        {"key": "职业 / 分支", "value": "近卫 / 领主", "highlight": true},
+        {"key": "稀有度", "value": "6 星"},
+        {"key": "英文代号", "value": "Thorns"},
+        {"key": "干员编号", "value": "II01"},
+        {"key": "所属势力", "value": "伊比利亚"},
+        {"key": "出身地", "value": "伊比利亚"},
+        {"key": "种族", "value": "阿戈尔"},
+        {"key": "位置 / 标签", "value": "近战位 · 输出 / 防护"},
+        {"key": "部署费用", "value": "18→20", "highlight": true},
+        {"key": "再部署 / 阻挡数", "value": "70s / 2"},
+        {"key": "攻击间隔", "value": "1.3s"},
+        {"key": "获得方式", "value": "公开招募, 中坚寻访"}
+      ],
+      "tags": [
+        {"name": "近卫", "group": "职业与类型"},
+        {"name": "近战位", "group": "位置与伤害"},
+        {"name": "伊比利亚", "group": "阵营势力"}
+      ],
+      "source": {"title": "棘刺", "revision": 451731},
+      "content": "## 基础属性\n\n| 属性 | 精英0 1级 | 精英0 满级 | 精英1 满级 | 精英2 满级 | 信赖加成上限 |\n| --- | --- | --- | --- | --- | --- |\n| 生命上限 | 1096 | 1567 | 2063 | 2612 | — |\n| 攻击 | 296 | 442 | 575 | 711 | 30 |\n| 防御 | 191 | 263 | 333 | 402 | 70 |\n| 法术抗性 | 5 | 5 | 10 | 10 | — |\n\n## 技能技力与持续时间\n\n| 技能 | 等级 | 初始技力 | 技力消耗 | 持续时间（秒） |\n| --- | --- | --- | --- | --- |\n| 攻击力强化·γ型 | 7 级 | 10 | 35 | 30 |\n| 攻击力强化·γ型 | 专精三 | 15 | 30 | 30 |\n| 护身尖刺 | 7 级 | 10 | 29 | 36 |\n| 护身尖刺 | 专精三 | 10 | 25 | 40 |\n| 至高之术 | 7 级 | 0 | 15 | 30 |\n| 至高之术 | 专精三 | 0 | 15 | 30 |\n\n## 专属模组\n\n[[“盐与沙”]]、[[沙蚀]]"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-293-thorns-lor-x-盐与沙",
+      "title": "“盐与沙”",
+      "subtitle": "LOR-X · 棘刺",
+      "summary": "棘刺的领主模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_002_thorns.png",
+      "fields": [
+        {"key": "模组编号", "value": "LOR-X", "highlight": true},
+        {"key": "适用干员", "value": "棘刺", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "生命 +260 / 攻击 +55 / 攻击速度 +7", "highlight": true}
+      ],
+      "tags": [
+        {"name": "近卫", "group": "职业与类型"}
+      ],
+      "source": {"title": "棘刺", "revision": 451731, "anchor": "“盐与沙”"},
+      "content": "适用干员：[[棘刺]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 生命 +160 / 攻击 +39 / 攻击速度 +5 | 0% | [[模组数据块]] × 4、[[烧结核凝晶]] × 2、龙门币 × 8万 |\n| 2 | 生命 +215 / 攻击 +48 / 攻击速度 +6 | 50% | [[模组数据块]] × 4、[[数据增补条]] × 60、[[D32钢]] × 3、龙门币 × 10万 |\n| 3 | 生命 +260 / 攻击 +55 / 攻击速度 +7 | 100% | [[模组数据块]] × 4、[[数据增补仪]] × 20、[[晶体电子单元]] × 4、龙门币 × 12万 |"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-293-thorns-lor-δ-沙蚀",
+      "title": "沙蚀",
+      "subtitle": "LOR-Δ · 棘刺",
+      "summary": "棘刺的领主模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_003_thorns.png",
+      "fields": [
+        {"key": "模组编号", "value": "LOR-Δ", "highlight": true},
+        {"key": "适用干员", "value": "棘刺", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "生命 +150 / 攻击 +75 / 攻击速度 +7", "highlight": true}
+      ],
+      "tags": [
+        {"name": "近卫", "group": "职业与类型"}
+      ],
+      "source": {"title": "棘刺", "revision": 451731, "anchor": "沙蚀"},
+      "content": "适用干员：[[棘刺]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 生命 +80 / 攻击 +60 / 攻击速度 +5 | 0% | [[模组数据块]] × 4、[[烧结核凝晶]] × 2、龙门币 × 8万 |\n| 2 | 生命 +120 / 攻击 +69 / 攻击速度 +6 | 50% | [[模组数据块]] × 4、[[数据增补条]] × 60、[[晶体电子单元]] × 3、龙门币 × 10万 |\n| 3 | 生命 +150 / 攻击 +75 / 攻击速度 +7 | 100% | [[模组数据块]] × 4、[[数据增补仪]] × 20、重相位对映体 × 4、龙门币 × 12万 |"
+    },
+    {
+      "category": "operators",
+      "slug": "operator-char-350-surtr",
+      "title": "史尔特尔",
+      "subtitle": "Surtr · 近卫 / 术战者",
+      "summary": "6 星近战位近卫干员，分支为术战者。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://media.prts.wiki/thumb/0/0c/%E7%AB%8B%E7%BB%98_%E5%8F%B2%E5%B0%94%E7%89%B9%E5%B0%94_1.png/640px-%E7%AB%8B%E7%BB%98_%E5%8F%B2%E5%B0%94%E7%89%B9%E5%B0%94_1.png",
+      "fields": [
+        {"key": "职业 / 分支", "value": "近卫 / 术战者", "highlight": true},
+        {"key": "稀有度", "value": "6 星"},
+        {"key": "英文代号", "value": "Surtr"},
+        {"key": "干员编号", "value": "R111"},
+        {"key": "所属势力", "value": "罗德岛"},
+        {"key": "出身地", "value": "不明"},
+        {"key": "种族", "value": "萨卡兹"},
+        {"key": "位置 / 标签", "value": "近战位 · 输出"},
+        {"key": "部署费用", "value": "19→21", "highlight": true},
+        {"key": "再部署 / 阻挡数", "value": "70s / 1"},
+        {"key": "攻击间隔", "value": "1.25s"},
+        {"key": "获得方式", "value": "公开招募, 中坚寻访"}
+      ],
+      "tags": [
+        {"name": "近卫", "group": "职业与类型"},
+        {"name": "近战位", "group": "位置与伤害"},
+        {"name": "罗德岛", "group": "阵营势力"}
+      ],
+      "source": {"title": "史尔特尔", "revision": 446617},
+      "content": "## 基础属性\n\n| 属性 | 精英0 1级 | 精英0 满级 | 精英1 满级 | 精英2 满级 | 信赖加成上限 |\n| --- | --- | --- | --- | --- | --- |\n| 生命上限 | 1330 | 1750 | 2216 | 2916 | — |\n| 攻击 | 288 | 418 | 544 | 672 | 100 |\n| 防御 | 186 | 267 | 343 | 414 | — |\n| 法术抗性 | 10 | 10 | 10 | 15 | — |\n\n## 技能技力与持续时间\n\n| 技能 | 等级 | 初始技力 | 技力消耗 | 持续时间（秒） |\n| --- | --- | --- | --- | --- |\n| 烈焰魔剑 | 7 级 | 0 | 3 | — |\n| 烈焰魔剑 | 专精三 | 0 | 2 | — |\n| 熔核巨影 | 7 级 | 9 | 22 | 17 |\n| 熔核巨影 | 专精三 | 12 | 18 | 18 |\n| 黄昏 | 7 级 | 0 | 8 | — |\n| 黄昏 | 专精三 | 0 | 5 | — |\n\n## 专属模组\n\n[[萨米的不灭心脏碎片]]、[[旅游必需品]]"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-350-surtr-aft-x-萨米的不灭心脏碎片",
+      "title": "萨米的不灭心脏碎片",
+      "subtitle": "AFT-X · 史尔特尔",
+      "summary": "史尔特尔的术战者模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_002_surtr.png",
+      "fields": [
+        {"key": "模组编号", "value": "AFT-X", "highlight": true},
+        {"key": "适用干员", "value": "史尔特尔", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "攻击 +60 / 法术抗性 +5", "highlight": true}
+      ],
+      "tags": [
+        {"name": "近卫", "group": "职业与类型"}
+      ],
+      "source": {"title": "史尔特尔", "revision": 446617, "anchor": "萨米的不灭心脏碎片"},
+      "content": "适用干员：[[史尔特尔]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 攻击 +30 / 法术抗性 +5 | 0% | [[模组数据块]] × 4、[[D32钢]] × 2、龙门币 × 8万 |\n| 2 | 攻击 +48 / 法术抗性 +5 | 50% | [[模组数据块]] × 4、[[数据增补条]] × 60、[[烧结核凝晶]] × 3、龙门币 × 10万 |\n| 3 | 攻击 +60 / 法术抗性 +5 | 100% | [[模组数据块]] × 4、[[数据增补仪]] × 20、[[晶体电子单元]] × 4、龙门币 × 12万 |"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-350-surtr-aft-y-旅游必需品",
+      "title": "旅游必需品",
+      "subtitle": "AFT-Y · 史尔特尔",
+      "summary": "史尔特尔的术战者模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_003_surtr.png",
+      "fields": [
+        {"key": "模组编号", "value": "AFT-Y", "highlight": true},
+        {"key": "适用干员", "value": "史尔特尔", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "攻击 +60 / 防御 +65", "highlight": true}
+      ],
+      "tags": [
+        {"name": "近卫", "group": "职业与类型"}
+      ],
+      "source": {"title": "史尔特尔", "revision": 446617, "anchor": "旅游必需品"},
+      "content": "适用干员：[[史尔特尔]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 攻击 +45 / 防御 +42 | 0% | [[模组数据块]] × 4、[[聚合剂]] × 2、龙门币 × 8万 |\n| 2 | 攻击 +55 / 防御 +56 | 50% | [[模组数据块]] × 4、[[数据增补条]] × 60、[[烧结核凝晶]] × 3、龙门币 × 10万 |\n| 3 | 攻击 +60 / 防御 +65 | 100% | [[模组数据块]] × 4、[[数据增补仪]] × 20、[[晶体电子单元]] × 4、龙门币 × 12万 |"
+    },
+    {
+      "category": "operators",
+      "slug": "operator-char-4064-mlynar",
+      "title": "玛恩纳",
+      "subtitle": "Młynar · 近卫 / 解放者",
+      "summary": "6 星近战位近卫干员，分支为解放者。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://media.prts.wiki/thumb/6/66/%E7%AB%8B%E7%BB%98_%E7%8E%9B%E6%81%A9%E7%BA%B3_1.png/640px-%E7%AB%8B%E7%BB%98_%E7%8E%9B%E6%81%A9%E7%BA%B3_1.png",
+      "fields": [
+        {"key": "职业 / 分支", "value": "近卫 / 解放者", "highlight": true},
+        {"key": "稀有度", "value": "6 星"},
+        {"key": "英文代号", "value": "Młynar"},
+        {"key": "干员编号", "value": "KZ08"},
+        {"key": "所属势力", "value": "卡西米尔"},
+        {"key": "出身地", "value": "卡西米尔"},
+        {"key": "种族", "value": "库兰塔"},
+        {"key": "位置 / 标签", "value": "近战位 · 输出 / 爆发"},
+        {"key": "部署费用", "value": "10→12", "highlight": true},
+        {"key": "再部署 / 阻挡数", "value": "70s / 2→2→3"},
+        {"key": "攻击间隔", "value": "1.2s"},
+        {"key": "获得方式", "value": "标准寻访"}
+      ],
+      "tags": [
+        {"name": "近卫", "group": "职业与类型"},
+        {"name": "近战位", "group": "位置与伤害"},
+        {"name": "卡西米尔", "group": "阵营势力"}
+      ],
+      "source": {"title": "玛恩纳", "revision": 451768},
+      "content": "## 基础属性\n\n| 属性 | 精英0 1级 | 精英0 满级 | 精英1 满级 | 精英2 满级 | 信赖加成上限 |\n| --- | --- | --- | --- | --- | --- |\n| 生命上限 | 1945 | 2560 | 3241 | 3906 | 360 |\n| 攻击 | 161 | 231 | 301 | 355 | 30 |\n| 防御 | 239 | 332 | 426 | 502 | — |\n| 法术抗性 | 15 | 15 | 15 | 15 | — |\n\n## 技能技力与持续时间\n\n| 技能 | 等级 | 初始技力 | 技力消耗 | 持续时间（秒） |\n| --- | --- | --- | --- | --- |\n| 未声张的怒火 | 7 级 | 15 | 30 | 30 |\n| 未声张的怒火 | 专精三 | 15 | 30 | 30 |\n| 未宽解的悲哀 | 7 级 | 10 | 30 | 20 |\n| 未宽解的悲哀 | 专精三 | 10 | 25 | 20 |\n| 未照耀的荣光 | 7 级 | 20 | 45 | 26 |\n| 未照耀的荣光 | 专精三 | 20 | 42 | 28 |\n\n## 专属模组\n\n[[“鞘中人”]]"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-4064-mlynar-lib-x-鞘中人",
+      "title": "“鞘中人”",
+      "subtitle": "LIB-X · 玛恩纳",
+      "summary": "玛恩纳的解放者模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_002_mlynar.png",
+      "fields": [
+        {"key": "模组编号", "value": "LIB-X", "highlight": true},
+        {"key": "适用干员", "value": "玛恩纳", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "生命 +360 / 攻击 +35 / 攻击速度 +7", "highlight": true}
+      ],
+      "tags": [
+        {"name": "近卫", "group": "职业与类型"}
+      ],
+      "source": {"title": "玛恩纳", "revision": 451768, "anchor": "“鞘中人”"},
+      "content": "适用干员：[[玛恩纳]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 生命 +225 / 攻击 +18 / 攻击速度 +5 | 0% | [[模组数据块]] × 4、[[烧结核凝晶]] × 2、龙门币 × 8万 |\n| 2 | 生命 +270 / 攻击 +27 / 攻击速度 +6 | 50% | [[模组数据块]] × 4、[[数据增补条]] × 60、[[晶体电子单元]] × 3、龙门币 × 10万 |\n| 3 | 生命 +360 / 攻击 +35 / 攻击速度 +7 | 100% | [[模组数据块]] × 4、[[数据增补仪]] × 20、重相位对映体 × 4、龙门币 × 12万 |"
+    },
+    {
+      "category": "operators",
+      "slug": "operator-char-264-f12yin",
+      "title": "山",
+      "subtitle": "Mountain · 近卫 / 斗士",
+      "summary": "6 星近战位近卫干员，分支为斗士。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://media.prts.wiki/thumb/7/74/%E7%AB%8B%E7%BB%98_%E5%B1%B1_1.png/640px-%E7%AB%8B%E7%BB%98_%E5%B1%B1_1.png",
+      "fields": [
+        {"key": "职业 / 分支", "value": "近卫 / 斗士", "highlight": true},
+        {"key": "稀有度", "value": "6 星"},
+        {"key": "英文代号", "value": "Mountain"},
+        {"key": "干员编号", "value": "CB05"},
+        {"key": "所属势力", "value": "哥伦比亚"},
+        {"key": "出身地", "value": "哥伦比亚"},
+        {"key": "种族", "value": "菲林"},
+        {"key": "位置 / 标签", "value": "近战位 · 输出 / 生存"},
+        {"key": "部署费用", "value": "9→11", "highlight": true},
+        {"key": "再部署 / 阻挡数", "value": "70s / 1"},
+        {"key": "攻击间隔", "value": "0.78s"},
+        {"key": "获得方式", "value": "公开招募, 中坚寻访"}
+      ],
+      "tags": [
+        {"name": "近卫", "group": "职业与类型"},
+        {"name": "近战位", "group": "位置与伤害"},
+        {"name": "哥伦比亚", "group": "阵营势力"}
+      ],
+      "source": {"title": "山", "revision": 446581},
+      "content": "## 基础属性\n\n| 属性 | 精英0 1级 | 精英0 满级 | 精英1 满级 | 精英2 满级 | 信赖加成上限 |\n| --- | --- | --- | --- | --- | --- |\n| 生命上限 | 1298 | 1755 | 2250 | 2745 | — |\n| 攻击 | 242 | 356 | 475 | 587 | 45 |\n| 防御 | 154 | 221 | 299 | 357 | 45 |\n| 法术抗性 | 0 | 0 | 0 | 0 | — |\n\n## 技能技力与持续时间\n\n| 技能 | 等级 | 初始技力 | 技力消耗 | 持续时间（秒） |\n| --- | --- | --- | --- | --- |\n| 左勾扫拳 | 7 级 | 0 | 4 | — |\n| 左勾扫拳 | 专精三 | 0 | 3 | — |\n| 横扫架势 | 7 级 | 0 | 8 | — |\n| 横扫架势 | 专精三 | 0 | 5 | — |\n| 震地碎岩击 | 7 级 | 25 | 44 | 27 |\n| 震地碎岩击 | 专精三 | 25 | 40 | 30 |\n\n## 专属模组\n\n[[“夜深人静”]]、[[“自由的代价”]]"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-264-f12yin-fgt-x-夜深人静",
+      "title": "“夜深人静”",
+      "subtitle": "FGT-X · 山",
+      "summary": "山的斗士模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_003_f12yin.png",
+      "fields": [
+        {"key": "模组编号", "value": "FGT-X", "highlight": true},
+        {"key": "适用干员", "value": "山", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "生命 +250 / 攻击 +75", "highlight": true}
+      ],
+      "tags": [
+        {"name": "近卫", "group": "职业与类型"}
+      ],
+      "source": {"title": "山", "revision": 446581, "anchor": "“夜深人静”"},
+      "content": "适用干员：[[山]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 生命 +150 / 攻击 +45 | 0% | [[模组数据块]] × 4、[[聚合剂]] × 2、龙门币 × 8万 |\n| 2 | 生命 +200 / 攻击 +60 | 50% | [[模组数据块]] × 4、[[数据增补条]] × 60、[[D32钢]] × 3、龙门币 × 10万 |\n| 3 | 生命 +250 / 攻击 +75 | 100% | [[模组数据块]] × 4、[[数据增补仪]] × 20、[[烧结核凝晶]] × 4、龙门币 × 12万 |"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-264-f12yin-fgt-y-自由的代价",
+      "title": "“自由的代价”",
+      "subtitle": "FGT-Y · 山",
+      "summary": "山的斗士模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_002_f12yin.png",
+      "fields": [
+        {"key": "模组编号", "value": "FGT-Y", "highlight": true},
+        {"key": "适用干员", "value": "山", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "生命 +200 / 攻击 +60 / 防御 +20", "highlight": true}
+      ],
+      "tags": [
+        {"name": "近卫", "group": "职业与类型"}
+      ],
+      "source": {"title": "山", "revision": 446581, "anchor": "“自由的代价”"},
+      "content": "适用干员：[[山]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 生命 +160 / 攻击 +35 / 防御 +15 | 0% | [[模组数据块]] × 4、[[D32钢]] × 2、龙门币 × 8万 |\n| 2 | 生命 +175 / 攻击 +50 / 防御 +20 | 50% | [[模组数据块]] × 4、[[数据增补条]] × 60、[[聚合剂]] × 3、龙门币 × 10万 |\n| 3 | 生命 +200 / 攻击 +60 / 防御 +20 | 100% | [[模组数据块]] × 4、[[数据增补仪]] × 20、[[双极纳米片]] × 4、龙门币 × 12万 |"
+    },
+    {
+      "category": "operators",
+      "slug": "operator-char-140-whitew",
+      "title": "拉普兰德",
+      "subtitle": "Lappland · 近卫 / 领主",
+      "summary": "5 星近战位近卫干员，分支为领主。",
+      "rarity": "EPIC",
+      "imageSource": "https://media.prts.wiki/thumb/7/75/%E7%AB%8B%E7%BB%98_%E6%8B%89%E6%99%AE%E5%85%B0%E5%BE%B7_1.png/640px-%E7%AB%8B%E7%BB%98_%E6%8B%89%E6%99%AE%E5%85%B0%E5%BE%B7_1.png",
+      "fields": [
+        {"key": "职业 / 分支", "value": "近卫 / 领主", "highlight": true},
+        {"key": "稀有度", "value": "5 星"},
+        {"key": "英文代号", "value": "Lappland"},
+        {"key": "干员编号", "value": "SR01"},
+        {"key": "所属势力", "value": "叙拉古"},
+        {"key": "出身地", "value": "叙拉古"},
+        {"key": "种族", "value": "鲁珀"},
+        {"key": "位置 / 标签", "value": "近战位 · 输出 / 削弱"},
+        {"key": "部署费用", "value": "17→19", "highlight": true},
+        {"key": "再部署 / 阻挡数", "value": "70s / 2"},
+        {"key": "攻击间隔", "value": "1.3s"},
+        {"key": "获得方式", "value": "中坚寻访"}
+      ],
+      "tags": [
+        {"name": "近卫", "group": "职业与类型"},
+        {"name": "近战位", "group": "位置与伤害"},
+        {"name": "叙拉古", "group": "阵营势力"}
+      ],
+      "source": {"title": "拉普兰德", "revision": 446510},
+      "content": "## 基础属性\n\n| 属性 | 精英0 1级 | 精英0 满级 | 精英1 满级 | 精英2 满级 | 信赖加成上限 |\n| --- | --- | --- | --- | --- | --- |\n| 生命上限 | 987 | 1410 | 1856 | 2350 | — |\n| 攻击 | 285 | 426 | 554 | 685 | 75 |\n| 防御 | 173 | 238 | 302 | 365 | — |\n| 法术抗性 | 10 | 10 | 10 | 15 | — |\n\n## 技能技力与持续时间\n\n| 技能 | 等级 | 初始技力 | 技力消耗 | 持续时间（秒） |\n| --- | --- | --- | --- | --- |\n| 日晷 | 7 级 | 0 | 33 | — |\n| 日晷 | 专精三 | 0 | 30 | — |\n| 狼魂 | 7 级 | 0 | 24 | 17 |\n| 狼魂 | 专精三 | 0 | 17 | 20 |\n\n## 专属模组\n\n[[“幼狼的牙齿”]]"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-140-whitew-lor-x-幼狼的牙齿",
+      "title": "“幼狼的牙齿”",
+      "subtitle": "LOR-X · 拉普兰德",
+      "summary": "拉普兰德的领主模组，3个属性阶段。",
+      "rarity": "EPIC",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_002_whitew.png",
+      "fields": [
+        {"key": "模组编号", "value": "LOR-X", "highlight": true},
+        {"key": "适用干员", "value": "拉普兰德", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.50 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "生命 +175 / 攻击 +40 / 攻击速度 +6", "highlight": true}
+      ],
+      "tags": [
+        {"name": "近卫", "group": "职业与类型"}
+      ],
+      "source": {"title": "拉普兰德", "revision": 446510, "anchor": "“幼狼的牙齿”"},
+      "content": "适用干员：[[拉普兰德]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 生命 +110 / 攻击 +20 / 攻击速度 +4 | 0% | [[模组数据块]] × 2、[[糖聚块]] × 3、龙门币 × 4万 |\n| 2 | 生命 +150 / 攻击 +32 / 攻击速度 +5 | 50% | [[模组数据块]] × 2、[[数据增补条]] × 20、[[三水锰矿]] × 4、龙门币 × 5万 |\n| 3 | 生命 +175 / 攻击 +40 / 攻击速度 +6 | 100% | [[模组数据块]] × 2、[[数据增补仪]] × 8、[[提纯源岩]] × 5、龙门币 × 6万 |"
+    },
+    {
+      "category": "operators",
+      "slug": "operator-char-311-mudrok",
+      "title": "泥岩",
+      "subtitle": "Mudrock · 重装 / 不屈者",
+      "summary": "6 星近战位重装干员，分支为不屈者。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://media.prts.wiki/thumb/8/80/%E7%AB%8B%E7%BB%98_%E6%B3%A5%E5%B2%A9_1.png/640px-%E7%AB%8B%E7%BB%98_%E6%B3%A5%E5%B2%A9_1.png",
+      "fields": [
+        {"key": "职业 / 分支", "value": "重装 / 不屈者", "highlight": true},
+        {"key": "稀有度", "value": "6 星"},
+        {"key": "英文代号", "value": "Mudrock"},
+        {"key": "干员编号", "value": "R159"},
+        {"key": "所属势力", "value": "罗德岛"},
+        {"key": "出身地", "value": "卡兹戴尔"},
+        {"key": "种族", "value": "萨卡兹"},
+        {"key": "位置 / 标签", "value": "近战位 · 生存 / 防护 / 输出"},
+        {"key": "部署费用", "value": "32→34→36", "highlight": true},
+        {"key": "再部署 / 阻挡数", "value": "70s / 2→3→3"},
+        {"key": "攻击间隔", "value": "1.6s"},
+        {"key": "获得方式", "value": "公开招募, 中坚寻访"}
+      ],
+      "tags": [
+        {"name": "重装", "group": "职业与类型"},
+        {"name": "近战位", "group": "位置与伤害"},
+        {"name": "罗德岛", "group": "阵营势力"}
+      ],
+      "source": {"title": "泥岩", "revision": 446594},
+      "content": "## 基础属性\n\n| 属性 | 精英0 1级 | 精英0 满级 | 精英1 满级 | 精英2 满级 | 信赖加成上限 |\n| --- | --- | --- | --- | --- | --- |\n| 生命上限 | 1677 | 2207 | 2867 | 3928 | 500 |\n| 攻击 | 370 | 515 | 687 | 882 | — |\n| 防御 | 229 | 347 | 463 | 602 | 60 |\n| 法术抗性 | 10 | 10 | 10 | 10 | — |\n\n## 技能技力与持续时间\n\n| 技能 | 等级 | 初始技力 | 技力消耗 | 持续时间（秒） |\n| --- | --- | --- | --- | --- |\n| 防御力强化·γ型 | 7 级 | 10 | 35 | 40 |\n| 防御力强化·γ型 | 专精三 | 15 | 30 | 40 |\n| 岩崩锤 | 7 级 | 0 | 5 | — |\n| 岩崩锤 | 专精三 | 0 | 4 | — |\n| 秽壤的血脉 | 7 级 | 12 | 29 | 30 |\n| 秽壤的血脉 | 专精三 | 15 | 25 | 30 |\n\n## 专属模组\n\n[[土石的根系]]、[[沃土的愿景]]"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-311-mudrok-uny-x-土石的根系",
+      "title": "土石的根系",
+      "subtitle": "UNY-X · 泥岩",
+      "summary": "泥岩的不屈者模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_002_mudrok.png",
+      "fields": [
+        {"key": "模组编号", "value": "UNY-X", "highlight": true},
+        {"key": "适用干员", "value": "泥岩", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "生命 +400 / 攻击 +80", "highlight": true}
+      ],
+      "tags": [
+        {"name": "重装", "group": "职业与类型"}
+      ],
+      "source": {"title": "泥岩", "revision": 446594, "anchor": "土石的根系"},
+      "content": "适用干员：[[泥岩]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 生命 +245 / 攻击 +55 | 0% | [[模组数据块]] × 4、[[双极纳米片]] × 2、龙门币 × 8万 |\n| 2 | 生命 +325 / 攻击 +70 | 50% | [[模组数据块]] × 4、[[数据增补条]] × 60、[[D32钢]] × 3、龙门币 × 10万 |\n| 3 | 生命 +400 / 攻击 +80 | 100% | [[模组数据块]] × 4、[[数据增补仪]] × 20、[[晶体电子单元]] × 4、龙门币 × 12万 |"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-311-mudrok-uny-y-沃土的愿景",
+      "title": "沃土的愿景",
+      "subtitle": "UNY-Y · 泥岩",
+      "summary": "泥岩的不屈者模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_003_mudrok.png",
+      "fields": [
+        {"key": "模组编号", "value": "UNY-Y", "highlight": true},
+        {"key": "适用干员", "value": "泥岩", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "攻击 +85 / 防御 +70", "highlight": true}
+      ],
+      "tags": [
+        {"name": "重装", "group": "职业与类型"}
+      ],
+      "source": {"title": "泥岩", "revision": 446594, "anchor": "沃土的愿景"},
+      "content": "适用干员：[[泥岩]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 攻击 +60 / 防御 +50 | 0% | [[模组数据块]] × 4、重相位对映体 × 2、龙门币 × 8万 |\n| 2 | 攻击 +75 / 防御 +60 | 50% | [[模组数据块]] × 4、[[数据增补条]] × 60、[[聚合剂]] × 3、龙门币 × 10万 |\n| 3 | 攻击 +85 / 防御 +70 | 100% | [[模组数据块]] × 4、[[数据增补仪]] × 20、[[D32钢]] × 4、龙门币 × 12万 |"
+    },
+    {
+      "category": "operators",
+      "slug": "operator-char-199-yak",
+      "title": "角峰",
+      "subtitle": "Matterhorn · 重装 / 铁卫",
+      "summary": "4 星近战位重装干员，分支为铁卫。",
+      "rarity": "RARE",
+      "imageSource": "https://media.prts.wiki/thumb/6/6c/%E7%AB%8B%E7%BB%98_%E8%A7%92%E5%B3%B0_1.png/640px-%E7%AB%8B%E7%BB%98_%E8%A7%92%E5%B3%B0_1.png",
+      "fields": [
+        {"key": "职业 / 分支", "value": "重装 / 铁卫", "highlight": true},
+        {"key": "稀有度", "value": "4 星"},
+        {"key": "英文代号", "value": "Matterhorn"},
+        {"key": "干员编号", "value": "JC03"},
+        {"key": "所属势力", "value": "谢拉格 / 喀兰贸易"},
+        {"key": "出身地", "value": "谢拉格"},
+        {"key": "种族", "value": "丰蹄"},
+        {"key": "位置 / 标签", "value": "近战位 · 防护"},
+        {"key": "部署费用", "value": "17→19→21", "highlight": true},
+        {"key": "再部署 / 阻挡数", "value": "70s / 3"},
+        {"key": "攻击间隔", "value": "1.2s"},
+        {"key": "获得方式", "value": "公开招募, 标准寻访, 中坚寻访"}
+      ],
+      "tags": [
+        {"name": "重装", "group": "职业与类型"},
+        {"name": "近战位", "group": "位置与伤害"},
+        {"name": "谢拉格", "group": "阵营势力"},
+        {"name": "喀兰贸易", "group": "阵营势力"}
+      ],
+      "source": {"title": "角峰", "revision": 442381},
+      "content": "## 基础属性\n\n| 属性 | 精英0 1级 | 精英0 满级 | 精英1 满级 | 精英2 满级 | 信赖加成上限 |\n| --- | --- | --- | --- | --- | --- |\n| 生命上限 | 1273 | 1698 | 2264 | 3235 | 385 |\n| 攻击 | 198 | 254 | 318 | 375 | — |\n| 防御 | 241 | 361 | 489 | 670 | — |\n| 法术抗性 | 5 | 5 | 5 | 5 | — |\n\n## 技能技力与持续时间\n\n| 技能 | 等级 | 初始技力 | 技力消耗 | 持续时间（秒） |\n| --- | --- | --- | --- | --- |\n| 体能强化 | 7 级 | 5 | 39 | 27 |\n| 体能强化 | 专精三 | 10 | 35 | 30 |\n| 抗寒体质 | 7 级 | 5 | 44 | 27 |\n| 抗寒体质 | 专精三 | 10 | 32 | 30 |\n\n## 专属模组\n\n[[父亲的袍子]]"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-199-yak-pro-y-父亲的袍子",
+      "title": "父亲的袍子",
+      "subtitle": "PRO-Y · 角峰",
+      "summary": "角峰的铁卫模组，3个属性阶段。",
+      "rarity": "RARE",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_002_yak.png",
+      "fields": [
+        {"key": "模组编号", "value": "PRO-Y", "highlight": true},
+        {"key": "适用干员", "value": "角峰", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.40 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "生命 +380 / 防御 +50 / 阻挡数 +1", "highlight": true}
+      ],
+      "tags": [
+        {"name": "重装", "group": "职业与类型"}
+      ],
+      "source": {"title": "角峰", "revision": 442381, "anchor": "父亲的袍子"},
+      "content": "适用干员：[[角峰]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 生命 +200 / 防御 +30 / 阻挡数 +1 | 0% | [[模组数据块]] × 1、炽合金 × 4、龙门币 × 2万 |\n| 2 | 生命 +300 / 防御 +40 / 阻挡数 +1 | 50% | [[模组数据块]] × 1、[[数据增补条]] × 15、[[聚酸酯组]] × 5、龙门币 × 2.5万 |\n| 3 | 生命 +380 / 防御 +50 / 阻挡数 +1 | 100% | [[模组数据块]] × 1、[[数据增补仪]] × 5、凝胶 × 6、龙门币 × 3万 |"
+    },
+    {
+      "category": "operators",
+      "slug": "operator-char-129-bluep",
+      "title": "蓝毒",
+      "subtitle": "Blue Poison · 狙击 / 速射手",
+      "summary": "5 星远程位狙击干员，分支为速射手。",
+      "rarity": "EPIC",
+      "imageSource": "https://media.prts.wiki/thumb/6/66/%E7%AB%8B%E7%BB%98_%E8%93%9D%E6%AF%92_1.png/640px-%E7%AB%8B%E7%BB%98_%E8%93%9D%E6%AF%92_1.png",
+      "fields": [
+        {"key": "职业 / 分支", "value": "狙击 / 速射手", "highlight": true},
+        {"key": "稀有度", "value": "5 星"},
+        {"key": "英文代号", "value": "Blue Poison"},
+        {"key": "干员编号", "value": "AA03"},
+        {"key": "所属势力", "value": "伊比利亚"},
+        {"key": "出身地", "value": "未公开"},
+        {"key": "种族", "value": "安努拉"},
+        {"key": "位置 / 标签", "value": "远程位 · 输出"},
+        {"key": "部署费用", "value": "11→13", "highlight": true},
+        {"key": "再部署 / 阻挡数", "value": "70s / 1"},
+        {"key": "攻击间隔", "value": "1.0s"},
+        {"key": "获得方式", "value": "公开招募, 中坚寻访"}
+      ],
+      "tags": [
+        {"name": "狙击", "group": "职业与类型"},
+        {"name": "远程位", "group": "位置与伤害"},
+        {"name": "伊比利亚", "group": "阵营势力"}
+      ],
+      "source": {"title": "蓝毒", "revision": 450454},
+      "content": "## 基础属性\n\n| 属性 | 精英0 1级 | 精英0 满级 | 精英1 满级 | 精英2 满级 | 信赖加成上限 |\n| --- | --- | --- | --- | --- | --- |\n| 生命上限 | 536 | 767 | 984 | 1230 | — |\n| 攻击 | 178 | 297 | 438 | 535 | 75 |\n| 防御 | 45 | 76 | 109 | 130 | — |\n| 法术抗性 | 5 | 5 | 5 | 5 | — |\n\n## 技能技力与持续时间\n\n| 技能 | 等级 | 初始技力 | 技力消耗 | 持续时间（秒） |\n| --- | --- | --- | --- | --- |\n| 二重射击·自动 | 7 级 | 0 | 3 | — |\n| 二重射击·自动 | 专精三 | 0 | 2 | — |\n| 毒液散射 | 7 级 | 20 | 50 | 26 |\n| 毒液散射 | 专精三 | 25 | 40 | 30 |\n\n## 专属模组\n\n[[标准比色卡]]"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-129-bluep-mar-y-标准比色卡",
+      "title": "标准比色卡",
+      "subtitle": "MAR-Y · 蓝毒",
+      "summary": "蓝毒的速射手模组，3个属性阶段。",
+      "rarity": "EPIC",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_002_bluep.png",
+      "fields": [
+        {"key": "模组编号", "value": "MAR-Y", "highlight": true},
+        {"key": "适用干员", "value": "蓝毒", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.50 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "攻击 +30 / 攻击速度 +4", "highlight": true}
+      ],
+      "tags": [
+        {"name": "狙击", "group": "职业与类型"}
+      ],
+      "source": {"title": "蓝毒", "revision": 450454, "anchor": "标准比色卡"},
+      "content": "适用干员：[[蓝毒]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 攻击 +20 / 攻击速度 +2 | 0% | [[模组数据块]] × 2、聚合凝胶 × 3、龙门币 × 4万 |\n| 2 | 攻击 +26 / 攻击速度 +3 | 50% | [[模组数据块]] × 2、[[数据增补条]] × 20、精炼溶剂 × 4、龙门币 × 5万 |\n| 3 | 攻击 +30 / 攻击速度 +4 | 100% | [[模组数据块]] × 2、[[数据增补仪]] × 8、切削原液 × 5、龙门币 × 6万 |"
+    },
+    {
+      "category": "operators",
+      "slug": "operator-char-204-platnm",
+      "title": "白金",
+      "subtitle": "Platinum · 狙击 / 速射手",
+      "summary": "5 星远程位狙击干员，分支为速射手。",
+      "rarity": "EPIC",
+      "imageSource": "https://media.prts.wiki/thumb/5/56/%E7%AB%8B%E7%BB%98_%E7%99%BD%E9%87%91_1.png/640px-%E7%AB%8B%E7%BB%98_%E7%99%BD%E9%87%91_1.png",
+      "fields": [
+        {"key": "职业 / 分支", "value": "狙击 / 速射手", "highlight": true},
+        {"key": "稀有度", "value": "5 星"},
+        {"key": "英文代号", "value": "Platinum"},
+        {"key": "干员编号", "value": "KZ03"},
+        {"key": "所属势力", "value": "卡西米尔"},
+        {"key": "出身地", "value": "卡西米尔"},
+        {"key": "种族", "value": "库兰塔"},
+        {"key": "位置 / 标签", "value": "远程位 · 输出"},
+        {"key": "部署费用", "value": "11→13", "highlight": true},
+        {"key": "再部署 / 阻挡数", "value": "70s / 1"},
+        {"key": "攻击间隔", "value": "1.0s"},
+        {"key": "获得方式", "value": "公开招募, 中坚寻访"}
+      ],
+      "tags": [
+        {"name": "狙击", "group": "职业与类型"},
+        {"name": "远程位", "group": "位置与伤害"},
+        {"name": "卡西米尔", "group": "阵营势力"}
+      ],
+      "source": {"title": "白金", "revision": 446382},
+      "content": "## 基础属性\n\n| 属性 | 精英0 1级 | 精英0 满级 | 精英1 满级 | 精英2 满级 | 信赖加成上限 |\n| --- | --- | --- | --- | --- | --- |\n| 生命上限 | 693 | 991 | 1271 | 1550 | — |\n| 攻击 | 171 | 285 | 414 | 505 | 75 |\n| 防御 | 58 | 97 | 139 | 165 | — |\n| 法术抗性 | 0 | 0 | 0 | 0 | — |\n\n## 技能技力与持续时间\n\n| 技能 | 等级 | 初始技力 | 技力消耗 | 持续时间（秒） |\n| --- | --- | --- | --- | --- |\n| 攻击力强化·γ型 | 7 级 | 10 | 35 | 30 |\n| 攻击力强化·γ型 | 专精三 | 15 | 30 | 30 |\n| 天马视域 | 7 级 | 0 | 63 | — |\n| 天马视域 | 专精三 | 0 | 50 | — |\n\n## 专属模组\n\n[[独自旅行套装]]"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-204-platnm-mar-x-独自旅行套装",
+      "title": "独自旅行套装",
+      "subtitle": "MAR-X · 白金",
+      "summary": "白金的速射手模组，3个属性阶段。",
+      "rarity": "EPIC",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_002_platnm.png",
+      "fields": [
+        {"key": "模组编号", "value": "MAR-X", "highlight": true},
+        {"key": "适用干员", "value": "白金", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.50 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "生命 +170 / 攻击 +40", "highlight": true}
+      ],
+      "tags": [
+        {"name": "狙击", "group": "职业与类型"}
+      ],
+      "source": {"title": "白金", "revision": 446382, "anchor": "独自旅行套装"},
+      "content": "适用干员：[[白金]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 生命 +90 / 攻击 +25 | 0% | [[模组数据块]] × 2、[[RMA70-24]] × 3、龙门币 × 4万 |\n| 2 | 生命 +140 / 攻击 +33 | 50% | [[模组数据块]] × 2、[[数据增补条]] × 20、精炼溶剂 × 4、龙门币 × 5万 |\n| 3 | 生命 +170 / 攻击 +40 | 100% | [[模组数据块]] × 2、[[数据增补仪]] × 8、[[聚酸酯块]] × 5、龙门币 × 6万 |"
+    },
+    {
+      "category": "operators",
+      "slug": "operator-char-124-kroos",
+      "title": "克洛丝",
+      "subtitle": "Kroos · 狙击 / 速射手",
+      "summary": "3 星远程位狙击干员，分支为速射手。",
+      "rarity": "COMMON",
+      "imageSource": "https://media.prts.wiki/thumb/b/ba/%E7%AB%8B%E7%BB%98_%E5%85%8B%E6%B4%9B%E4%B8%9D_1.png/640px-%E7%AB%8B%E7%BB%98_%E5%85%8B%E6%B4%9B%E4%B8%9D_1.png",
+      "fields": [
+        {"key": "职业 / 分支", "value": "狙击 / 速射手", "highlight": true},
+        {"key": "稀有度", "value": "3 星"},
+        {"key": "英文代号", "value": "Kroos"},
+        {"key": "干员编号", "value": "PA12"},
+        {"key": "所属势力", "value": "罗德岛 / 行动预备组A1"},
+        {"key": "出身地", "value": "雷姆必拓"},
+        {"key": "种族", "value": "卡特斯"},
+        {"key": "位置 / 标签", "value": "远程位 · 输出"},
+        {"key": "部署费用", "value": "9→11", "highlight": true},
+        {"key": "再部署 / 阻挡数", "value": "70s / 1"},
+        {"key": "攻击间隔", "value": "1.0s"},
+        {"key": "获得方式", "value": "公开招募, 标准寻访, 中坚寻访, 主线剧情"}
+      ],
+      "tags": [
+        {"name": "狙击", "group": "职业与类型"},
+        {"name": "远程位", "group": "位置与伤害"},
+        {"name": "罗德岛", "group": "阵营势力"},
+        {"name": "行动预备组A1", "group": "阵营势力"}
+      ],
+      "source": {"title": "克洛丝", "revision": 442329},
+      "content": "## 基础属性\n\n| 属性 | 精英0 1级 | 精英0 满级 | 精英1 满级 | 精英2 满级 | 信赖加成上限 |\n| --- | --- | --- | --- | --- | --- |\n| 生命上限 | 545 | 826 | 1060 | —— | — |\n| 攻击 | 154 | 258 | 375 | —— | 50 |\n| 防御 | 52 | 88 | 126 | —— | — |\n| 法术抗性 | 0 | 0 | 0 | —— | — |\n\n## 技能技力与持续时间\n\n| 技能 | 等级 | 初始技力 | 技力消耗 | 持续时间（秒） |\n| --- | --- | --- | --- | --- |\n| 二连射·自动 | 7 级 | 0 | 4 | — |"
+    },
+    {
+      "category": "operators",
+      "slug": "operator-char-2013-cerber",
+      "title": "刻俄柏",
+      "subtitle": "Ceobe · 术师 / 中坚术师",
+      "summary": "6 星远程位术师干员，分支为中坚术师。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://media.prts.wiki/thumb/3/3d/%E7%AB%8B%E7%BB%98_%E5%88%BB%E4%BF%84%E6%9F%8F_1.png/640px-%E7%AB%8B%E7%BB%98_%E5%88%BB%E4%BF%84%E6%9F%8F_1.png",
+      "fields": [
+        {"key": "职业 / 分支", "value": "术师 / 中坚术师", "highlight": true},
+        {"key": "稀有度", "value": "6 星"},
+        {"key": "英文代号", "value": "Ceobe"},
+        {"key": "干员编号", "value": "R155"},
+        {"key": "所属势力", "value": "罗德岛"},
+        {"key": "出身地", "value": "玻利瓦尔"},
+        {"key": "种族", "value": "佩洛"},
+        {"key": "位置 / 标签", "value": "远程位 · 输出 / 控场"},
+        {"key": "部署费用", "value": "19→21", "highlight": true},
+        {"key": "再部署 / 阻挡数", "value": "70s / 1"},
+        {"key": "攻击间隔", "value": "1.6s"},
+        {"key": "获得方式", "value": "公开招募, 中坚寻访"}
+      ],
+      "tags": [
+        {"name": "术师", "group": "职业与类型"},
+        {"name": "远程位", "group": "位置与伤害"},
+        {"name": "罗德岛", "group": "阵营势力"}
+      ],
+      "source": {"title": "刻俄柏", "revision": 451718},
+      "content": "## 基础属性\n\n| 属性 | 精英0 1级 | 精英0 满级 | 精英1 满级 | 精英2 满级 | 信赖加成上限 |\n| --- | --- | --- | --- | --- | --- |\n| 生命上限 | 657 | 939 | 1220 | 1565 | — |\n| 攻击 | 302 | 420 | 553 | 667 | 90 |\n| 防御 | 48 | 82 | 114 | 128 | — |\n| 法术抗性 | 10 | 10 | 15 | 20 | — |\n\n## 技能技力与持续时间\n\n| 技能 | 等级 | 初始技力 | 技力消耗 | 持续时间（秒） |\n| --- | --- | --- | --- | --- |\n| “很冰的斧” | 7 级 | 0 | 7 | — |\n| “很冰的斧” | 专精三 | 0 | 6 | — |\n| “很热的刀” | 7 级 | 16 | 44 | 36 |\n| “很热的刀” | 专精三 | 25 | 40 | 40 |\n| “很重的枪” | 7 级 | 47 | 80 | 57 |\n| “很重的枪” | 专精三 | 55 | 80 | 60 |\n\n## 专属模组\n\n[[“很干的面包”]]、[[“我打的刀”]]"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-2013-cerber-ccr-x-很干的面包",
+      "title": "“很干的面包”",
+      "subtitle": "CCR-X · 刻俄柏",
+      "summary": "刻俄柏的中坚术师模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_002_cerber.png",
+      "fields": [
+        {"key": "模组编号", "value": "CCR-X", "highlight": true},
+        {"key": "适用干员", "value": "刻俄柏", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "生命 +180 / 攻击 +65", "highlight": true}
+      ],
+      "tags": [
+        {"name": "术师", "group": "职业与类型"}
+      ],
+      "source": {"title": "刻俄柏", "revision": 451718, "anchor": "“很干的面包”"},
+      "content": "适用干员：[[刻俄柏]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 生命 +130 / 攻击 +40 | 0% | [[模组数据块]] × 4、[[双极纳米片]] × 2、龙门币 × 8万 |\n| 2 | 生命 +160 / 攻击 +55 | 50% | [[模组数据块]] × 4、[[数据增补条]] × 60、[[D32钢]] × 3、龙门币 × 10万 |\n| 3 | 生命 +180 / 攻击 +65 | 100% | [[模组数据块]] × 4、[[数据增补仪]] × 20、[[晶体电子单元]] × 4、龙门币 × 12万 |"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-2013-cerber-ccr-y-我打的刀",
+      "title": "“我打的刀”",
+      "subtitle": "CCR-Y · 刻俄柏",
+      "summary": "刻俄柏的中坚术师模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_003_cerber.png",
+      "fields": [
+        {"key": "模组编号", "value": "CCR-Y", "highlight": true},
+        {"key": "适用干员", "value": "刻俄柏", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "生命 +120 / 攻击 +56 / 防御 +23", "highlight": true}
+      ],
+      "tags": [
+        {"name": "术师", "group": "职业与类型"}
+      ],
+      "source": {"title": "刻俄柏", "revision": 451718, "anchor": "“我打的刀”"},
+      "content": "适用干员：[[刻俄柏]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 生命 +80 / 攻击 +40 / 防御 +17 | 0% | [[模组数据块]] × 4、[[双极纳米片]] × 2、龙门币 × 8万 |\n| 2 | 生命 +105 / 攻击 +49 / 防御 +21 | 50% | [[模组数据块]] × 4、[[数据增补条]] × 60、[[D32钢]] × 3、龙门币 × 10万 |\n| 3 | 生命 +120 / 攻击 +56 / 防御 +23 | 100% | [[模组数据块]] × 4、[[数据增补仪]] × 20、[[晶体电子单元]] × 4、龙门币 × 12万 |"
+    },
+    {
+      "category": "operators",
+      "slug": "operator-char-377-gdglow",
+      "title": "澄闪",
+      "subtitle": "Goldenglow · 术师 / 驭械术师",
+      "summary": "6 星远程位术师干员，分支为驭械术师。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://media.prts.wiki/thumb/4/46/%E7%AB%8B%E7%BB%98_%E6%BE%84%E9%97%AA_1.png/640px-%E7%AB%8B%E7%BB%98_%E6%BE%84%E9%97%AA_1.png",
+      "fields": [
+        {"key": "职业 / 分支", "value": "术师 / 驭械术师", "highlight": true},
+        {"key": "稀有度", "value": "6 星"},
+        {"key": "英文代号", "value": "Goldenglow"},
+        {"key": "干员编号", "value": "VC09"},
+        {"key": "所属势力", "value": "维多利亚"},
+        {"key": "出身地", "value": "维多利亚"},
+        {"key": "种族", "value": "菲林"},
+        {"key": "位置 / 标签", "value": "远程位 · 输出"},
+        {"key": "部署费用", "value": "20→22", "highlight": true},
+        {"key": "再部署 / 阻挡数", "value": "70s / 1"},
+        {"key": "攻击间隔", "value": "1.3s"},
+        {"key": "获得方式", "value": "中坚寻访"}
+      ],
+      "tags": [
+        {"name": "术师", "group": "职业与类型"},
+        {"name": "远程位", "group": "位置与伤害"},
+        {"name": "维多利亚", "group": "阵营势力"}
+      ],
+      "source": {"title": "澄闪", "revision": 451695},
+      "content": "## 基础属性\n\n| 属性 | 精英0 1级 | 精英0 满级 | 精英1 满级 | 精英2 满级 | 信赖加成上限 |\n| --- | --- | --- | --- | --- | --- |\n| 生命上限 | 605 | 865 | 1124 | 1480 | — |\n| 攻击 | 153 | 216 | 278 | 331 | 60 |\n| 防御 | 50 | 76 | 105 | 125 | — |\n| 法术抗性 | 10 | 10 | 15 | 20 | — |\n\n## 技能技力与持续时间\n\n| 技能 | 等级 | 初始技力 | 技力消耗 | 持续时间（秒） |\n| --- | --- | --- | --- | --- |\n| 火花四溅 | 7 级 | 15 | 35 | 25 |\n| 火花四溅 | 专精三 | 20 | 35 | 25 |\n| 电流翻涌 | 7 级 | 0 | 70 | — |\n| 电流翻涌 | 专精三 | 0 | 70 | — |\n| 澄净闪耀 | 7 级 | 15 | 40 | 30 |\n| 澄净闪耀 | 专精三 | 17 | 35 | 30 |\n\n## 专属模组\n\n[[“辛劳之翼”]]、[[梦想终将实现]]"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-377-gdglow-fun-x-辛劳之翼",
+      "title": "“辛劳之翼”",
+      "subtitle": "FUN-X · 澄闪",
+      "summary": "澄闪的驭械术师模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_002_gdglow.png",
+      "fields": [
+        {"key": "模组编号", "value": "FUN-X", "highlight": true},
+        {"key": "适用干员", "value": "澄闪", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "生命 +125 / 攻击 +38", "highlight": true}
+      ],
+      "tags": [
+        {"name": "术师", "group": "职业与类型"}
+      ],
+      "source": {"title": "澄闪", "revision": 451695, "anchor": "“辛劳之翼”"},
+      "content": "适用干员：[[澄闪]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 生命 +90 / 攻击 +22 | 0% | [[模组数据块]] × 4、[[D32钢]] × 2、龙门币 × 8万 |\n| 2 | 生命 +110 / 攻击 +32 | 50% | [[模组数据块]] × 4、[[数据增补条]] × 60、[[双极纳米片]] × 3、龙门币 × 10万 |\n| 3 | 生命 +125 / 攻击 +38 | 100% | [[模组数据块]] × 4、[[数据增补仪]] × 20、[[晶体电子单元]] × 4、龙门币 × 12万 |"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-377-gdglow-fun-y-梦想终将实现",
+      "title": "梦想终将实现",
+      "subtitle": "FUN-Y · 澄闪",
+      "summary": "澄闪的驭械术师模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_003_gdglow.png",
+      "fields": [
+        {"key": "模组编号", "value": "FUN-Y", "highlight": true},
+        {"key": "适用干员", "value": "澄闪", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "攻击 +45 / 攻击速度 +7", "highlight": true}
+      ],
+      "tags": [
+        {"name": "术师", "group": "职业与类型"}
+      ],
+      "source": {"title": "澄闪", "revision": 451695, "anchor": "梦想终将实现"},
+      "content": "适用干员：[[澄闪]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 攻击 +30 / 攻击速度 +5 | 0% | [[模组数据块]] × 4、[[烧结核凝晶]] × 2、龙门币 × 8万 |\n| 2 | 攻击 +40 / 攻击速度 +6 | 50% | [[模组数据块]] × 4、[[数据增补条]] × 60、[[晶体电子单元]] × 3、龙门币 × 10万 |\n| 3 | 攻击 +45 / 攻击速度 +7 | 100% | [[模组数据块]] × 4、[[数据增补仪]] × 20、重相位对映体 × 4、龙门币 × 12万 |"
+    },
+    {
+      "category": "operators",
+      "slug": "operator-char-121-lava",
+      "title": "炎熔",
+      "subtitle": "Lava · 术师 / 扩散术师",
+      "summary": "3 星远程位术师干员，分支为扩散术师。",
+      "rarity": "COMMON",
+      "imageSource": "https://media.prts.wiki/thumb/8/80/%E7%AB%8B%E7%BB%98_%E7%82%8E%E7%86%94_1.png/640px-%E7%AB%8B%E7%BB%98_%E7%82%8E%E7%86%94_1.png",
+      "fields": [
+        {"key": "职业 / 分支", "value": "术师 / 扩散术师", "highlight": true},
+        {"key": "稀有度", "value": "3 星"},
+        {"key": "英文代号", "value": "Lava"},
+        {"key": "干员编号", "value": "PA15"},
+        {"key": "所属势力", "value": "罗德岛 / 行动预备组A1"},
+        {"key": "出身地", "value": "维多利亚"},
+        {"key": "种族", "value": "萨卡兹"},
+        {"key": "位置 / 标签", "value": "远程位 · 群攻"},
+        {"key": "部署费用", "value": "27→30", "highlight": true},
+        {"key": "再部署 / 阻挡数", "value": "70s / 1"},
+        {"key": "攻击间隔", "value": "2.9s"},
+        {"key": "获得方式", "value": "公开招募, 标准寻访, 中坚寻访, 主线剧情"}
+      ],
+      "tags": [
+        {"name": "术师", "group": "职业与类型"},
+        {"name": "远程位", "group": "位置与伤害"},
+        {"name": "罗德岛", "group": "阵营势力"},
+        {"name": "行动预备组A1", "group": "阵营势力"}
+      ],
+      "source": {"title": "炎熔", "revision": 442331},
+      "content": "## 基础属性\n\n| 属性 | 精英0 1级 | 精英0 满级 | 精英1 满级 | 精英2 满级 | 信赖加成上限 |\n| --- | --- | --- | --- | --- | --- |\n| 生命上限 | 614 | 878 | 1141 | —— | — |\n| 攻击 | 321 | 453 | 582 | —— | 60 |\n| 防御 | 41 | 69 | 95 | —— | — |\n| 法术抗性 | 10 | 10 | 15 | —— | — |\n\n## 技能技力与持续时间\n\n| 技能 | 等级 | 初始技力 | 技力消耗 | 持续时间（秒） |\n| --- | --- | --- | --- | --- |\n| 战术咏唱·α型 | 7 级 | 0 | 40 | 20 |"
+    },
+    {
+      "category": "operators",
+      "slug": "operator-char-147-shining",
+      "title": "闪灵",
+      "subtitle": "Shining · 医疗 / 医师",
+      "summary": "6 星远程位医疗干员，分支为医师。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://media.prts.wiki/thumb/e/e9/%E7%AB%8B%E7%BB%98_%E9%97%AA%E7%81%B5_1.png/640px-%E7%AB%8B%E7%BB%98_%E9%97%AA%E7%81%B5_1.png",
+      "fields": [
+        {"key": "职业 / 分支", "value": "医疗 / 医师", "highlight": true},
+        {"key": "稀有度", "value": "6 星"},
+        {"key": "英文代号", "value": "Shining"},
+        {"key": "干员编号", "value": "FO01"},
+        {"key": "所属势力", "value": "使徒"},
+        {"key": "出身地", "value": "卡兹戴尔"},
+        {"key": "种族", "value": "萨卡兹"},
+        {"key": "位置 / 标签", "value": "远程位 · 治疗 / 支援"},
+        {"key": "部署费用", "value": "18→20", "highlight": true},
+        {"key": "再部署 / 阻挡数", "value": "70s / 1"},
+        {"key": "攻击间隔", "value": "2.85s"},
+        {"key": "获得方式", "value": "公开招募, 中坚寻访"}
+      ],
+      "tags": [
+        {"name": "医疗", "group": "职业与类型"},
+        {"name": "远程位", "group": "位置与伤害"},
+        {"name": "使徒", "group": "阵营势力"}
+      ],
+      "source": {"title": "闪灵", "revision": 446611},
+      "content": "## 基础属性\n\n| 属性 | 精英0 1级 | 精英0 满级 | 精英1 满级 | 精英2 满级 | 信赖加成上限 |\n| --- | --- | --- | --- | --- | --- |\n| 生命上限 | 854 | 1204 | 1451 | 1613 | — |\n| 攻击 | 180 | 296 | 424 | 530 | 80 |\n| 防御 | 60 | 88 | 110 | 138 | 20 |\n| 法术抗性 | 0 | 0 | 0 | 0 | — |\n\n## 技能技力与持续时间\n\n| 技能 | 等级 | 初始技力 | 技力消耗 | 持续时间（秒） |\n| --- | --- | --- | --- | --- |\n| 信条 | 7 级 | 14 | 44 | 20 |\n| 信条 | 专精三 | 20 | 40 | 20 |\n| 自动掩护 | 7 级 | 0 | 7 | — |\n| 自动掩护 | 专精三 | 0 | 5 | — |\n| 教条力场 | 7 级 | 100 | 120 | 60 |\n| 教条力场 | 专精三 | 115 | 120 | 60 |\n\n## 专属模组\n\n[[“使徒”]]、[[干枯剑鞘]]"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-147-shining-phy-x-使徒",
+      "title": "“使徒”",
+      "subtitle": "PHY-X · 闪灵",
+      "summary": "闪灵的医师模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_003_shining.png",
+      "fields": [
+        {"key": "模组编号", "value": "PHY-X", "highlight": true},
+        {"key": "适用干员", "value": "闪灵", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "攻击 +63 / 防御 +20", "highlight": true}
+      ],
+      "tags": [
+        {"name": "医疗", "group": "职业与类型"}
+      ],
+      "source": {"title": "闪灵", "revision": 446611, "anchor": "“使徒”"},
+      "content": "适用干员：[[闪灵]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 攻击 +45 / 防御 +13 | 0% | [[模组数据块]] × 4、[[晶体电子单元]] × 2、龙门币 × 8万 |\n| 2 | 攻击 +55 / 防御 +17 | 50% | [[模组数据块]] × 4、[[数据增补条]] × 60、[[聚合剂]] × 3、龙门币 × 10万 |\n| 3 | 攻击 +63 / 防御 +20 | 100% | [[模组数据块]] × 4、[[数据增补仪]] × 20、[[双极纳米片]] × 4、龙门币 × 12万 |"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-147-shining-phy-y-干枯剑鞘",
+      "title": "干枯剑鞘",
+      "subtitle": "PHY-Y · 闪灵",
+      "summary": "闪灵的医师模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_002_shining.png",
+      "fields": [
+        {"key": "模组编号", "value": "PHY-Y", "highlight": true},
+        {"key": "适用干员", "value": "闪灵", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "攻击 +60 / 攻击速度 +7", "highlight": true}
+      ],
+      "tags": [
+        {"name": "医疗", "group": "职业与类型"}
+      ],
+      "source": {"title": "闪灵", "revision": 446611, "anchor": "干枯剑鞘"},
+      "content": "适用干员：[[闪灵]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 攻击 +35 / 攻击速度 +5 | 0% | [[模组数据块]] × 4、[[晶体电子单元]] × 2、龙门币 × 8万 |\n| 2 | 攻击 +50 / 攻击速度 +6 | 50% | [[模组数据块]] × 4、[[数据增补条]] × 60、[[双极纳米片]] × 3、龙门币 × 10万 |\n| 3 | 攻击 +60 / 攻击速度 +7 | 100% | [[模组数据块]] × 4、[[数据增补仪]] × 20、[[D32钢]] × 4、龙门币 × 12万 |"
+    },
+    {
+      "category": "operators",
+      "slug": "operator-char-179-cgbird",
+      "title": "夜莺",
+      "subtitle": "Nightingale · 医疗 / 群愈师",
+      "summary": "6 星远程位医疗干员，分支为群愈师。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://media.prts.wiki/thumb/6/6f/%E7%AB%8B%E7%BB%98_%E5%A4%9C%E8%8E%BA_1.png/640px-%E7%AB%8B%E7%BB%98_%E5%A4%9C%E8%8E%BA_1.png",
+      "fields": [
+        {"key": "职业 / 分支", "value": "医疗 / 群愈师", "highlight": true},
+        {"key": "稀有度", "value": "6 星"},
+        {"key": "英文代号", "value": "Nightingale"},
+        {"key": "干员编号", "value": "FO03"},
+        {"key": "所属势力", "value": "使徒"},
+        {"key": "出身地", "value": "卡兹戴尔"},
+        {"key": "种族", "value": "萨卡兹"},
+        {"key": "位置 / 标签", "value": "远程位 · 治疗 / 支援"},
+        {"key": "部署费用", "value": "16→18", "highlight": true},
+        {"key": "再部署 / 阻挡数", "value": "70s / 1"},
+        {"key": "攻击间隔", "value": "2.85s"},
+        {"key": "获得方式", "value": "公开招募, 中坚寻访"}
+      ],
+      "tags": [
+        {"name": "医疗", "group": "职业与类型"},
+        {"name": "远程位", "group": "位置与伤害"},
+        {"name": "使徒", "group": "阵营势力"}
+      ],
+      "source": {"title": "夜莺", "revision": 446710},
+      "content": "## 基础属性\n\n| 属性 | 精英0 1级 | 精英0 满级 | 精英1 满级 | 精英2 满级 | 信赖加成上限 |\n| --- | --- | --- | --- | --- | --- |\n| 生命上限 | 796 | 1076 | 1346 | 1705 | — |\n| 攻击 | 132 | 210 | 280 | 350 | 70 |\n| 防御 | 80 | 107 | 140 | 169 | — |\n| 法术抗性 | 5 | 5 | 5 | 5 | — |\n\n## 技能技力与持续时间\n\n| 技能 | 等级 | 初始技力 | 技力消耗 | 持续时间（秒） |\n| --- | --- | --- | --- | --- |\n| 治疗强化·γ型 | 7 级 | 20 | 32 | 30 |\n| 治疗强化·γ型 | 专精三 | 20 | 30 | 30 |\n| 法术护盾 | 7 级 | 0 | 10 | — |\n| 法术护盾 | 专精三 | 0 | 8 | — |\n| 圣域 | 7 级 | 110 | 120 | 60 |\n| 圣域 | 专精三 | 115 | 120 | 60 |\n\n## 专属模组\n\n[[“封闭的希望”]]、[[“莺歌”]]"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-179-cgbird-rin-x-封闭的希望",
+      "title": "“封闭的希望”",
+      "subtitle": "RIN-X · 夜莺",
+      "summary": "夜莺的群愈师模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_002_cgbird.png",
+      "fields": [
+        {"key": "模组编号", "value": "RIN-X", "highlight": true},
+        {"key": "适用干员", "value": "夜莺", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "攻击 +65 / 法术抗性 +5", "highlight": true}
+      ],
+      "tags": [
+        {"name": "医疗", "group": "职业与类型"}
+      ],
+      "source": {"title": "夜莺", "revision": 446710, "anchor": "“封闭的希望”"},
+      "content": "适用干员：[[夜莺]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 攻击 +40 / 法术抗性 +5 | 0% | [[模组数据块]] × 4、[[晶体电子单元]] × 2、龙门币 × 8万 |\n| 2 | 攻击 +55 / 法术抗性 +5 | 50% | [[模组数据块]] × 4、[[数据增补条]] × 60、[[聚合剂]] × 3、龙门币 × 10万 |\n| 3 | 攻击 +65 / 法术抗性 +5 | 100% | [[模组数据块]] × 4、[[数据增补仪]] × 20、[[双极纳米片]] × 4、龙门币 × 12万 |"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-179-cgbird-rin-y-莺歌",
+      "title": "“莺歌”",
+      "subtitle": "RIN-Y · 夜莺",
+      "summary": "夜莺的群愈师模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_003_cgbird.png",
+      "fields": [
+        {"key": "模组编号", "value": "RIN-Y", "highlight": true},
+        {"key": "适用干员", "value": "夜莺", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "生命 +220 / 攻击速度 +7", "highlight": true}
+      ],
+      "tags": [
+        {"name": "医疗", "group": "职业与类型"}
+      ],
+      "source": {"title": "夜莺", "revision": 446710, "anchor": "“莺歌”"},
+      "content": "适用干员：[[夜莺]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 生命 +160 / 攻击速度 +5 | 0% | [[模组数据块]] × 4、[[晶体电子单元]] × 2、龙门币 × 8万 |\n| 2 | 生命 +195 / 攻击速度 +6 | 50% | [[模组数据块]] × 4、[[数据增补条]] × 60、[[聚合剂]] × 3、龙门币 × 10万 |\n| 3 | 生命 +220 / 攻击速度 +7 | 100% | [[模组数据块]] × 4、[[数据增补仪]] × 20、[[D32钢]] × 4、龙门币 × 12万 |"
+    },
+    {
+      "category": "operators",
+      "slug": "operator-char-003-kalts",
+      "title": "凯尔希",
+      "subtitle": "Kal'tsit · 医疗 / 医师",
+      "summary": "6 星远程位医疗干员，分支为医师。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://media.prts.wiki/thumb/7/72/%E7%AB%8B%E7%BB%98_%E5%87%AF%E5%B0%94%E5%B8%8C_1.png/640px-%E7%AB%8B%E7%BB%98_%E5%87%AF%E5%B0%94%E5%B8%8C_1.png",
+      "fields": [
+        {"key": "职业 / 分支", "value": "医疗 / 医师", "highlight": true},
+        {"key": "稀有度", "value": "6 星"},
+        {"key": "英文代号", "value": "Kal'tsit"},
+        {"key": "干员编号", "value": "B003"},
+        {"key": "所属势力", "value": "罗德岛"},
+        {"key": "出身地", "value": "罗德岛"},
+        {"key": "种族", "value": "菲林"},
+        {"key": "位置 / 标签", "value": "远程位 · 召唤 / 治疗"},
+        {"key": "部署费用", "value": "18→20", "highlight": true},
+        {"key": "再部署 / 阻挡数", "value": "70s / 1"},
+        {"key": "攻击间隔", "value": "2.85s"},
+        {"key": "获得方式", "value": "公开招募, 中坚寻访"}
+      ],
+      "tags": [
+        {"name": "医疗", "group": "职业与类型"},
+        {"name": "远程位", "group": "位置与伤害"},
+        {"name": "罗德岛", "group": "阵营势力"}
+      ],
+      "source": {"title": "凯尔希", "revision": 446493},
+      "content": "## 基础属性\n\n| 属性 | 精英0 1级 | 精英0 满级 | 精英1 满级 | 精英2 满级 | 信赖加成上限 |\n| --- | --- | --- | --- | --- | --- |\n| 生命上限 | 865 | 1219 | 1469 | 1633 | 400 |\n| 攻击 | 167 | 274 | 392 | 490 | — |\n| 防御 | 94 | 137 | 172 | 215 | 40 |\n| 法术抗性 | 0 | 0 | 0 | 0 | — |\n\n## 技能技力与持续时间\n\n| 技能 | 等级 | 初始技力 | 技力消耗 | 持续时间（秒） |\n| --- | --- | --- | --- | --- |\n| 指令：结构加固 | 7 级 | 6 | 24 | 36 |\n| 指令：结构加固 | 专精三 | 10 | 20 | 40 |\n| 指令：战术协同 | 7 级 | 0 | 12 | 17 |\n| 指令：战术协同 | 专精三 | 0 | 8 | 20 |\n| 指令：熔毁 | 7 级 | 0 | 19 | 18 |\n| 指令：熔毁 | 专精三 | 0 | 15 | 20 |\n\n## 专属模组\n\n[[Mon2tr]]、[[医者]]、[[凯尔希特限证章]]"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-003-kalts-phy-x-mon2tr",
+      "title": "Mon2tr",
+      "subtitle": "PHY-X · 凯尔希",
+      "summary": "凯尔希的医师模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_002_kalts.png",
+      "fields": [
+        {"key": "模组编号", "value": "PHY-X", "highlight": true},
+        {"key": "适用干员", "value": "凯尔希", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "攻击 +60 / 防御 +25", "highlight": true}
+      ],
+      "tags": [
+        {"name": "医疗", "group": "职业与类型"}
+      ],
+      "source": {"title": "凯尔希", "revision": 446493, "anchor": "Mon2tr"},
+      "content": "适用干员：[[凯尔希]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 攻击 +35 / 防御 +15 | 0% | [[模组数据块]] × 4、[[D32钢]] × 2、龙门币 × 8万 |\n| 2 | 攻击 +50 / 防御 +20 | 50% | [[模组数据块]] × 4、[[数据增补条]] × 60、[[晶体电子单元]] × 3、龙门币 × 10万 |\n| 3 | 攻击 +60 / 防御 +25 | 100% | [[模组数据块]] × 4、[[数据增补仪]] × 20、[[聚合剂]] × 4、龙门币 × 12万 |"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-003-kalts-phy-y-医者",
+      "title": "医者",
+      "subtitle": "PHY-Y · 凯尔希",
+      "summary": "凯尔希的医师模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_003_kalts.png",
+      "fields": [
+        {"key": "模组编号", "value": "PHY-Y", "highlight": true},
+        {"key": "适用干员", "value": "凯尔希", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "生命 +195 / 攻击速度 +7", "highlight": true}
+      ],
+      "tags": [
+        {"name": "医疗", "group": "职业与类型"}
+      ],
+      "source": {"title": "凯尔希", "revision": 446493, "anchor": "医者"},
+      "content": "适用干员：[[凯尔希]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 生命 +115 / 攻击速度 +5 | 0% | [[模组数据块]] × 4、[[晶体电子单元]] × 2、龙门币 × 8万 |\n| 2 | 生命 +155 / 攻击速度 +6 | 50% | [[模组数据块]] × 4、[[数据增补条]] × 60、[[聚合剂]] × 3、龙门币 × 10万 |\n| 3 | 生命 +195 / 攻击速度 +7 | 100% | [[模组数据块]] × 4、[[数据增补仪]] × 20、[[双极纳米片]] × 4、龙门币 × 12万 |"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-003-kalts-isw-α-凯尔希特限证章",
+      "title": "凯尔希特限证章",
+      "subtitle": "ISW-α · 凯尔希",
+      "summary": "凯尔希的医师模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_004_kalts.png",
+      "fields": [
+        {"key": "模组编号", "value": "ISW-α", "highlight": true},
+        {"key": "适用干员", "value": "凯尔希", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "攻击 +50 / 攻击速度 +7", "highlight": true}
+      ],
+      "tags": [
+        {"name": "医疗", "group": "职业与类型"}
+      ],
+      "source": {"title": "凯尔希", "revision": 446493, "anchor": "凯尔希特限证章"},
+      "content": "适用干员：[[凯尔希]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 攻击 +24 / 攻击速度 +5 | 0% | [[模组数据块]] × 1 |\n| 2 | 攻击 +38 / 攻击速度 +6 | 50% | [[模组数据块]] × 1 |\n| 3 | 攻击 +50 / 攻击速度 +7 | 100% | [[模组数据块]] × 1 |"
+    },
+    {
+      "category": "operators",
+      "slug": "operator-char-298-susuro",
+      "title": "苏苏洛",
+      "subtitle": "Sussurro · 医疗 / 医师",
+      "summary": "4 星远程位医疗干员，分支为医师。",
+      "rarity": "RARE",
+      "imageSource": "https://media.prts.wiki/thumb/1/1c/%E7%AB%8B%E7%BB%98_%E8%8B%8F%E8%8B%8F%E6%B4%9B_1.png/640px-%E7%AB%8B%E7%BB%98_%E8%8B%8F%E8%8B%8F%E6%B4%9B_1.png",
+      "fields": [
+        {"key": "职业 / 分支", "value": "医疗 / 医师", "highlight": true},
+        {"key": "稀有度", "value": "4 星"},
+        {"key": "英文代号", "value": "Sussurro"},
+        {"key": "干员编号", "value": "R107"},
+        {"key": "所属势力", "value": "罗德岛"},
+        {"key": "出身地", "value": "叙拉古"},
+        {"key": "种族", "value": "沃尔珀"},
+        {"key": "位置 / 标签", "value": "远程位 · 治疗"},
+        {"key": "部署费用", "value": "16→18", "highlight": true},
+        {"key": "再部署 / 阻挡数", "value": "70s / 1"},
+        {"key": "攻击间隔", "value": "2.85s"},
+        {"key": "获得方式", "value": "公开招募, 标准寻访, 中坚寻访"}
+      ],
+      "tags": [
+        {"name": "医疗", "group": "职业与类型"},
+        {"name": "远程位", "group": "位置与伤害"},
+        {"name": "罗德岛", "group": "阵营势力"}
+      ],
+      "source": {"title": "苏苏洛", "revision": 446647},
+      "content": "## 基础属性\n\n| 属性 | 精英0 1级 | 精英0 满级 | 精英1 满级 | 精英2 满级 | 信赖加成上限 |\n| --- | --- | --- | --- | --- | --- |\n| 生命上限 | 725 | 994 | 1170 | 1345 | — |\n| 攻击 | 173 | 284 | 395 | 488 | 60 |\n| 防御 | 53 | 77 | 97 | 122 | — |\n| 法术抗性 | 0 | 0 | 0 | 0 | — |\n\n## 技能技力与持续时间\n\n| 技能 | 等级 | 初始技力 | 技力消耗 | 持续时间（秒） |\n| --- | --- | --- | --- | --- |\n| 治疗强化·β型 | 7 级 | 10 | 32 | 25 |\n| 治疗强化·β型 | 专精三 | 10 | 30 | 25 |\n| 深度治疗 | 7 级 | 0 | 19 | 30 |\n| 深度治疗 | 专精三 | 0 | 15 | 30 |\n\n## 专属模组\n\n[[医不自治]]"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-298-susuro-phy-x-医不自治",
+      "title": "医不自治",
+      "subtitle": "PHY-X · 苏苏洛",
+      "summary": "苏苏洛的医师模组，3个属性阶段。",
+      "rarity": "RARE",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_002_susuro.png",
+      "fields": [
+        {"key": "模组编号", "value": "PHY-X", "highlight": true},
+        {"key": "适用干员", "value": "苏苏洛", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.40 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "生命 +100 / 攻击速度 +5", "highlight": true}
+      ],
+      "tags": [
+        {"name": "医疗", "group": "职业与类型"}
+      ],
+      "source": {"title": "苏苏洛", "revision": 446647, "anchor": "医不自治"},
+      "content": "适用干员：[[苏苏洛]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 生命 +50 / 攻击速度 +3 | 0% | [[模组数据块]] × 1、化合切削液 × 4、龙门币 × 2万 |\n| 2 | 生命 +80 / 攻击速度 +4 | 50% | [[模组数据块]] × 1、[[数据增补条]] × 15、[[酮凝集组]] × 5、龙门币 × 2.5万 |\n| 3 | 生命 +100 / 攻击速度 +5 | 100% | [[模组数据块]] × 1、[[数据增补仪]] × 5、炽合金 × 6、龙门币 × 3万 |"
+    },
+    {
+      "category": "operators",
+      "slug": "operator-char-358-lisa",
+      "title": "铃兰",
+      "subtitle": "Suzuran · 辅助 / 凝滞师",
+      "summary": "6 星远程位辅助干员，分支为凝滞师。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://media.prts.wiki/thumb/f/f5/%E7%AB%8B%E7%BB%98_%E9%93%83%E5%85%B0_1.png/640px-%E7%AB%8B%E7%BB%98_%E9%93%83%E5%85%B0_1.png",
+      "fields": [
+        {"key": "职业 / 分支", "value": "辅助 / 凝滞师", "highlight": true},
+        {"key": "稀有度", "value": "6 星"},
+        {"key": "英文代号", "value": "Suzuran"},
+        {"key": "干员编号", "value": "R172"},
+        {"key": "所属势力", "value": "叙拉古"},
+        {"key": "出身地", "value": "东国"},
+        {"key": "种族", "value": "沃尔珀"},
+        {"key": "位置 / 标签", "value": "远程位 · 减速 / 支援 / 输出"},
+        {"key": "部署费用", "value": "14→16", "highlight": true},
+        {"key": "再部署 / 阻挡数", "value": "70s / 1"},
+        {"key": "攻击间隔", "value": "1.9s"},
+        {"key": "获得方式", "value": "公开招募, 中坚寻访"}
+      ],
+      "tags": [
+        {"name": "辅助", "group": "职业与类型"},
+        {"name": "远程位", "group": "位置与伤害"},
+        {"name": "叙拉古", "group": "阵营势力"}
+      ],
+      "source": {"title": "铃兰", "revision": 446568},
+      "content": "## 基础属性\n\n| 属性 | 精英0 1级 | 精英0 满级 | 精英1 满级 | 精英2 满级 | 信赖加成上限 |\n| --- | --- | --- | --- | --- | --- |\n| 生命上限 | 673 | 922 | 1184 | 1480 | — |\n| 攻击 | 220 | 324 | 432 | 521 | 75 |\n| 防御 | 57 | 83 | 107 | 128 | — |\n| 法术抗性 | 15 | 15 | 20 | 25 | — |\n\n## 技能技力与持续时间\n\n| 技能 | 等级 | 初始技力 | 技力消耗 | 持续时间（秒） |\n| --- | --- | --- | --- | --- |\n| 全力以赴 | 7 级 | 0 | 20 | 26 |\n| 全力以赴 | 专精三 | 0 | 20 | 30 |\n| 儿时的舞乐 | 7 级 | 0 | 92 | — |\n| 儿时的舞乐 | 专精三 | 0 | 80 | — |\n| 狐火渺然 | 7 级 | 46 | 70 | 29 |\n| 狐火渺然 | 专精三 | 50 | 70 | 35 |\n\n## 专属模组\n\n[[怀中御守]]、[[孩子们]]"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-358-lisa-dec-x-怀中御守",
+      "title": "怀中御守",
+      "subtitle": "DEC-X · 铃兰",
+      "summary": "铃兰的凝滞师模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_002_lisa.png",
+      "fields": [
+        {"key": "模组编号", "value": "DEC-X", "highlight": true},
+        {"key": "适用干员", "value": "铃兰", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "生命 +180 / 攻击速度 +6", "highlight": true}
+      ],
+      "tags": [
+        {"name": "辅助", "group": "职业与类型"}
+      ],
+      "source": {"title": "铃兰", "revision": 446568, "anchor": "怀中御守"},
+      "content": "适用干员：[[铃兰]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 生命 +100 / 攻击速度 +4 | 0% | [[模组数据块]] × 4、[[D32钢]] × 2、龙门币 × 8万 |\n| 2 | 生命 +140 / 攻击速度 +5 | 50% | [[模组数据块]] × 4、[[数据增补条]] × 60、[[晶体电子单元]] × 3、龙门币 × 10万 |\n| 3 | 生命 +180 / 攻击速度 +6 | 100% | [[模组数据块]] × 4、[[数据增补仪]] × 20、[[聚合剂]] × 4、龙门币 × 12万 |"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-358-lisa-dec-y-孩子们",
+      "title": "孩子们",
+      "subtitle": "DEC-Y · 铃兰",
+      "summary": "铃兰的凝滞师模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_003_lisa.png",
+      "fields": [
+        {"key": "模组编号", "value": "DEC-Y", "highlight": true},
+        {"key": "适用干员", "value": "铃兰", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "生命 +120 / 攻击 +46", "highlight": true}
+      ],
+      "tags": [
+        {"name": "辅助", "group": "职业与类型"}
+      ],
+      "source": {"title": "铃兰", "revision": 446568, "anchor": "孩子们"},
+      "content": "适用干员：[[铃兰]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 生命 +90 / 攻击 +38 | 0% | [[模组数据块]] × 4、[[D32钢]] × 2、龙门币 × 8万 |\n| 2 | 生命 +110 / 攻击 +43 | 50% | [[模组数据块]] × 4、[[数据增补条]] × 60、[[晶体电子单元]] × 3、龙门币 × 10万 |\n| 3 | 生命 +120 / 攻击 +46 | 100% | [[模组数据块]] × 4、[[数据增补仪]] × 20、[[聚合剂]] × 4、龙门币 × 12万 |"
+    },
+    {
+      "category": "operators",
+      "slug": "operator-char-291-aglina",
+      "title": "安洁莉娜",
+      "subtitle": "Angelina · 辅助 / 凝滞师",
+      "summary": "6 星远程位辅助干员，分支为凝滞师。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://media.prts.wiki/thumb/f/fe/%E7%AB%8B%E7%BB%98_%E5%AE%89%E6%B4%81%E8%8E%89%E5%A8%9C_1.png/640px-%E7%AB%8B%E7%BB%98_%E5%AE%89%E6%B4%81%E8%8E%89%E5%A8%9C_1.png",
+      "fields": [
+        {"key": "职业 / 分支", "value": "辅助 / 凝滞师", "highlight": true},
+        {"key": "稀有度", "value": "6 星"},
+        {"key": "英文代号", "value": "Angelina"},
+        {"key": "干员编号", "value": "SR02"},
+        {"key": "所属势力", "value": "叙拉古"},
+        {"key": "出身地", "value": "叙拉古"},
+        {"key": "种族", "value": "沃尔珀"},
+        {"key": "位置 / 标签", "value": "远程位 · 减速 / 输出 / 支援"},
+        {"key": "部署费用", "value": "14→16", "highlight": true},
+        {"key": "再部署 / 阻挡数", "value": "70s / 1"},
+        {"key": "攻击间隔", "value": "1.9s"},
+        {"key": "获得方式", "value": "中坚寻访"}
+      ],
+      "tags": [
+        {"name": "辅助", "group": "职业与类型"},
+        {"name": "远程位", "group": "位置与伤害"},
+        {"name": "叙拉古", "group": "阵营势力"}
+      ],
+      "source": {"title": "安洁莉娜", "revision": 446369},
+      "content": "## 基础属性\n\n| 属性 | 精英0 1级 | 精英0 满级 | 精英1 满级 | 精英2 满级 | 信赖加成上限 |\n| --- | --- | --- | --- | --- | --- |\n| 生命上限 | 629 | 863 | 1108 | 1385 | — |\n| 攻击 | 228 | 336 | 449 | 542 | 75 |\n| 防御 | 53 | 77 | 100 | 120 | — |\n| 法术抗性 | 15 | 15 | 20 | 25 | — |\n\n## 技能技力与持续时间\n\n| 技能 | 等级 | 初始技力 | 技力消耗 | 持续时间（秒） |\n| --- | --- | --- | --- | --- |\n| 秘杖·速充模式 | 7 级 | 0 | 10 | 30 |\n| 秘杖·速充模式 | 专精三 | 0 | 10 | 35 |\n| 秘杖·微粒模式 | 7 级 | 6 | 20 | 26 |\n| 秘杖·微粒模式 | 专精三 | 10 | 15 | 30 |\n| 秘杖·反重力模式 | 7 级 | 6 | 25 | 18 |\n| 秘杖·反重力模式 | 专精三 | 10 | 25 | 25 |\n\n## 专属模组\n\n[[实验用反重力模块]]、[[重力校准模块]]、[[安洁莉娜特限证章]]"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-291-aglina-dec-x-实验用反重力模块",
+      "title": "实验用反重力模块",
+      "subtitle": "DEC-X · 安洁莉娜",
+      "summary": "安洁莉娜的凝滞师模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_003_aglina.png",
+      "fields": [
+        {"key": "模组编号", "value": "DEC-X", "highlight": true},
+        {"key": "适用干员", "value": "安洁莉娜", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "生命 +100 / 攻击 +20 / 攻击速度 +6", "highlight": true}
+      ],
+      "tags": [
+        {"name": "辅助", "group": "职业与类型"}
+      ],
+      "source": {"title": "安洁莉娜", "revision": 446369, "anchor": "实验用反重力模块"},
+      "content": "适用干员：[[安洁莉娜]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 生命 +60 / 攻击 +10 / 攻击速度 +4 | 0% | [[模组数据块]] × 4、[[双极纳米片]] × 2、龙门币 × 8万 |\n| 2 | 生命 +80 / 攻击 +15 / 攻击速度 +5 | 50% | [[模组数据块]] × 4、[[数据增补条]] × 60、[[D32钢]] × 3、龙门币 × 10万 |\n| 3 | 生命 +100 / 攻击 +20 / 攻击速度 +6 | 100% | [[模组数据块]] × 4、[[数据增补仪]] × 20、[[晶体电子单元]] × 4、龙门币 × 12万 |"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-291-aglina-dec-y-重力校准模块",
+      "title": "重力校准模块",
+      "subtitle": "DEC-Y · 安洁莉娜",
+      "summary": "安洁莉娜的凝滞师模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_002_aglina.png",
+      "fields": [
+        {"key": "模组编号", "value": "DEC-Y", "highlight": true},
+        {"key": "适用干员", "value": "安洁莉娜", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "生命 +120 / 攻击 +50", "highlight": true}
+      ],
+      "tags": [
+        {"name": "辅助", "group": "职业与类型"}
+      ],
+      "source": {"title": "安洁莉娜", "revision": 446369, "anchor": "重力校准模块"},
+      "content": "适用干员：[[安洁莉娜]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 生命 +90 / 攻击 +35 | 0% | [[模组数据块]] × 4、[[双极纳米片]] × 2、龙门币 × 8万 |\n| 2 | 生命 +110 / 攻击 +45 | 50% | [[模组数据块]] × 4、[[数据增补条]] × 60、[[聚合剂]] × 3、龙门币 × 10万 |\n| 3 | 生命 +120 / 攻击 +50 | 100% | [[模组数据块]] × 4、[[数据增补仪]] × 20、[[D32钢]] × 4、龙门币 × 12万 |"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-291-aglina-isw-α-安洁莉娜特限证章",
+      "title": "安洁莉娜特限证章",
+      "subtitle": "ISW-α · 安洁莉娜",
+      "summary": "安洁莉娜的凝滞师模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_004_aglina.png",
+      "fields": [
+        {"key": "模组编号", "value": "ISW-α", "highlight": true},
+        {"key": "适用干员", "value": "安洁莉娜", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "攻击 +65 / 攻击速度 +7", "highlight": true}
+      ],
+      "tags": [
+        {"name": "辅助", "group": "职业与类型"}
+      ],
+      "source": {"title": "安洁莉娜", "revision": 446369, "anchor": "安洁莉娜特限证章"},
+      "content": "适用干员：[[安洁莉娜]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 攻击 +35 / 攻击速度 +5 | 0% | [[模组数据块]] × 1 |\n| 2 | 攻击 +51 / 攻击速度 +6 | 50% | [[模组数据块]] × 1 |\n| 3 | 攻击 +65 / 攻击速度 +7 | 100% | [[模组数据块]] × 1 |"
+    },
+    {
+      "category": "operators",
+      "slug": "operator-char-1012-skadi2",
+      "title": "浊心斯卡蒂",
+      "subtitle": "Skadi the Corrupting Heart · 辅助 / 吟游者",
+      "summary": "6 星远程位辅助干员，分支为吟游者。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://media.prts.wiki/thumb/2/26/%E7%AB%8B%E7%BB%98_%E6%B5%8A%E5%BF%83%E6%96%AF%E5%8D%A1%E8%92%82_1.png/640px-%E7%AB%8B%E7%BB%98_%E6%B5%8A%E5%BF%83%E6%96%AF%E5%8D%A1%E8%92%82_1.png",
+      "fields": [
+        {"key": "职业 / 分支", "value": "辅助 / 吟游者", "highlight": true},
+        {"key": "稀有度", "value": "6 星"},
+        {"key": "英文代号", "value": "Skadi the Corrupting Heart"},
+        {"key": "干员编号", "value": "CR01"},
+        {"key": "所属势力", "value": "阿戈尔"},
+        {"key": "出身地", "value": "阿戈尔"},
+        {"key": "种族", "value": "未公开"},
+        {"key": "位置 / 标签", "value": "远程位 · 支援 / 生存 / 输出"},
+        {"key": "部署费用", "value": "6→8", "highlight": true},
+        {"key": "再部署 / 阻挡数", "value": "70s / 1"},
+        {"key": "攻击间隔", "value": "1.3s"},
+        {"key": "获得方式", "value": "限定寻访"}
+      ],
+      "tags": [
+        {"name": "辅助", "group": "职业与类型"},
+        {"name": "远程位", "group": "位置与伤害"},
+        {"name": "阿戈尔", "group": "阵营势力"}
+      ],
+      "source": {"title": "浊心斯卡蒂", "revision": 450422},
+      "content": "## 基础属性\n\n| 属性 | 精英0 1级 | 精英0 满级 | 精英1 满级 | 精英2 满级 | 信赖加成上限 |\n| --- | --- | --- | --- | --- | --- |\n| 生命上限 | 613 | 877 | 1202 | 1603 | — |\n| 攻击 | 145 | 228 | 305 | 368 | 50 |\n| 防御 | 93 | 139 | 186 | 233 | 30 |\n| 法术抗性 | 0 | 0 | 0 | 0 | — |\n\n## 技能技力与持续时间\n\n| 技能 | 等级 | 初始技力 | 技力消耗 | 持续时间（秒） |\n| --- | --- | --- | --- | --- |\n| 同归殊途之吟 | 7 级 | 30 | 54 | 30 |\n| 同归殊途之吟 | 专精三 | 30 | 50 | 30 |\n| 同葬无光之愿 | 7 级 | 0 | 64 | — |\n| 同葬无光之愿 | 专精三 | 0 | 56 | — |\n| \"潮涌，潮枯\" | 7 级 | 15 | 38 | 20 |\n| \"潮涌，潮枯\" | 专精三 | 15 | 35 | 20 |\n\n## 专属模组\n\n[[蜕化的残迹]]、[[新生代]]"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-1012-skadi2-bar-x-蜕化的残迹",
+      "title": "蜕化的残迹",
+      "subtitle": "BAR-X · 浊心斯卡蒂",
+      "summary": "浊心斯卡蒂的吟游者模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_002_skadi2.png",
+      "fields": [
+        {"key": "模组编号", "value": "BAR-X", "highlight": true},
+        {"key": "适用干员", "value": "浊心斯卡蒂", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "生命 +130 / 攻击 +35 / 防御 +17", "highlight": true}
+      ],
+      "tags": [
+        {"name": "辅助", "group": "职业与类型"}
+      ],
+      "source": {"title": "浊心斯卡蒂", "revision": 450422, "anchor": "蜕化的残迹"},
+      "content": "适用干员：[[浊心斯卡蒂]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 生命 +84 / 攻击 +26 / 防御 +12 | 0% | [[模组数据块]] × 4、[[聚合剂]] × 2、龙门币 × 8万 |\n| 2 | 生命 +110 / 攻击 +32 / 防御 +15 | 50% | [[模组数据块]] × 4、[[数据增补条]] × 60、[[D32钢]] × 3、龙门币 × 10万 |\n| 3 | 生命 +130 / 攻击 +35 / 防御 +17 | 100% | [[模组数据块]] × 4、[[数据增补仪]] × 20、[[双极纳米片]] × 4、龙门币 × 12万 |"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-1012-skadi2-bar-y-新生代",
+      "title": "新生代",
+      "subtitle": "BAR-Y · 浊心斯卡蒂",
+      "summary": "浊心斯卡蒂的吟游者模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_003_skadi2.png",
+      "fields": [
+        {"key": "模组编号", "value": "BAR-Y", "highlight": true},
+        {"key": "适用干员", "value": "浊心斯卡蒂", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "攻击 +30 / 防御 +33", "highlight": true}
+      ],
+      "tags": [
+        {"name": "辅助", "group": "职业与类型"}
+      ],
+      "source": {"title": "浊心斯卡蒂", "revision": 450422, "anchor": "新生代"},
+      "content": "适用干员：[[浊心斯卡蒂]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 攻击 +22 / 防御 +22 | 0% | [[模组数据块]] × 4、[[晶体电子单元]] × 2、龙门币 × 8万 |\n| 2 | 攻击 +27 / 防御 +29 | 50% | [[模组数据块]] × 4、[[数据增补条]] × 60、重相位对映体 × 3、龙门币 × 10万 |\n| 3 | 攻击 +30 / 防御 +33 | 100% | [[模组数据块]] × 4、[[数据增补仪]] × 20、[[聚合剂]] × 4、龙门币 × 12万 |"
+    },
+    {
+      "category": "operators",
+      "slug": "operator-char-474-glady",
+      "title": "歌蕾蒂娅",
+      "subtitle": "Gladiia · 特种 / 钩索师",
+      "summary": "6 星近战位特种干员，分支为钩索师。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://media.prts.wiki/thumb/8/84/%E7%AB%8B%E7%BB%98_%E6%AD%8C%E8%95%BE%E8%92%82%E5%A8%85_1.png/640px-%E7%AB%8B%E7%BB%98_%E6%AD%8C%E8%95%BE%E8%92%82%E5%A8%85_1.png",
+      "fields": [
+        {"key": "职业 / 分支", "value": "特种 / 钩索师", "highlight": true},
+        {"key": "稀有度", "value": "6 星"},
+        {"key": "英文代号", "value": "Gladiia"},
+        {"key": "干员编号", "value": "AA05"},
+        {"key": "所属势力", "value": "阿戈尔 / 深海猎人"},
+        {"key": "出身地", "value": "阿戈尔"},
+        {"key": "种族", "value": "未公开"},
+        {"key": "位置 / 标签", "value": "近战位 · 位移 / 输出 / 控场"},
+        {"key": "部署费用", "value": "14→16", "highlight": true},
+        {"key": "再部署 / 阻挡数", "value": "80s / 2"},
+        {"key": "攻击间隔", "value": "1.8s"},
+        {"key": "获得方式", "value": "活动获得, 记录修复奖励"}
+      ],
+      "tags": [
+        {"name": "特种", "group": "职业与类型"},
+        {"name": "近战位", "group": "位置与伤害"},
+        {"name": "阿戈尔", "group": "阵营势力"},
+        {"name": "深海猎人", "group": "阵营势力"}
+      ],
+      "source": {"title": "歌蕾蒂娅", "revision": 446468},
+      "content": "## 基础属性\n\n| 属性 | 精英0 1级 | 精英0 满级 | 精英1 满级 | 精英2 满级 | 信赖加成上限 |\n| --- | --- | --- | --- | --- | --- |\n| 生命上限 | 999 | 1350 | 1754 | 2309 | — |\n| 攻击 | 344 | 492 | 640 | 801 | 50 |\n| 防御 | 144 | 213 | 281 | 331 | 50 |\n| 法术抗性 | 0 | 0 | 0 | 0 | — |\n\n## 技能技力与持续时间\n\n| 技能 | 等级 | 初始技力 | 技力消耗 | 持续时间（秒） |\n| --- | --- | --- | --- | --- |\n| 缺水的大洋裂断 | 7 级 | 0 | 5 | — |\n| 缺水的大洋裂断 | 专精三 | 0 | 4 | — |\n| 缺水的掌握怒海 | 7 级 | 20 | 29 | 20 |\n| 缺水的掌握怒海 | 专精三 | 20 | 25 | 20 |\n| 缺水的碎漩狂舞 | 7 级 | 24 | 39 | 8 |\n| 缺水的碎漩狂舞 | 专精三 | 26 | 35 | 8 |\n\n## 专属模组\n\n[[执政官手镜]]、[[淡金坠饰]]"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-474-glady-hok-x-执政官手镜",
+      "title": "执政官手镜",
+      "subtitle": "HOK-X · 歌蕾蒂娅",
+      "summary": "歌蕾蒂娅的钩索师模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_002_glady.png",
+      "fields": [
+        {"key": "模组编号", "value": "HOK-X", "highlight": true},
+        {"key": "适用干员", "value": "歌蕾蒂娅", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "生命 +210 / 攻击 +70", "highlight": true}
+      ],
+      "tags": [
+        {"name": "特种", "group": "职业与类型"}
+      ],
+      "source": {"title": "歌蕾蒂娅", "revision": 446468, "anchor": "执政官手镜"},
+      "content": "适用干员：[[歌蕾蒂娅]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 生命 +110 / 攻击 +45 | 0% | [[模组数据块]] × 4、[[双极纳米片]] × 2、龙门币 × 8万 |\n| 2 | 生命 +170 / 攻击 +59 | 50% | [[模组数据块]] × 4、[[数据增补条]] × 60、[[D32钢]] × 3、龙门币 × 10万 |\n| 3 | 生命 +210 / 攻击 +70 | 100% | [[模组数据块]] × 4、[[数据增补仪]] × 20、[[晶体电子单元]] × 4、龙门币 × 12万 |"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-474-glady-hok-y-淡金坠饰",
+      "title": "淡金坠饰",
+      "subtitle": "HOK-Y · 歌蕾蒂娅",
+      "summary": "歌蕾蒂娅的钩索师模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_003_glady.png",
+      "fields": [
+        {"key": "模组编号", "value": "HOK-Y", "highlight": true},
+        {"key": "适用干员", "value": "歌蕾蒂娅", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "攻击 +74 / 防御 +45", "highlight": true}
+      ],
+      "tags": [
+        {"name": "特种", "group": "职业与类型"}
+      ],
+      "source": {"title": "歌蕾蒂娅", "revision": 446468, "anchor": "淡金坠饰"},
+      "content": "适用干员：[[歌蕾蒂娅]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 攻击 +50 / 防御 +30 | 0% | [[模组数据块]] × 4、[[D32钢]] × 2、龙门币 × 8万 |\n| 2 | 攻击 +63 / 防御 +40 | 50% | [[模组数据块]] × 4、[[数据增补条]] × 60、[[双极纳米片]] × 3、龙门币 × 10万 |\n| 3 | 攻击 +74 / 防御 +45 | 100% | [[模组数据块]] × 4、[[数据增补仪]] × 20、[[烧结核凝晶]] × 4、龙门币 × 12万 |"
+    },
+    {
+      "category": "operators",
+      "slug": "operator-char-250-phatom",
+      "title": "傀影",
+      "subtitle": "Phantom · 特种 / 处决者",
+      "summary": "6 星近战位特种干员，分支为处决者。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://media.prts.wiki/thumb/3/32/%E7%AB%8B%E7%BB%98_%E5%82%80%E5%BD%B1_1.png/640px-%E7%AB%8B%E7%BB%98_%E5%82%80%E5%BD%B1_1.png",
+      "fields": [
+        {"key": "职业 / 分支", "value": "特种 / 处决者", "highlight": true},
+        {"key": "稀有度", "value": "6 星"},
+        {"key": "英文代号", "value": "Phantom"},
+        {"key": "干员编号", "value": "R109"},
+        {"key": "所属势力", "value": "维多利亚"},
+        {"key": "出身地", "value": "维多利亚"},
+        {"key": "种族", "value": "菲林"},
+        {"key": "位置 / 标签", "value": "近战位 · 快速复活 / 控场 / 输出"},
+        {"key": "部署费用", "value": "8→10", "highlight": true},
+        {"key": "再部署 / 阻挡数", "value": "18s / 1"},
+        {"key": "攻击间隔", "value": "0.93s"},
+        {"key": "获得方式", "value": "公开招募, 中坚寻访"}
+      ],
+      "tags": [
+        {"name": "特种", "group": "职业与类型"},
+        {"name": "近战位", "group": "位置与伤害"},
+        {"name": "维多利亚", "group": "阵营势力"}
+      ],
+      "source": {"title": "傀影", "revision": 451753},
+      "content": "## 基础属性\n\n| 属性 | 精英0 1级 | 精英0 满级 | 精英1 满级 | 精英2 满级 | 信赖加成上限 |\n| --- | --- | --- | --- | --- | --- |\n| 生命上限 | 769 | 1026 | 1283 | 1645 | — |\n| 攻击 | 215 | 317 | 435 | 558 | 90 |\n| 防御 | 144 | 207 | 270 | 322 | — |\n| 法术抗性 | 0 | 0 | 0 | 0 | — |\n\n## 技能技力与持续时间\n\n| 技能 | 等级 | 初始技力 | 技力消耗 | 持续时间（秒） |\n| --- | --- | --- | --- | --- |\n| 暗夜魅影 | 7 级 | 0 | 0 | — |\n| 暗夜魅影 | 专精三 | 0 | 0 | — |\n| 血色乐章 | 7 级 | 0 | 0 | — |\n| 血色乐章 | 专精三 | 0 | 0 | — |\n| 夜幕突袭 | 7 级 | 0 | 0 | — |\n| 夜幕突袭 | 专精三 | 0 | 0 | — |\n\n## 专属模组\n\n[[克里斯汀小姐的毛毡]]、[[“如影随形”]]、[[傀影特限证章]]"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-250-phatom-exe-x-克里斯汀小姐的毛毡",
+      "title": "克里斯汀小姐的毛毡",
+      "subtitle": "EXE-X · 傀影",
+      "summary": "傀影的处决者模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_002_phatom.png",
+      "fields": [
+        {"key": "模组编号", "value": "EXE-X", "highlight": true},
+        {"key": "适用干员", "value": "傀影", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "生命 +140 / 攻击 +73", "highlight": true}
+      ],
+      "tags": [
+        {"name": "特种", "group": "职业与类型"}
+      ],
+      "source": {"title": "傀影", "revision": 451753, "anchor": "克里斯汀小姐的毛毡"},
+      "content": "适用干员：[[傀影]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 生命 +100 / 攻击 +50 | 0% | [[模组数据块]] × 4、[[聚合剂]] × 2、龙门币 × 8万 |\n| 2 | 生命 +125 / 攻击 +62 | 50% | [[模组数据块]] × 4、[[数据增补条]] × 60、[[D32钢]] × 3、龙门币 × 10万 |\n| 3 | 生命 +140 / 攻击 +73 | 100% | [[模组数据块]] × 4、[[数据增补仪]] × 20、[[晶体电子单元]] × 4、龙门币 × 12万 |"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-250-phatom-exe-y-如影随形",
+      "title": "“如影随形”",
+      "subtitle": "EXE-Y · 傀影",
+      "summary": "傀影的处决者模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_003_phatom.png",
+      "fields": [
+        {"key": "模组编号", "value": "EXE-Y", "highlight": true},
+        {"key": "适用干员", "value": "傀影", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "攻击 +75 / 防御 +30", "highlight": true}
+      ],
+      "tags": [
+        {"name": "特种", "group": "职业与类型"}
+      ],
+      "source": {"title": "傀影", "revision": 451753, "anchor": "“如影随形”"},
+      "content": "适用干员：[[傀影]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 攻击 +40 / 防御 +24 | 0% | [[模组数据块]] × 4、[[D32钢]] × 2、龙门币 × 8万 |\n| 2 | 攻击 +60 / 防御 +28 | 50% | [[模组数据块]] × 4、[[数据增补条]] × 60、[[聚合剂]] × 3、龙门币 × 10万 |\n| 3 | 攻击 +75 / 防御 +30 | 100% | [[模组数据块]] × 4、[[数据增补仪]] × 20、[[双极纳米片]] × 4、龙门币 × 12万 |"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-250-phatom-isw-α-傀影特限证章",
+      "title": "傀影特限证章",
+      "subtitle": "ISW-α · 傀影",
+      "summary": "傀影的处决者模组，3个属性阶段。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_004_phatom.png",
+      "fields": [
+        {"key": "模组编号", "value": "ISW-α", "highlight": true},
+        {"key": "适用干员", "value": "傀影", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.60 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "攻击 +71 / 攻击速度 +7", "highlight": true}
+      ],
+      "tags": [
+        {"name": "特种", "group": "职业与类型"}
+      ],
+      "source": {"title": "傀影", "revision": 451753, "anchor": "傀影特限证章"},
+      "content": "适用干员：[[傀影]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 攻击 +37 / 攻击速度 +5 | 0% | [[模组数据块]] × 1 |\n| 2 | 攻击 +55 / 攻击速度 +6 | 50% | [[模组数据块]] × 1 |\n| 3 | 攻击 +71 / 攻击速度 +7 | 100% | [[模组数据块]] × 1 |"
+    },
+    {
+      "category": "operators",
+      "slug": "operator-char-237-gravel",
+      "title": "砾",
+      "subtitle": "Gravel · 特种 / 处决者",
+      "summary": "4 星近战位特种干员，分支为处决者。",
+      "rarity": "RARE",
+      "imageSource": "https://media.prts.wiki/thumb/3/38/%E7%AB%8B%E7%BB%98_%E7%A0%BE_1.png/640px-%E7%AB%8B%E7%BB%98_%E7%A0%BE_1.png",
+      "fields": [
+        {"key": "职业 / 分支", "value": "特种 / 处决者", "highlight": true},
+        {"key": "稀有度", "value": "4 星"},
+        {"key": "英文代号", "value": "Gravel"},
+        {"key": "干员编号", "value": "KZ04"},
+        {"key": "所属势力", "value": "卡西米尔"},
+        {"key": "出身地", "value": "卡西米尔"},
+        {"key": "种族", "value": "札拉克"},
+        {"key": "位置 / 标签", "value": "近战位 · 快速复活 / 防护"},
+        {"key": "部署费用", "value": "6→8", "highlight": true},
+        {"key": "再部署 / 阻挡数", "value": "18s / 1"},
+        {"key": "攻击间隔", "value": "0.93s"},
+        {"key": "获得方式", "value": "公开招募, 标准寻访, 中坚寻访"}
+      ],
+      "tags": [
+        {"name": "特种", "group": "职业与类型"},
+        {"name": "近战位", "group": "位置与伤害"},
+        {"name": "卡西米尔", "group": "阵营势力"}
+      ],
+      "source": {"title": "砾", "revision": 446514},
+      "content": "## 基础属性\n\n| 属性 | 精英0 1级 | 精英0 满级 | 精英1 满级 | 精英2 满级 | 信赖加成上限 |\n| --- | --- | --- | --- | --- | --- |\n| 生命上限 | 663 | 885 | 1107 | 1420 | 300 |\n| 攻击 | 176 | 256 | 352 | 452 | — |\n| 防御 | 151 | 216 | 281 | 335 | — |\n| 法术抗性 | 0 | 0 | 0 | 0 | — |\n\n## 技能技力与持续时间\n\n| 技能 | 等级 | 初始技力 | 技力消耗 | 持续时间（秒） |\n| --- | --- | --- | --- | --- |\n| 影袭 | 7 级 | 0 | 0 | — |\n| 影袭 | 专精三 | 0 | 0 | — |\n| 鼠群 | 7 级 | 0 | 0 | — |\n| 鼠群 | 专精三 | 0 | 0 | — |\n\n## 专属模组\n\n[[隐秘行动工具包]]"
+    },
+    {
+      "category": "modules",
+      "slug": "module-char-237-gravel-exe-x-隐秘行动工具包",
+      "title": "隐秘行动工具包",
+      "subtitle": "EXE-X · 砾",
+      "summary": "砾的处决者模组，3个属性阶段。",
+      "rarity": "RARE",
+      "imageSource": "https://torappu.prts.wiki/assets/uniequip_img/uniequip_002_gravel.png",
+      "fields": [
+        {"key": "模组编号", "value": "EXE-X", "highlight": true},
+        {"key": "适用干员", "value": "砾", "highlight": true},
+        {"key": "解锁要求", "value": "精英阶段 2 Lv.40 · 完成模组任务"},
+        {"key": "Stage 3 属性加成", "value": "生命 +135 / 防御 +60", "highlight": true}
+      ],
+      "tags": [
+        {"name": "特种", "group": "职业与类型"}
+      ],
+      "source": {"title": "砾", "revision": 446514, "anchor": "隐秘行动工具包"},
+      "content": "适用干员：[[砾]]。\n\n## 属性与材料\n\n| 阶段 | 属性加成 | 最低信赖 | 所需材料 |\n| --- | --- | --- | --- |\n| 1 | 生命 +100 / 防御 +40 | 0% | [[模组数据块]] × 1、[[酮凝集组]] × 4、龙门币 × 2万 |\n| 2 | 生命 +120 / 防御 +50 | 50% | [[模组数据块]] × 1、[[数据增补条]] × 15、凝胶 × 5、龙门币 × 2.5万 |\n| 3 | 生命 +135 / 防御 +60 | 100% | [[模组数据块]] × 1、[[数据增补仪]] × 5、[[研磨石]] × 6、龙门币 × 3万 |"
+    },
+    {
+      "category": "enemies",
+      "slug": "enemy-b2",
+      "title": "源石虫·α",
+      "subtitle": "B2 · 普通",
+      "summary": "感染生物，地面行动，攻击方式为近战。",
+      "rarity": "COMMON",
+      "imageSource": "https://media.prts.wiki/b/b6/%E5%A4%B4%E5%83%8F_%E6%95%8C%E4%BA%BA_%E6%BA%90%E7%9F%B3%E8%99%AB%C2%B7%CE%B1.png?v=ftsitdkfi5u4fiwgm0eb55faldfxysv",
+      "fields": [
+        {"key": "敌人编号 / 地位", "value": "B2 · 普通", "highlight": true},
+        {"key": "种类", "value": "感染生物"},
+        {"key": "攻击方式", "value": "近战", "highlight": true},
+        {"key": "行动方式", "value": "地面"},
+        {"key": "最大生命", "value": "1050", "highlight": true},
+        {"key": "攻击力", "value": "185", "highlight": true},
+        {"key": "防御力", "value": "0"},
+        {"key": "法术抗性", "value": "0"},
+        {"key": "攻击半径", "value": "—"},
+        {"key": "重量等级", "value": "0"},
+        {"key": "移动速度", "value": "1.0"},
+        {"key": "攻击间隔", "value": "1.7"},
+        {"key": "元素抗性", "value": "0"},
+        {"key": "损伤抵抗", "value": "0"},
+        {"key": "基础嘲讽等级", "value": "0"},
+        {"key": "目标价值", "value": "1"}
+      ],
+      "tags": [
+        {"name": "普通敌方", "group": "职业与类型"},
+        {"name": "地面", "group": "位置与伤害"}
+      ],
+      "source": {"title": "源石虫·α", "revision": 451858},
+      "content": "属性取自 PRTS 敌人档案的首个数据等级。具体作战属性见各关卡的敌方情报。"
+    },
+    {
+      "category": "enemies",
+      "slug": "enemy-b3",
+      "title": "源石虫·β",
+      "subtitle": "B3 · 普通",
+      "summary": "感染生物，地面行动，攻击方式为近战。",
+      "rarity": "COMMON",
+      "imageSource": "https://media.prts.wiki/9/91/%E5%A4%B4%E5%83%8F_%E6%95%8C%E4%BA%BA_%E6%BA%90%E7%9F%B3%E8%99%AB%C2%B7%CE%B2.png?v=i5fdj6as630bvzlrjo7hdfyyg2p203u",
+      "fields": [
+        {"key": "敌人编号 / 地位", "value": "B3 · 普通", "highlight": true},
+        {"key": "种类", "value": "感染生物"},
+        {"key": "攻击方式", "value": "近战", "highlight": true},
+        {"key": "行动方式", "value": "地面"},
+        {"key": "最大生命", "value": "1550", "highlight": true},
+        {"key": "攻击力", "value": "240", "highlight": true},
+        {"key": "防御力", "value": "0"},
+        {"key": "法术抗性", "value": "0"},
+        {"key": "攻击半径", "value": "—"},
+        {"key": "重量等级", "value": "0"},
+        {"key": "移动速度", "value": "1.0"},
+        {"key": "攻击间隔", "value": "1.7"},
+        {"key": "元素抗性", "value": "0"},
+        {"key": "损伤抵抗", "value": "0"},
+        {"key": "基础嘲讽等级", "value": "0"},
+        {"key": "目标价值", "value": "1"}
+      ],
+      "tags": [
+        {"name": "普通敌方", "group": "职业与类型"},
+        {"name": "地面", "group": "位置与伤害"}
+      ],
+      "source": {"title": "源石虫·β", "revision": 451857},
+      "content": "属性取自 PRTS 敌人档案的首个数据等级。具体作战属性见各关卡的敌方情报。"
+    },
+    {
+      "category": "enemies",
+      "slug": "enemy-b6",
+      "title": "高能源石虫",
+      "subtitle": "B6 · 普通",
+      "summary": "感染生物，地面行动，攻击方式为近战。",
+      "rarity": "COMMON",
+      "imageSource": "https://media.prts.wiki/6/68/%E5%A4%B4%E5%83%8F_%E6%95%8C%E4%BA%BA_%E9%AB%98%E8%83%BD%E6%BA%90%E7%9F%B3%E8%99%AB.png?v=po1pvgxbhlb5cm547ln2lcrmfm0ampl",
+      "fields": [
+        {"key": "敌人编号 / 地位", "value": "B6 · 普通", "highlight": true},
+        {"key": "种类", "value": "感染生物"},
+        {"key": "攻击方式", "value": "近战", "highlight": true},
+        {"key": "行动方式", "value": "地面"},
+        {"key": "最大生命", "value": "2460", "highlight": true},
+        {"key": "攻击力", "value": "260", "highlight": true},
+        {"key": "防御力", "value": "0"},
+        {"key": "法术抗性", "value": "0"},
+        {"key": "攻击半径", "value": "—"},
+        {"key": "重量等级", "value": "0"},
+        {"key": "移动速度", "value": "1.0"},
+        {"key": "攻击间隔", "value": "1.7"},
+        {"key": "元素抗性", "value": "0"},
+        {"key": "损伤抵抗", "value": "0"},
+        {"key": "基础嘲讽等级", "value": "0"},
+        {"key": "目标价值", "value": "1"}
+      ],
+      "tags": [
+        {"name": "普通敌方", "group": "职业与类型"},
+        {"name": "地面", "group": "位置与伤害"}
+      ],
+      "source": {"title": "高能源石虫", "revision": 435875},
+      "content": "属性取自 PRTS 敌人档案的首个数据等级。具体作战属性见各关卡的敌方情报。"
+    },
+    {
+      "category": "enemies",
+      "slug": "enemy-o1",
+      "title": "猎狗",
+      "subtitle": "O1 · 普通",
+      "summary": "感染生物，地面行动，攻击方式为近战。",
+      "rarity": "COMMON",
+      "imageSource": "https://media.prts.wiki/3/3f/%E5%A4%B4%E5%83%8F_%E6%95%8C%E4%BA%BA_%E7%8C%8E%E7%8B%97.png?v=3kydzsw7jxt1m2qgsqcx82pez8r7wc7",
+      "fields": [
+        {"key": "敌人编号 / 地位", "value": "O1 · 普通", "highlight": true},
+        {"key": "种类", "value": "感染生物"},
+        {"key": "攻击方式", "value": "近战", "highlight": true},
+        {"key": "行动方式", "value": "地面"},
+        {"key": "最大生命", "value": "820", "highlight": true},
+        {"key": "攻击力", "value": "190", "highlight": true},
+        {"key": "防御力", "value": "0"},
+        {"key": "法术抗性", "value": "20"},
+        {"key": "攻击半径", "value": "—"},
+        {"key": "重量等级", "value": "0"},
+        {"key": "移动速度", "value": "1.9"},
+        {"key": "攻击间隔", "value": "1.4"},
+        {"key": "元素抗性", "value": "0"},
+        {"key": "损伤抵抗", "value": "0"},
+        {"key": "基础嘲讽等级", "value": "0"},
+        {"key": "目标价值", "value": "1"}
+      ],
+      "tags": [
+        {"name": "普通敌方", "group": "职业与类型"},
+        {"name": "地面", "group": "位置与伤害"}
+      ],
+      "source": {"title": "猎狗", "revision": 451855},
+      "content": "属性取自 PRTS 敌人档案的首个数据等级。具体作战属性见各关卡的敌方情报。"
+    },
+    {
+      "category": "enemies",
+      "slug": "enemy-o2",
+      "title": "猎狗pro",
+      "subtitle": "O2 · 普通",
+      "summary": "感染生物，地面行动，攻击方式为近战。",
+      "rarity": "COMMON",
+      "imageSource": "https://media.prts.wiki/4/44/%E5%A4%B4%E5%83%8F_%E6%95%8C%E4%BA%BA_%E7%8C%8E%E7%8B%97pro.png?v=odz5655m22uv45w2rktwc3ahb6ostxm",
+      "fields": [
+        {"key": "敌人编号 / 地位", "value": "O2 · 普通", "highlight": true},
+        {"key": "种类", "value": "感染生物"},
+        {"key": "攻击方式", "value": "近战", "highlight": true},
+        {"key": "行动方式", "value": "地面"},
+        {"key": "最大生命", "value": "1700", "highlight": true},
+        {"key": "攻击力", "value": "260", "highlight": true},
+        {"key": "防御力", "value": "0"},
+        {"key": "法术抗性", "value": "20"},
+        {"key": "攻击半径", "value": "—"},
+        {"key": "重量等级", "value": "0"},
+        {"key": "移动速度", "value": "1.9"},
+        {"key": "攻击间隔", "value": "1.4"},
+        {"key": "元素抗性", "value": "0"},
+        {"key": "损伤抵抗", "value": "0"},
+        {"key": "基础嘲讽等级", "value": "0"},
+        {"key": "目标价值", "value": "1"}
+      ],
+      "tags": [
+        {"name": "普通敌方", "group": "职业与类型"},
+        {"name": "地面", "group": "位置与伤害"}
+      ],
+      "source": {"title": "猎狗pro", "revision": 436174},
+      "content": "属性取自 PRTS 敌人档案的首个数据等级。具体作战属性见各关卡的敌方情报。"
+    },
+    {
+      "category": "enemies",
+      "slug": "enemy-1",
+      "title": "士兵",
+      "subtitle": "1 · 普通",
+      "summary": "地面行动，攻击方式为近战。",
+      "rarity": "COMMON",
+      "imageSource": "https://media.prts.wiki/3/34/%E5%A4%B4%E5%83%8F_%E6%95%8C%E4%BA%BA_%E5%A3%AB%E5%85%B5.png?v=5y8czev1zafap5bt0q29304tfkgt1i4",
+      "fields": [
+        {"key": "敌人编号 / 地位", "value": "1 · 普通", "highlight": true},
+        {"key": "攻击方式", "value": "近战", "highlight": true},
+        {"key": "行动方式", "value": "地面"},
+        {"key": "最大生命", "value": "1650", "highlight": true},
+        {"key": "攻击力", "value": "200", "highlight": true},
+        {"key": "防御力", "value": "100"},
+        {"key": "法术抗性", "value": "0"},
+        {"key": "攻击半径", "value": "—"},
+        {"key": "重量等级", "value": "1"},
+        {"key": "移动速度", "value": "1.1"},
+        {"key": "攻击间隔", "value": "2.0"},
+        {"key": "元素抗性", "value": "0"},
+        {"key": "损伤抵抗", "value": "0"},
+        {"key": "基础嘲讽等级", "value": "0"},
+        {"key": "目标价值", "value": "1"}
+      ],
+      "tags": [
+        {"name": "普通敌方", "group": "职业与类型"},
+        {"name": "地面", "group": "位置与伤害"}
+      ],
+      "source": {"title": "士兵", "revision": 451852},
+      "content": "属性取自 PRTS 敌人档案的首个数据等级。具体作战属性见各关卡的敌方情报。"
+    },
+    {
+      "category": "enemies",
+      "slug": "enemy-a1",
+      "title": "弩手",
+      "subtitle": "A1 · 普通",
+      "summary": "地面行动，攻击方式为远程。",
+      "rarity": "COMMON",
+      "imageSource": "https://media.prts.wiki/5/55/%E5%A4%B4%E5%83%8F_%E6%95%8C%E4%BA%BA_%E5%BC%A9%E6%89%8B.png?v=2zl2qj8fpgjenrfwtiqm4kpe20bjd83",
+      "fields": [
+        {"key": "敌人编号 / 地位", "value": "A1 · 普通", "highlight": true},
+        {"key": "攻击方式", "value": "远程", "highlight": true},
+        {"key": "行动方式", "value": "地面"},
+        {"key": "最大生命", "value": "1400", "highlight": true},
+        {"key": "攻击力", "value": "240", "highlight": true},
+        {"key": "防御力", "value": "100"},
+        {"key": "法术抗性", "value": "0"},
+        {"key": "攻击半径", "value": "1.9"},
+        {"key": "重量等级", "value": "1"},
+        {"key": "移动速度", "value": "0.9"},
+        {"key": "攻击间隔", "value": "2.4"},
+        {"key": "元素抗性", "value": "0"},
+        {"key": "损伤抵抗", "value": "0"},
+        {"key": "基础嘲讽等级", "value": "0"},
+        {"key": "目标价值", "value": "1"}
+      ],
+      "tags": [
+        {"name": "普通敌方", "group": "职业与类型"},
+        {"name": "地面", "group": "位置与伤害"}
+      ],
+      "source": {"title": "弩手", "revision": 436278},
+      "content": "属性取自 PRTS 敌人档案的首个数据等级。具体作战属性见各关卡的敌方情报。"
+    },
+    {
+      "category": "enemies",
+      "slug": "enemy-a3",
+      "title": "术师",
+      "subtitle": "A3 · 普通",
+      "summary": "地面行动，攻击方式为远程。",
+      "rarity": "COMMON",
+      "imageSource": "https://media.prts.wiki/0/02/%E5%A4%B4%E5%83%8F_%E6%95%8C%E4%BA%BA_%E6%9C%AF%E5%B8%88.png?v=dq59w30v5d3gl75n07qsuj25hizdbw0",
+      "fields": [
+        {"key": "敌人编号 / 地位", "value": "A3 · 普通", "highlight": true},
+        {"key": "攻击方式", "value": "远程", "highlight": true},
+        {"key": "行动方式", "value": "地面"},
+        {"key": "最大生命", "value": "1600", "highlight": true},
+        {"key": "攻击力", "value": "200", "highlight": true},
+        {"key": "防御力", "value": "50"},
+        {"key": "法术抗性", "value": "50"},
+        {"key": "攻击半径", "value": "1.8"},
+        {"key": "重量等级", "value": "1"},
+        {"key": "移动速度", "value": "0.8"},
+        {"key": "攻击间隔", "value": "4.0"},
+        {"key": "元素抗性", "value": "0"},
+        {"key": "损伤抵抗", "value": "0"},
+        {"key": "基础嘲讽等级", "value": "0"},
+        {"key": "目标价值", "value": "1"}
+      ],
+      "tags": [
+        {"name": "普通敌方", "group": "职业与类型"},
+        {"name": "地面", "group": "位置与伤害"}
+      ],
+      "source": {"title": "术师", "revision": 444092},
+      "content": "属性取自 PRTS 敌人档案的首个数据等级。具体作战属性见各关卡的敌方情报。"
+    },
+    {
+      "category": "enemies",
+      "slug": "enemy-8",
+      "title": "重装防御者",
+      "subtitle": "8 · 精英",
+      "summary": "地面行动，攻击方式为近战。",
+      "rarity": "EPIC",
+      "imageSource": "https://media.prts.wiki/f/f0/%E5%A4%B4%E5%83%8F_%E6%95%8C%E4%BA%BA_%E9%87%8D%E8%A3%85%E9%98%B2%E5%BE%A1%E8%80%85.png?v=qlxiliaajx47uno9puzgogibjltqoqn",
+      "fields": [
+        {"key": "敌人编号 / 地位", "value": "8 · 精英", "highlight": true},
+        {"key": "攻击方式", "value": "近战", "highlight": true},
+        {"key": "行动方式", "value": "地面"},
+        {"key": "最大生命", "value": "6000", "highlight": true},
+        {"key": "攻击力", "value": "600", "highlight": true},
+        {"key": "防御力", "value": "800"},
+        {"key": "法术抗性", "value": "0"},
+        {"key": "攻击半径", "value": "—"},
+        {"key": "重量等级", "value": "3"},
+        {"key": "移动速度", "value": "0.75"},
+        {"key": "攻击间隔", "value": "2.6"},
+        {"key": "元素抗性", "value": "0"},
+        {"key": "损伤抵抗", "value": "0"},
+        {"key": "基础嘲讽等级", "value": "0"},
+        {"key": "目标价值", "value": "1"}
+      ],
+      "tags": [
+        {"name": "精英敌方", "group": "职业与类型"},
+        {"name": "地面", "group": "位置与伤害"}
+      ],
+      "source": {"title": "重装防御者", "revision": 451850},
+      "content": "属性取自 PRTS 敌人档案的首个数据等级。具体作战属性见各关卡的敌方情报。"
+    },
+    {
+      "category": "enemies",
+      "slug": "enemy-27",
+      "title": "伐木机",
+      "subtitle": "27 · 精英",
+      "summary": "地面行动，攻击方式为近战。",
+      "rarity": "EPIC",
+      "imageSource": "https://media.prts.wiki/c/c8/%E5%A4%B4%E5%83%8F_%E6%95%8C%E4%BA%BA_%E4%BC%90%E6%9C%A8%E6%9C%BA.png?v=m5fojajmyuzcllhn71ir28ni4hw4sso",
+      "fields": [
+        {"key": "敌人编号 / 地位", "value": "27 · 精英", "highlight": true},
+        {"key": "攻击方式", "value": "近战", "highlight": true},
+        {"key": "行动方式", "value": "地面"},
+        {"key": "最大生命", "value": "8000", "highlight": true},
+        {"key": "攻击力", "value": "750", "highlight": true},
+        {"key": "防御力", "value": "80"},
+        {"key": "法术抗性", "value": "30"},
+        {"key": "攻击半径", "value": "—"},
+        {"key": "重量等级", "value": "3"},
+        {"key": "移动速度", "value": "0.75"},
+        {"key": "攻击间隔", "value": "3.3"},
+        {"key": "元素抗性", "value": "0"},
+        {"key": "损伤抵抗", "value": "0"},
+        {"key": "基础嘲讽等级", "value": "0"},
+        {"key": "目标价值", "value": "1"}
+      ],
+      "tags": [
+        {"name": "精英敌方", "group": "职业与类型"},
+        {"name": "地面", "group": "位置与伤害"}
+      ],
+      "source": {"title": "伐木机", "revision": 435759},
+      "content": "属性取自 PRTS 敌人档案的首个数据等级。具体作战属性见各关卡的敌方情报。"
+    },
+    {
+      "category": "enemies",
+      "slug": "enemy-13",
+      "title": "幽灵",
+      "subtitle": "13 · 普通",
+      "summary": "地面行动，攻击方式为不攻击。",
+      "rarity": "COMMON",
+      "imageSource": "https://media.prts.wiki/d/de/%E5%A4%B4%E5%83%8F_%E6%95%8C%E4%BA%BA_%E5%B9%BD%E7%81%B5.png?v=djz1qteba3oi69kuyecpnbb5cyepa4a",
+      "fields": [
+        {"key": "敌人编号 / 地位", "value": "13 · 普通", "highlight": true},
+        {"key": "攻击方式", "value": "不攻击", "highlight": true},
+        {"key": "行动方式", "value": "地面"},
+        {"key": "最大生命", "value": "2300", "highlight": true},
+        {"key": "攻击力", "value": "100", "highlight": true},
+        {"key": "防御力", "value": "120"},
+        {"key": "法术抗性", "value": "35"},
+        {"key": "攻击半径", "value": "—"},
+        {"key": "重量等级", "value": "1"},
+        {"key": "移动速度", "value": "1.2"},
+        {"key": "攻击间隔", "value": "1.0"},
+        {"key": "元素抗性", "value": "0"},
+        {"key": "损伤抵抗", "value": "0"},
+        {"key": "基础嘲讽等级", "value": "0"},
+        {"key": "目标价值", "value": "1"}
+      ],
+      "tags": [
+        {"name": "普通敌方", "group": "职业与类型"},
+        {"name": "地面", "group": "位置与伤害"}
+      ],
+      "source": {"title": "幽灵", "revision": 436985},
+      "content": "属性取自 PRTS 敌人档案的首个数据等级。具体作战属性见各关卡的敌方情报。"
+    },
+    {
+      "category": "enemies",
+      "slug": "enemy-16",
+      "title": "幽灵组长",
+      "subtitle": "16 · 普通",
+      "summary": "地面行动，攻击方式为不攻击。",
+      "rarity": "COMMON",
+      "imageSource": "https://media.prts.wiki/5/5f/%E5%A4%B4%E5%83%8F_%E6%95%8C%E4%BA%BA_%E5%B9%BD%E7%81%B5%E7%BB%84%E9%95%BF.png?v=d88s8sgn6w7fbwldtyydfkeb49pogw6",
+      "fields": [
+        {"key": "敌人编号 / 地位", "value": "16 · 普通", "highlight": true},
+        {"key": "攻击方式", "value": "不攻击", "highlight": true},
+        {"key": "行动方式", "value": "地面"},
+        {"key": "最大生命", "value": "3800", "highlight": true},
+        {"key": "攻击力", "value": "100", "highlight": true},
+        {"key": "防御力", "value": "350"},
+        {"key": "法术抗性", "value": "35"},
+        {"key": "攻击半径", "value": "—"},
+        {"key": "重量等级", "value": "1"},
+        {"key": "移动速度", "value": "1.2"},
+        {"key": "攻击间隔", "value": "1.0"},
+        {"key": "元素抗性", "value": "0"},
+        {"key": "损伤抵抗", "value": "0"},
+        {"key": "基础嘲讽等级", "value": "0"},
+        {"key": "目标价值", "value": "1"}
+      ],
+      "tags": [
+        {"name": "普通敌方", "group": "职业与类型"},
+        {"name": "地面", "group": "位置与伤害"}
+      ],
+      "source": {"title": "幽灵组长", "revision": 436986},
+      "content": "属性取自 PRTS 敌人档案的首个数据等级。具体作战属性见各关卡的敌方情报。"
+    },
+    {
+      "category": "enemies",
+      "slug": "enemy-s5",
+      "title": "萨卡兹术师",
+      "subtitle": "S5 · 精英",
+      "summary": "萨卡兹，地面行动，攻击方式为远程。",
+      "rarity": "EPIC",
+      "imageSource": "https://media.prts.wiki/7/77/%E5%A4%B4%E5%83%8F_%E6%95%8C%E4%BA%BA_%E8%90%A8%E5%8D%A1%E5%85%B9%E6%9C%AF%E5%B8%88.png?v=1i3hmgi6yq54v9waa8d7xr073l512z5",
+      "fields": [
+        {"key": "敌人编号 / 地位", "value": "S5 · 精英", "highlight": true},
+        {"key": "种类", "value": "萨卡兹"},
+        {"key": "攻击方式", "value": "远程", "highlight": true},
+        {"key": "行动方式", "value": "地面"},
+        {"key": "最大生命", "value": "12000", "highlight": true},
+        {"key": "攻击力", "value": "500", "highlight": true},
+        {"key": "防御力", "value": "200"},
+        {"key": "法术抗性", "value": "50"},
+        {"key": "攻击半径", "value": "2.5"},
+        {"key": "重量等级", "value": "2"},
+        {"key": "移动速度", "value": "0.8"},
+        {"key": "攻击间隔", "value": "4.0"},
+        {"key": "元素抗性", "value": "0"},
+        {"key": "损伤抵抗", "value": "0"},
+        {"key": "基础嘲讽等级", "value": "0"},
+        {"key": "目标价值", "value": "1"}
+      ],
+      "tags": [
+        {"name": "精英敌方", "group": "职业与类型"},
+        {"name": "地面", "group": "位置与伤害"}
+      ],
+      "source": {"title": "萨卡兹术师", "revision": 451851},
+      "content": "属性取自 PRTS 敌人档案的首个数据等级。具体作战属性见各关卡的敌方情报。"
+    },
+    {
+      "category": "enemies",
+      "slug": "enemy-s1",
+      "title": "萨卡兹大剑手",
+      "subtitle": "S1 · 精英",
+      "summary": "萨卡兹，地面行动，攻击方式为近战。",
+      "rarity": "EPIC",
+      "imageSource": "https://media.prts.wiki/8/86/%E5%A4%B4%E5%83%8F_%E6%95%8C%E4%BA%BA_%E8%90%A8%E5%8D%A1%E5%85%B9%E5%A4%A7%E5%89%91%E6%89%8B.png?v=drx7w0u9ips0y9jk76yyxad2pu3b98h",
+      "fields": [
+        {"key": "敌人编号 / 地位", "value": "S1 · 精英", "highlight": true},
+        {"key": "种类", "value": "萨卡兹"},
+        {"key": "攻击方式", "value": "近战", "highlight": true},
+        {"key": "行动方式", "value": "地面"},
+        {"key": "最大生命", "value": "7500", "highlight": true},
+        {"key": "攻击力", "value": "600", "highlight": true},
+        {"key": "防御力", "value": "230"},
+        {"key": "法术抗性", "value": "50"},
+        {"key": "攻击半径", "value": "—"},
+        {"key": "重量等级", "value": "2"},
+        {"key": "移动速度", "value": "0.85"},
+        {"key": "攻击间隔", "value": "2.0"},
+        {"key": "元素抗性", "value": "0"},
+        {"key": "损伤抵抗", "value": "0"},
+        {"key": "基础嘲讽等级", "value": "0"},
+        {"key": "目标价值", "value": "1"}
+      ],
+      "tags": [
+        {"name": "精英敌方", "group": "职业与类型"},
+        {"name": "地面", "group": "位置与伤害"}
+      ],
+      "source": {"title": "萨卡兹大剑手", "revision": 436398},
+      "content": "属性取自 PRTS 敌人档案的首个数据等级。具体作战属性见各关卡的敌方情报。"
+    },
+    {
+      "category": "enemies",
+      "slug": "enemy-s3",
+      "title": "萨卡兹狙击手",
+      "subtitle": "S3 · 精英",
+      "summary": "萨卡兹，地面行动，攻击方式为远程。",
+      "rarity": "EPIC",
+      "imageSource": "https://media.prts.wiki/5/5a/%E5%A4%B4%E5%83%8F_%E6%95%8C%E4%BA%BA_%E8%90%A8%E5%8D%A1%E5%85%B9%E7%8B%99%E5%87%BB%E6%89%8B.png?v=9sff910i30z325aujbimsoa74h1dobp",
+      "fields": [
+        {"key": "敌人编号 / 地位", "value": "S3 · 精英", "highlight": true},
+        {"key": "种类", "value": "萨卡兹"},
+        {"key": "攻击方式", "value": "远程", "highlight": true},
+        {"key": "行动方式", "value": "地面"},
+        {"key": "最大生命", "value": "6000", "highlight": true},
+        {"key": "攻击力", "value": "450", "highlight": true},
+        {"key": "防御力", "value": "200"},
+        {"key": "法术抗性", "value": "50"},
+        {"key": "攻击半径", "value": "2.2"},
+        {"key": "重量等级", "value": "2"},
+        {"key": "移动速度", "value": "0.8"},
+        {"key": "攻击间隔", "value": "3.0"},
+        {"key": "元素抗性", "value": "0"},
+        {"key": "损伤抵抗", "value": "0"},
+        {"key": "基础嘲讽等级", "value": "0"},
+        {"key": "目标价值", "value": "1"}
+      ],
+      "tags": [
+        {"name": "精英敌方", "group": "职业与类型"},
+        {"name": "地面", "group": "位置与伤害"}
+      ],
+      "source": {"title": "萨卡兹狙击手", "revision": 436412},
+      "content": "属性取自 PRTS 敌人档案的首个数据等级。具体作战属性见各关卡的敌方情报。"
+    },
+    {
+      "category": "enemies",
+      "slug": "enemy-ss",
+      "title": "碎骨",
+      "subtitle": "SS · 领袖",
+      "summary": "地面行动，攻击方式为近战 / 远程。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://media.prts.wiki/5/59/%E5%A4%B4%E5%83%8F_%E6%95%8C%E4%BA%BA_%E7%A2%8E%E9%AA%A8.png?v=s95cfilgat3iny0biz0bwsbsnk0jso1",
+      "fields": [
+        {"key": "敌人编号 / 地位", "value": "SS · 领袖", "highlight": true},
+        {"key": "攻击方式", "value": "近战 远程", "highlight": true},
+        {"key": "行动方式", "value": "地面"},
+        {"key": "最大生命", "value": "10500", "highlight": true},
+        {"key": "攻击力", "value": "1000", "highlight": true},
+        {"key": "防御力", "value": "150"},
+        {"key": "法术抗性", "value": "30"},
+        {"key": "攻击半径", "value": "2.6"},
+        {"key": "重量等级", "value": "5"},
+        {"key": "移动速度", "value": "0.6"},
+        {"key": "攻击间隔", "value": "3.0"},
+        {"key": "元素抗性", "value": "0"},
+        {"key": "损伤抵抗", "value": "0"},
+        {"key": "基础嘲讽等级", "value": "0"},
+        {"key": "目标价值", "value": "2"},
+        {"key": "异常抗性", "value": "沉默"}
+      ],
+      "tags": [
+        {"name": "领袖敌方", "group": "职业与类型"},
+        {"name": "地面", "group": "位置与伤害"}
+      ],
+      "source": {"title": "碎骨", "revision": 436626},
+      "content": "属性取自 PRTS 敌人档案的首个数据等级。具体作战属性见各关卡的敌方情报。"
+    },
+    {
+      "category": "enemies",
+      "slug": "enemy-fn",
+      "title": "霜星",
+      "subtitle": "FN · 领袖",
+      "summary": "地面行动，攻击方式为远程。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://media.prts.wiki/0/07/%E5%A4%B4%E5%83%8F_%E6%95%8C%E4%BA%BA_%E9%9C%9C%E6%98%9F.png?v=ln1xqxhdu20j6huni93r39jf836yfqx",
+      "fields": [
+        {"key": "敌人编号 / 地位", "value": "FN · 领袖", "highlight": true},
+        {"key": "攻击方式", "value": "远程", "highlight": true},
+        {"key": "行动方式", "value": "地面"},
+        {"key": "最大生命", "value": "25000", "highlight": true},
+        {"key": "攻击力", "value": "420", "highlight": true},
+        {"key": "防御力", "value": "250"},
+        {"key": "法术抗性", "value": "50"},
+        {"key": "攻击半径", "value": "2.0"},
+        {"key": "重量等级", "value": "5"},
+        {"key": "移动速度", "value": "0.5"},
+        {"key": "攻击间隔", "value": "3.7"},
+        {"key": "元素抗性", "value": "0"},
+        {"key": "损伤抵抗", "value": "0"},
+        {"key": "基础嘲讽等级", "value": "0"},
+        {"key": "目标价值", "value": "2"},
+        {"key": "异常抗性", "value": "沉默 · 晕眩 · 冻结 · 浮空"}
+      ],
+      "tags": [
+        {"name": "领袖敌方", "group": "职业与类型"},
+        {"name": "地面", "group": "位置与伤害"}
+      ],
+      "source": {"title": "霜星", "revision": 436593},
+      "content": "属性取自 PRTS 敌人档案的首个数据等级。具体作战属性见各关卡的敌方情报。"
+    },
+    {
+      "category": "enemies",
+      "slug": "enemy-fa",
+      "title": "浮士德",
+      "subtitle": "FA · 领袖",
+      "summary": "地面行动，攻击方式为远程。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://media.prts.wiki/7/7c/%E5%A4%B4%E5%83%8F_%E6%95%8C%E4%BA%BA_%E6%B5%AE%E5%A3%AB%E5%BE%B7.png?v=fw8qw3wcp6co07zz3pvihw4cghz7x7t",
+      "fields": [
+        {"key": "敌人编号 / 地位", "value": "FA · 领袖", "highlight": true},
+        {"key": "攻击方式", "value": "远程", "highlight": true},
+        {"key": "行动方式", "value": "地面"},
+        {"key": "最大生命", "value": "37000", "highlight": true},
+        {"key": "攻击力", "value": "1000", "highlight": true},
+        {"key": "防御力", "value": "350"},
+        {"key": "法术抗性", "value": "35"},
+        {"key": "攻击半径", "value": "20.0"},
+        {"key": "重量等级", "value": "5"},
+        {"key": "移动速度", "value": "0.5"},
+        {"key": "攻击间隔", "value": "5.0"},
+        {"key": "元素抗性", "value": "0"},
+        {"key": "损伤抵抗", "value": "0"},
+        {"key": "基础嘲讽等级", "value": "0"},
+        {"key": "目标价值", "value": "2"},
+        {"key": "异常抗性", "value": "沉默 · 晕眩 · 冻结"}
+      ],
+      "tags": [
+        {"name": "领袖敌方", "group": "职业与类型"},
+        {"name": "地面", "group": "位置与伤害"}
+      ],
+      "source": {"title": "浮士德", "revision": 435844},
+      "content": "属性取自 PRTS 敌人档案的首个数据等级。具体作战属性见各关卡的敌方情报。"
+    },
+    {
+      "category": "enemies",
+      "slug": "enemy-mp",
+      "title": "梅菲斯特",
+      "subtitle": "MP · 领袖",
+      "summary": "地面行动，攻击方式为不攻击。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://media.prts.wiki/2/2e/%E5%A4%B4%E5%83%8F_%E6%95%8C%E4%BA%BA_%E6%A2%85%E8%8F%B2%E6%96%AF%E7%89%B9.png?v=hqcb3gzkz0omh1j8cbxzro8p09cmzog",
+      "fields": [
+        {"key": "敌人编号 / 地位", "value": "MP · 领袖", "highlight": true},
+        {"key": "攻击方式", "value": "不攻击", "highlight": true},
+        {"key": "行动方式", "value": "地面"},
+        {"key": "最大生命", "value": "28000", "highlight": true},
+        {"key": "攻击力", "value": "500", "highlight": true},
+        {"key": "防御力", "value": "200"},
+        {"key": "法术抗性", "value": "60"},
+        {"key": "攻击半径", "value": "20.0"},
+        {"key": "重量等级", "value": "3"},
+        {"key": "移动速度", "value": "0.5"},
+        {"key": "攻击间隔", "value": "6.0"},
+        {"key": "元素抗性", "value": "0"},
+        {"key": "损伤抵抗", "value": "0"},
+        {"key": "基础嘲讽等级", "value": "0"},
+        {"key": "目标价值", "value": "1"}
+      ],
+      "tags": [
+        {"name": "领袖敌方", "group": "职业与类型"},
+        {"name": "地面", "group": "位置与伤害"}
+      ],
+      "source": {"title": "梅菲斯特", "revision": 436220},
+      "content": "属性取自 PRTS 敌人档案的首个数据等级。具体作战属性见各关卡的敌方情报。"
+    },
+    {
+      "category": "enemies",
+      "slug": "enemy-cs",
+      "title": "弑君者(敌方)",
+      "subtitle": "CS · 领袖",
+      "summary": "地面行动，攻击方式为近战。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://media.prts.wiki/c/c4/%E5%A4%B4%E5%83%8F_%E6%95%8C%E4%BA%BA_%E5%BC%91%E5%90%9B%E8%80%85.png?v=kf0ew90r6si25b7b09rumkuxfgbsqb5",
+      "fields": [
+        {"key": "敌人编号 / 地位", "value": "CS · 领袖", "highlight": true},
+        {"key": "攻击方式", "value": "近战", "highlight": true},
+        {"key": "行动方式", "value": "地面"},
+        {"key": "最大生命", "value": "6000", "highlight": true},
+        {"key": "攻击力", "value": "400", "highlight": true},
+        {"key": "防御力", "value": "120"},
+        {"key": "法术抗性", "value": "50"},
+        {"key": "攻击半径", "value": "—"},
+        {"key": "重量等级", "value": "1"},
+        {"key": "移动速度", "value": "1.4"},
+        {"key": "攻击间隔", "value": "2.8"},
+        {"key": "元素抗性", "value": "0"},
+        {"key": "损伤抵抗", "value": "0"},
+        {"key": "基础嘲讽等级", "value": "0"},
+        {"key": "目标价值", "value": "2"}
+      ],
+      "tags": [
+        {"name": "领袖敌方", "group": "职业与类型"},
+        {"name": "地面", "group": "位置与伤害"}
+      ],
+      "source": {"title": "弑君者", "revision": 436560},
+      "content": "属性取自 PRTS 敌人档案的首个数据等级。具体作战属性见各关卡的敌方情报。"
+    },
+    {
+      "category": "stages",
+      "slug": "stage-1-8",
+      "title": "1-8 意志",
+      "subtitle": "主题曲关卡 · 黑暗时代·下",
+      "summary": "黑暗时代·下关卡，消耗 9 理智，推荐等级 LV.15。",
+      "rarity": "MECHANIC",
+      "imageSource": "https://torappu.prts.wiki/assets/map_preview/main_01-08.png",
+      "fields": [
+        {"key": "作战编号", "value": "1-8", "highlight": true},
+        {"key": "行动名称", "value": "意志"},
+        {"key": "所属主题", "value": "主题曲关卡 · 黑暗时代·下"},
+        {"key": "推荐等级", "value": "LV.15"},
+        {"key": "理智消耗", "value": "9", "highlight": true},
+        {"key": "部署上限 / 目标点耐久", "value": "8 / 8"},
+        {"key": "初始费用 / 上限", "value": "10 / 99"},
+        {"key": "待处理目标数量", "value": "46"},
+        {"key": "解锁条件", "value": "2星通关1-7 暴君"}
+      ],
+      "tags": [
+        {"name": "主题曲关卡", "group": "职业与类型"}
+      ],
+      "source": {"title": "1-8 意志", "revision": 454768},
+      "content": "## 作战掉落\n\n- 首次掉落：龙骨、至纯源石\n- 常规掉落：[[聚酸酯]]\n\n## 敌方情报\n\n| 敌人 | 数量 | 地位 | 数据等级 | 生命值 |\n| --- | --- | --- | --- | --- |\n| [[源石虫]] | 6 | 普通 | 0 | 550 |\n| [[源石虫·α]] | 13 | 普通 | 0 | 1050 |\n| [[猎狗pro]] | 5 | 普通 | 0 | 1700 |\n| [[士兵]] | 8 | 普通 | 0 | 1650 |\n| [[术师]] | 2 | 普通 | 0 | 1600 |\n| 妖怪 | 8 | 普通 | 0 | 800 |\n| 机动盾兵 | 3 | 普通 | 0 | 2050 |\n| [[弑君者(敌方)]] | 1 | 领袖 | 0 | 6000 |"
+    },
+    {
+      "category": "stages",
+      "slug": "stage-1-12",
+      "title": "1-12 代价",
+      "subtitle": "主题曲关卡 · 黑暗时代·下",
+      "summary": "黑暗时代·下关卡，消耗 9 理智，推荐等级 LV.20。",
+      "rarity": "MECHANIC",
+      "imageSource": "https://torappu.prts.wiki/assets/map_preview/main_01-12.png",
+      "fields": [
+        {"key": "作战编号", "value": "1-12", "highlight": true},
+        {"key": "行动名称", "value": "代价"},
+        {"key": "所属主题", "value": "主题曲关卡 · 黑暗时代·下"},
+        {"key": "推荐等级", "value": "LV.20"},
+        {"key": "理智消耗", "value": "9", "highlight": true},
+        {"key": "部署上限 / 目标点耐久", "value": "10 / 5"},
+        {"key": "初始费用 / 上限", "value": "10 / 99"},
+        {"key": "待处理目标数量", "value": "30"},
+        {"key": "解锁条件", "value": "2星通关1-11 遗忘"}
+      ],
+      "tags": [
+        {"name": "主题曲关卡", "group": "职业与类型"}
+      ],
+      "source": {"title": "1-12 代价", "revision": 454762},
+      "content": "## 作战掉落\n\n- 首次掉落：至纯源石\n- 常规掉落：[[装置]]\n\n## 敌方情报\n\n| 敌人 | 数量 | 地位 | 数据等级 | 生命值 |\n| --- | --- | --- | --- | --- |\n| [[猎狗pro]] | 15 | 普通 | 0 | 1700 |\n| 双持剑士 | 8 | 普通 | 0 | 2000 |\n| 燃烧瓶投掷者 | 3 | 普通 | 0 | 2000 |\n| 机动盾兵 | 2 | 普通 | 0 | 2050 |\n| 拾荒者 | 1 | 普通 | 0 | 5000 |\n| W | 1 | 领袖 | 0 | 10000 |"
+    },
+    {
+      "category": "stages",
+      "slug": "stage-2-1",
+      "title": "2-1 龙门之行",
+      "subtitle": "主题曲关卡 · 异卵同生",
+      "summary": "异卵同生关卡，消耗 9 理智，推荐等级 LV.20。",
+      "rarity": "MECHANIC",
+      "imageSource": "https://torappu.prts.wiki/assets/map_preview/main_02-01.png",
+      "fields": [
+        {"key": "作战编号", "value": "2-1", "highlight": true},
+        {"key": "行动名称", "value": "龙门之行"},
+        {"key": "所属主题", "value": "主题曲关卡 · 异卵同生"},
+        {"key": "推荐等级", "value": "LV.20"},
+        {"key": "理智消耗", "value": "9", "highlight": true},
+        {"key": "部署上限 / 目标点耐久", "value": "8 / 8"},
+        {"key": "初始费用 / 上限", "value": "10 / 99"},
+        {"key": "待处理目标数量", "value": "50"},
+        {"key": "解锁条件", "value": "2星通关TR-11 战术阻滞"}
+      ],
+      "tags": [
+        {"name": "主题曲关卡", "group": "职业与类型"}
+      ],
+      "source": {"title": "2-1 龙门之行", "revision": 454837},
+      "content": "## 作战掉落\n\n- 首次掉落：至纯源石\n- 常规掉落：[[异铁]]\n\n## 敌方情报\n\n| 敌人 | 数量 | 地位 | 数据等级 | 生命值 |\n| --- | --- | --- | --- | --- |\n| [[源石虫·α]] | 7 | 普通 | 0 | 1050 |\n| [[猎狗]] | 12 | 普通 | 0 | 820 |\n| [[士兵]] | 6 | 普通 | 0 | 1650 |\n| [[重装防御者]] | 2 | 精英 | 0 | 6000 |\n| 暴徒 | 12 | 普通 | 0 | 1700 |\n| 鸡尾酒投掷者 | 8 | 普通 | 0 | 1550 |\n| 机动盾兵 | 3 | 普通 | 0 | 2050 |"
+    },
+    {
+      "category": "stages",
+      "slug": "stage-2-3",
+      "title": "2-3 无罪推定",
+      "subtitle": "主题曲关卡 · 异卵同生",
+      "summary": "异卵同生关卡，消耗 12 理智，推荐等级 LV.30。",
+      "rarity": "MECHANIC",
+      "imageSource": "https://torappu.prts.wiki/assets/map_preview/main_02-03.png",
+      "fields": [
+        {"key": "作战编号", "value": "2-3", "highlight": true},
+        {"key": "行动名称", "value": "无罪推定"},
+        {"key": "所属主题", "value": "主题曲关卡 · 异卵同生"},
+        {"key": "推荐等级", "value": "LV.30"},
+        {"key": "理智消耗", "value": "12", "highlight": true},
+        {"key": "部署上限 / 目标点耐久", "value": "8 / 5"},
+        {"key": "初始费用 / 上限", "value": "10 / 99"},
+        {"key": "待处理目标数量", "value": "52"},
+        {"key": "解锁条件", "value": "2星通关S2-4 封锁-2"}
+      ],
+      "tags": [
+        {"name": "主题曲关卡", "group": "职业与类型"}
+      ],
+      "source": {"title": "2-3 无罪推定", "revision": 454841},
+      "content": "## 作战掉落\n\n- 首次掉落：至纯源石\n- 常规掉落：[[破损装置]]\n\n## 敌方情报\n\n| 敌人 | 数量 | 地位 | 数据等级 | 生命值 |\n| --- | --- | --- | --- | --- |\n| [[猎狗pro]] | 13 | 普通 | 0 | 1700 |\n| [[士兵]] | 10 | 普通 | 0 | 1650 |\n| [[弩手]] | 8 | 普通 | 0 | 1400 |\n| [[重装防御者]] | 5 | 精英 | 0 | 6000 |\n| 暴乱分子 | 13 | 普通 | 0 | 2650 |\n| [[伐木机]] | 3 | 精英 | 0 | 8000 |"
+    },
+    {
+      "category": "stages",
+      "slug": "stage-2-5",
+      "title": "2-5 高空坠物",
+      "subtitle": "主题曲关卡 · 异卵同生",
+      "summary": "异卵同生关卡，消耗 12 理智，推荐等级 LV.35。",
+      "rarity": "MECHANIC",
+      "imageSource": "https://torappu.prts.wiki/assets/map_preview/main_02-05.png",
+      "fields": [
+        {"key": "作战编号", "value": "2-5", "highlight": true},
+        {"key": "行动名称", "value": "高空坠物"},
+        {"key": "所属主题", "value": "主题曲关卡 · 异卵同生"},
+        {"key": "推荐等级", "value": "LV.35"},
+        {"key": "理智消耗", "value": "12", "highlight": true},
+        {"key": "部署上限 / 目标点耐久", "value": "8 / 3"},
+        {"key": "初始费用 / 上限", "value": "10 / 99"},
+        {"key": "待处理目标数量", "value": "40"},
+        {"key": "解锁条件", "value": "2星通关TR-13 先发制人"}
+      ],
+      "tags": [
+        {"name": "主题曲关卡", "group": "职业与类型"}
+      ],
+      "source": {"title": "2-5 高空坠物", "revision": 454842},
+      "content": "## 作战掉落\n\n- 首次掉落：至纯源石\n- 常规掉落：[[糖组]]\n\n## 敌方情报\n\n| 敌人 | 数量 | 地位 | 数据等级 | 生命值 |\n| --- | --- | --- | --- | --- |\n| [[猎狗pro]] | 8 | 普通 | 0 | 1700 |\n| [[士兵]] | 7 | 普通 | 0 | 1650 |\n| [[弩手]] | 5 | 普通 | 0 | 1400 |\n| 高阶术师 | 4 | 精英 | 0 | 7000 |\n| 双持剑士 | 10 | 普通 | 0 | 2000 |\n| 双持剑士组长 | 4 | 普通 | 0 | 3000 |\n| [[伐木机]] | 2 | 精英 | 0 | 8000 |"
+    },
+    {
+      "category": "stages",
+      "slug": "stage-2-10",
+      "title": "2-10 病入膏肓",
+      "subtitle": "主题曲关卡 · 异卵同生",
+      "summary": "异卵同生关卡，消耗 15 理智，推荐等级 精英1 LV.1。",
+      "rarity": "MECHANIC",
+      "imageSource": "https://torappu.prts.wiki/assets/map_preview/main_02-10.png",
+      "fields": [
+        {"key": "作战编号", "value": "2-10", "highlight": true},
+        {"key": "行动名称", "value": "病入膏肓"},
+        {"key": "所属主题", "value": "主题曲关卡 · 异卵同生"},
+        {"key": "推荐等级", "value": "精英1 LV.1"},
+        {"key": "理智消耗", "value": "15", "highlight": true},
+        {"key": "部署上限 / 目标点耐久", "value": "10 / 3"},
+        {"key": "初始费用 / 上限", "value": "10 / 99"},
+        {"key": "待处理目标数量", "value": "36"},
+        {"key": "解锁条件", "value": "2星通关S2-12 窒息-3"}
+      ],
+      "tags": [
+        {"name": "主题曲关卡", "group": "职业与类型"}
+      ],
+      "source": {"title": "2-10 病入膏肓", "revision": 454839},
+      "content": "## 作战掉落\n\n- 首次掉落：至纯源石\n- 常规掉落：[[RMA70-12]]\n\n## 敌方情报\n\n| 敌人 | 数量 | 地位 | 数据等级 | 生命值 |\n| --- | --- | --- | --- | --- |\n| [[士兵]] | 2 | 普通 | 0 | 1650 |\n| [[术师]] | 2 | 普通 | 0 | 1600 |\n| 高阶术师 | 4 | 精英 | 0 | 7000 |\n| 轻甲卫兵 | 4 | 普通 | 0 | 2500 |\n| [[重装防御者]] | 3 | 精英 | 0 | 6000 |\n| 御4 | 3 | 普通 | 0 | 4000 |\n| 暴徒 | 4 | 普通 | 0 | 1700 |\n| 暴乱分子 | 6 | 普通 | 0 | 2650 |\n| 鸡尾酒投掷者 | 2 | 普通 | 0 | 1550 |\n| 拾荒者 | 3 | 普通 | 0 | 5000 |\n| [[伐木机]] | 2 | 精英 | 0 | 8000 |\n| [[碎骨]] | 1 | 领袖 | 0 | 10500 |"
+    },
+    {
+      "category": "stages",
+      "slug": "stage-3-1",
+      "title": "3-1 会合",
+      "subtitle": "主题曲关卡 · 二次呼吸",
+      "summary": "二次呼吸关卡，消耗 15 理智，推荐等级 LV.40。",
+      "rarity": "MECHANIC",
+      "imageSource": "https://torappu.prts.wiki/assets/map_preview/main_03-01.png",
+      "fields": [
+        {"key": "作战编号", "value": "3-1", "highlight": true},
+        {"key": "行动名称", "value": "会合"},
+        {"key": "所属主题", "value": "主题曲关卡 · 二次呼吸"},
+        {"key": "推荐等级", "value": "LV.40"},
+        {"key": "理智消耗", "value": "15", "highlight": true},
+        {"key": "部署上限 / 目标点耐久", "value": "8 / 3"},
+        {"key": "初始费用 / 上限", "value": "10 / 99"},
+        {"key": "待处理目标数量", "value": "83"},
+        {"key": "解锁条件", "value": "2星通关2-10 病入膏肓"}
+      ],
+      "tags": [
+        {"name": "主题曲关卡", "group": "职业与类型"}
+      ],
+      "source": {"title": "3-1 会合", "revision": 454847},
+      "content": "## 作战掉落\n\n- 首次掉落：至纯源石\n- 常规掉落：[[酮凝集组]]\n\n## 敌方情报\n\n| 敌人 | 数量 | 地位 | 数据等级 | 生命值 |\n| --- | --- | --- | --- | --- |\n| [[源石虫·α]] | 9 | 普通 | 0 | 1050 |\n| [[源石虫·β]] | 12 | 普通 | 0 | 1550 |\n| [[猎狗pro]] | 9 | 普通 | 0 | 1700 |\n| 狂暴的猎狗pro | 9 | 普通 | 0 | 3000 |\n| [[弩手]] | 2 | 普通 | 0 | 1400 |\n| 弩手组长 | 10 | 普通 | 0 | 1900 |\n| [[术师]] | 9 | 普通 | 0 | 1600 |\n| 潜伏者 | 13 | 普通 | 0 | 2200 |\n| 妖怪MKII | 8 | 普通 | 0 | 1550 |\n| [[伐木机]] | 2 | 精英 | 0 | 8000 |"
+    },
+    {
+      "category": "stages",
+      "slug": "stage-3-2",
+      "title": "3-2 记忆",
+      "subtitle": "主题曲关卡 · 二次呼吸",
+      "summary": "二次呼吸关卡，消耗 15 理智，推荐等级 精英1 LV.1。",
+      "rarity": "MECHANIC",
+      "imageSource": "https://torappu.prts.wiki/assets/map_preview/main_03-02.png",
+      "fields": [
+        {"key": "作战编号", "value": "3-2", "highlight": true},
+        {"key": "行动名称", "value": "记忆"},
+        {"key": "所属主题", "value": "主题曲关卡 · 二次呼吸"},
+        {"key": "推荐等级", "value": "精英1 LV.1"},
+        {"key": "理智消耗", "value": "15", "highlight": true},
+        {"key": "部署上限 / 目标点耐久", "value": "8 / 3"},
+        {"key": "初始费用 / 上限", "value": "10 / 99"},
+        {"key": "待处理目标数量", "value": "67"},
+        {"key": "解锁条件", "value": "2星通关3-1 会合"}
+      ],
+      "tags": [
+        {"name": "主题曲关卡", "group": "职业与类型"}
+      ],
+      "source": {"title": "3-2 记忆", "revision": 454848},
+      "content": "## 作战掉落\n\n- 首次掉落：至纯源石\n- 常规掉落：[[轻锰矿]]\n\n## 敌方情报\n\n| 敌人 | 数量 | 地位 | 数据等级 | 生命值 |\n| --- | --- | --- | --- | --- |\n| [[源石虫·α]] | 6 | 普通 | 0 | 1050 |\n| [[源石虫·β]] | 12 | 普通 | 0 | 1550 |\n| [[猎狗pro]] | 5 | 普通 | 0 | 1700 |\n| 弩手组长 | 11 | 普通 | 0 | 1900 |\n| 潜伏者 | 20 | 普通 | 0 | 2200 |\n| 暴乱分子 | 8 | 普通 | 0 | 2650 |\n| 机动盾兵 | 3 | 普通 | 0 | 2050 |\n| 拾荒者 | 2 | 普通 | 0 | 5000 |"
+    },
+    {
+      "category": "stages",
+      "slug": "stage-3-4",
+      "title": "3-4 龟裂",
+      "subtitle": "主题曲关卡 · 二次呼吸",
+      "summary": "二次呼吸关卡，消耗 15 理智，推荐等级 精英1 LV.20。",
+      "rarity": "MECHANIC",
+      "imageSource": "https://torappu.prts.wiki/assets/map_preview/main_03-04.png",
+      "fields": [
+        {"key": "作战编号", "value": "3-4", "highlight": true},
+        {"key": "行动名称", "value": "龟裂"},
+        {"key": "所属主题", "value": "主题曲关卡 · 二次呼吸"},
+        {"key": "推荐等级", "value": "精英1 LV.20"},
+        {"key": "理智消耗", "value": "15", "highlight": true},
+        {"key": "部署上限 / 目标点耐久", "value": "10 / 3"},
+        {"key": "初始费用 / 上限", "value": "10 / 99"},
+        {"key": "待处理目标数量", "value": "75"},
+        {"key": "解锁条件", "value": "2星通关TR-15 战略转移"}
+      ],
+      "tags": [
+        {"name": "主题曲关卡", "group": "职业与类型"}
+      ],
+      "source": {"title": "3-4 龟裂", "revision": 454850},
+      "content": "## 作战掉落\n\n- 首次掉落：龙骨、至纯源石\n- 常规掉落：[[全新装置]]\n\n## 敌方情报\n\n| 敌人 | 数量 | 地位 | 数据等级 | 生命值 |\n| --- | --- | --- | --- | --- |\n| [[源石虫·α]] | 5 | 普通 | 0 | 1050 |\n| [[源石虫·β]] | 8 | 普通 | 0 | 1550 |\n| 双持剑士 | 12 | 普通 | 0 | 2000 |\n| 妖怪MKII | 22 | 普通 | 0 | 1550 |\n| 隐形弩手 | 15 | 普通 | 0 | 1800 |\n| 萨卡兹百夫长 | 1 | 领袖 | 0 | 15000 |\n| [[伐木机]] | 4 | 精英 | 0 | 8000 |\n| 屠夫 | 8 | 精英 | 0 | 9000 |"
+    },
+    {
+      "category": "stages",
+      "slug": "stage-3-8",
+      "title": "3-8 黄昏",
+      "subtitle": "主题曲关卡 · 二次呼吸",
+      "summary": "二次呼吸关卡，消耗 18 理智，推荐等级 精英1 LV.35。",
+      "rarity": "MECHANIC",
+      "imageSource": "https://torappu.prts.wiki/assets/map_preview/main_03-08.png",
+      "fields": [
+        {"key": "作战编号", "value": "3-8", "highlight": true},
+        {"key": "行动名称", "value": "黄昏"},
+        {"key": "所属主题", "value": "主题曲关卡 · 二次呼吸"},
+        {"key": "推荐等级", "value": "精英1 LV.35"},
+        {"key": "理智消耗", "value": "18", "highlight": true},
+        {"key": "部署上限 / 目标点耐久", "value": "9 / 3"},
+        {"key": "初始费用 / 上限", "value": "10 / 99"},
+        {"key": "待处理目标数量", "value": "63"},
+        {"key": "解锁条件", "value": "2星通关3-7 轰鸣"}
+      ],
+      "tags": [
+        {"name": "主题曲关卡", "group": "职业与类型"}
+      ],
+      "source": {"title": "3-8 黄昏", "revision": 454854},
+      "content": "## 作战掉落\n\n- 首次掉落：至纯源石\n- 常规掉落：[[聚酸酯组]]\n\n## 敌方情报\n\n| 敌人 | 数量 | 地位 | 数据等级 | 生命值 |\n| --- | --- | --- | --- | --- |\n| [[猎狗pro]] | 4 | 普通 | 0 | 1700 |\n| 狂暴的猎狗pro | 16 | 普通 | 0 | 3000 |\n| 双持剑士组长 | 5 | 普通 | 0 | 3000 |\n| 潜伏者 | 15 | 普通 | 0 | 2200 |\n| 妖怪 | 16 | 普通 | 1 | 1870 |\n| 拳刃武士 | 2 | 普通 | 0 | 4000 |\n| 伐木老手 | 4 | 精英 | 0 | 12000 |\n| [[碎骨]] | 1 | 领袖 | 1 | 30000 |"
+    },
+    {
+      "category": "stages",
+      "slug": "stage-4-4",
+      "title": "4-4 不要恐慌",
+      "subtitle": "主题曲关卡 · 急性衰竭",
+      "summary": "急性衰竭关卡，消耗 18 理智，推荐等级 精英1 LV.40。",
+      "rarity": "MECHANIC",
+      "imageSource": "https://torappu.prts.wiki/assets/map_preview/main_04-04.png",
+      "fields": [
+        {"key": "作战编号", "value": "4-4", "highlight": true},
+        {"key": "行动名称", "value": "不要恐慌"},
+        {"key": "所属主题", "value": "主题曲关卡 · 急性衰竭"},
+        {"key": "推荐等级", "value": "精英1 LV.40"},
+        {"key": "理智消耗", "value": "18", "highlight": true},
+        {"key": "部署上限 / 目标点耐久", "value": "9 / 3"},
+        {"key": "初始费用 / 上限", "value": "10 / 99"},
+        {"key": "待处理目标数量", "value": "63"},
+        {"key": "解锁条件", "value": "2星通关4-3 人工制冷"}
+      ],
+      "tags": [
+        {"name": "主题曲关卡", "group": "职业与类型"}
+      ],
+      "source": {"title": "4-4 不要恐慌", "revision": 453250},
+      "content": "## 作战掉落\n\n- 首次掉落：至纯源石\n- 常规掉落：[[扭转醇]]\n\n## 敌方情报\n\n| 敌人 | 数量 | 地位 | 数据等级 | 生命值 |\n| --- | --- | --- | --- | --- |\n| [[士兵]] | 43 | 普通 | 0 | 2200 |\n| [[萨卡兹大剑手]] | 13 | 精英 | 0 | 7500 |\n| [[萨卡兹狙击手]] | 4 | 精英 | 0 | 6000 |\n| 伐木老手 | 2 | 精英 | 0 | 12000 |\n| [[弑君者(敌方)]] | 1 | 领袖 | 2 | 23000 |"
+    },
+    {
+      "category": "stages",
+      "slug": "stage-4-7",
+      "title": "4-7 各取所需",
+      "subtitle": "主题曲关卡 · 急性衰竭",
+      "summary": "急性衰竭关卡，消耗 18 理智，推荐等级 精英1 LV.50。",
+      "rarity": "MECHANIC",
+      "imageSource": "https://torappu.prts.wiki/assets/map_preview/main_04-07.png",
+      "fields": [
+        {"key": "作战编号", "value": "4-7", "highlight": true},
+        {"key": "行动名称", "value": "各取所需"},
+        {"key": "所属主题", "value": "主题曲关卡 · 急性衰竭"},
+        {"key": "推荐等级", "value": "精英1 LV.50"},
+        {"key": "理智消耗", "value": "18", "highlight": true},
+        {"key": "部署上限 / 目标点耐久", "value": "8 / 3"},
+        {"key": "初始费用 / 上限", "value": "10 / 99"},
+        {"key": "待处理目标数量", "value": "59"},
+        {"key": "解锁条件", "value": "2星通关4-6 少见多怪"}
+      ],
+      "tags": [
+        {"name": "主题曲关卡", "group": "职业与类型"}
+      ],
+      "source": {"title": "4-7 各取所需", "revision": 454861},
+      "content": "## 作战掉落\n\n- 首次掉落：龙骨、至纯源石\n- 常规掉落：[[轻锰矿]]\n\n## 敌方情报\n\n| 敌人 | 数量 | 地位 | 数据等级 | 生命值 |\n| --- | --- | --- | --- | --- |\n| [[高能源石虫]] | 24 | 普通 | 0 | 2460 |\n| [[士兵]] | 16 | 普通 | 1 | 2750 |\n| 术师组长 | 8 | 普通 | 1 | 2300 |\n| 妖怪MKII | 6 | 普通 | 1 | 2500 |\n| [[萨卡兹大剑手]] | 2 | 精英 | 0 | 7500 |\n| [[萨卡兹狙击手]] | 2 | 精英 | 0 | 6000 |\n| 屠夫 | 1 | 精英 | 0 | 9000 |"
+    },
+    {
+      "category": "stages",
+      "slug": "stage-4-10",
+      "title": "4-10 灯火将熄",
+      "subtitle": "主题曲关卡 · 急性衰竭",
+      "summary": "急性衰竭关卡，消耗 21 理智，推荐等级 精英1 LV.70。",
+      "rarity": "MECHANIC",
+      "imageSource": "https://torappu.prts.wiki/assets/map_preview/main_04-10.png",
+      "fields": [
+        {"key": "作战编号", "value": "4-10", "highlight": true},
+        {"key": "行动名称", "value": "灯火将熄"},
+        {"key": "所属主题", "value": "主题曲关卡 · 急性衰竭"},
+        {"key": "推荐等级", "value": "精英1 LV.70"},
+        {"key": "理智消耗", "value": "21", "highlight": true},
+        {"key": "部署上限 / 目标点耐久", "value": "10 / 3"},
+        {"key": "初始费用 / 上限", "value": "10 / 99"},
+        {"key": "待处理目标数量", "value": "43"},
+        {"key": "解锁条件", "value": "2星通关4-9 彻入骨髓"}
+      ],
+      "tags": [
+        {"name": "主题曲关卡", "group": "职业与类型"}
+      ],
+      "source": {"title": "4-10 灯火将熄", "revision": 456114},
+      "content": "## 作战掉落\n\n- 首次掉落：至纯源石\n- 常规掉落：[[全新装置]]\n\n## 敌方情报\n\n| 敌人 | 数量 | 地位 | 数据等级 | 生命值 |\n| --- | --- | --- | --- | --- |\n| [[士兵]] | 19 | 普通 | 1 | 2750 |\n| 术师组长 | 5 | 普通 | 0 | 2400 |\n| 重装防御组长 | 1 | 精英 | 0 | 10000 |\n| 机动盾兵 | 4 | 普通 | 0 | 2050 |\n| 拳刃武士 | 9 | 普通 | 0 | 4000 |\n| 屠夫 | 4 | 精英 | 0 | 9000 |\n| [[霜星]] | 1 | 领袖 | 0 | 25000 |"
+    },
+    {
+      "category": "stages",
+      "slug": "stage-5-10",
+      "title": "5-10 长夜终尽",
+      "subtitle": "主题曲关卡 · 靶向药物",
+      "summary": "靶向药物关卡，消耗 21 理智，推荐等级 精英2 LV.20。",
+      "rarity": "MECHANIC",
+      "imageSource": "https://torappu.prts.wiki/assets/map_preview/main_05-10.png",
+      "fields": [
+        {"key": "作战编号", "value": "5-10", "highlight": true},
+        {"key": "行动名称", "value": "长夜终尽"},
+        {"key": "所属主题", "value": "主题曲关卡 · 靶向药物"},
+        {"key": "推荐等级", "value": "精英2 LV.20"},
+        {"key": "理智消耗", "value": "21", "highlight": true},
+        {"key": "部署上限 / 目标点耐久", "value": "9 / 3"},
+        {"key": "初始费用 / 上限", "value": "0 / 99"},
+        {"key": "待处理目标数量", "value": "73"},
+        {"key": "解锁条件", "value": "2星通关5-9 孽生恶物"}
+      ],
+      "tags": [
+        {"name": "主题曲关卡", "group": "职业与类型"}
+      ],
+      "source": {"title": "5-10 长夜终尽", "revision": 454865},
+      "content": "## 作战掉落\n\n- 首次掉落：至纯源石\n- 常规掉落：[[全新装置]]、[[固源岩]]\n\n## 敌方情报\n\n| 敌人 | 数量 | 地位 | 数据等级 | 生命值 |\n| --- | --- | --- | --- | --- |\n| 特战术师 | 2 | 普通 | 0 | 4000 |\n| 宿主士兵 | 44 | 普通 | 0 | 2500 |\n| 宿主拾荒者 | 22 | 普通 | 0 | 6000 |\n| [[粉碎攻坚手]] | 3 | 精英 | 0 | 10000 |\n| [[梅菲斯特]] | 1 | 领袖 | 0 | 28000 |\n| [[浮士德]] | 1 | 领袖 | 0 | 37000 |"
+    },
+    {
+      "category": "stages",
+      "slug": "stage-6-16",
+      "title": "6-16 黑兔子，白兔子",
+      "subtitle": "主题曲关卡 · 局部坏死",
+      "summary": "局部坏死关卡，消耗 21 理智，推荐等级 精英2 LV.25。",
+      "rarity": "MECHANIC",
+      "imageSource": "https://torappu.prts.wiki/assets/map_preview/main_06-14.png",
+      "fields": [
+        {"key": "作战编号", "value": "6-16", "highlight": true},
+        {"key": "行动名称", "value": "黑兔子，白兔子"},
+        {"key": "所属主题", "value": "主题曲关卡 · 局部坏死"},
+        {"key": "推荐等级", "value": "精英2 LV.25"},
+        {"key": "理智消耗", "value": "21", "highlight": true},
+        {"key": "部署上限 / 目标点耐久", "value": "9 / 3"},
+        {"key": "初始费用 / 上限", "value": "10 / 99"},
+        {"key": "待处理目标数量", "value": "50"},
+        {"key": "解锁条件", "value": "2星通关S6-4 霜冻-2"}
+      ],
+      "tags": [
+        {"name": "主题曲关卡", "group": "职业与类型"}
+      ],
+      "source": {"title": "6-16 黑兔子，白兔子", "revision": 454880},
+      "content": "## 作战掉落\n\n- 首次掉落：至纯源石\n- 常规掉落：[[全新装置]]、酮凝集\n\n## 敌方情报\n\n| 敌人 | 数量 | 地位 | 数据等级 | 生命值 |\n| --- | --- | --- | --- | --- |\n| 重装防御组长 | 5 | 精英 | 0 | 10000 |\n| 雪怪小队 | 7 | 普通 | 0 | 3400 |\n| 霜锐 | 13 | 普通 | 0 | 4650 |\n| 雪怪狙击手 | 10 | 普通 | 0 | 2500 |\n| 冰爆源石虫 | 5 | 普通 | 0 | 3250 |\n| 雪怪术师组长 | 3 | 普通 | 0 | 8000 |\n| 雪怪小队凿冰人 | 6 | 精英 | 0 | 16000 |\n| 霜星，“冬痕” | 1 | 领袖 | 0 | 30000 |"
+    },
+    {
+      "category": "stages",
+      "slug": "stage-ce-5",
+      "title": "CE-5 机密情报押运",
+      "subtitle": "物资筹备 · 货物运送",
+      "summary": "货物运送关卡，消耗 30 理智，推荐等级 精英1 LV.50。",
+      "rarity": "MECHANIC",
+      "imageSource": "https://torappu.prts.wiki/assets/map_preview/wk_melee_5.png",
+      "fields": [
+        {"key": "作战编号", "value": "CE-5", "highlight": true},
+        {"key": "行动名称", "value": "机密情报押运"},
+        {"key": "所属主题", "value": "物资筹备 · 货物运送"},
+        {"key": "推荐等级", "value": "精英1 LV.50"},
+        {"key": "理智消耗", "value": "30", "highlight": true},
+        {"key": "部署上限 / 目标点耐久", "value": "8 / 3"},
+        {"key": "初始费用 / 上限", "value": "50 / 99"},
+        {"key": "待处理目标数量", "value": "42"},
+        {"key": "解锁条件", "value": "2星通关CE-4 国际重犯押运"}
+      ],
+      "tags": [
+        {"name": "物资筹备", "group": "职业与类型"}
+      ],
+      "source": {"title": "CE-5 机密情报押运", "revision": 455356},
+      "content": "## 作战掉落\n\n- 首次掉落：至纯源石\n- 常规掉落：龙门币\n\n## 敌方情报\n\n| 敌人 | 数量 | 地位 | 数据等级 | 生命值 |\n| --- | --- | --- | --- | --- |\n| [[源石虫·β]] | 14 | 普通 | 0 | 1550 |\n| 轻甲卫兵组长 | 9 | 普通 | 0 | 3700 |\n| 重装防御组长 | 3 | 精英 | 0 | 10000 |\n| 流浪者 | 3 | 普通 | 0 | 7500 |\n| 法术近卫 | 4 | 普通 | 0 | 4000 |\n| 法术近卫组长 | 3 | 普通 | 0 | 6500 |\n| 伐木老手 | 3 | 精英 | 0 | 12000 |\n| 屠宰老手 | 3 | 精英 | 0 | 14000 |"
+    },
+    {
+      "category": "stages",
+      "slug": "stage-ls-5",
+      "title": "LS-5 歼灭战演习",
+      "subtitle": "物资筹备 · 战术演习",
+      "summary": "战术演习关卡，消耗 30 理智，推荐等级 精英1 LV.50。",
+      "rarity": "MECHANIC",
+      "imageSource": "https://torappu.prts.wiki/assets/map_preview/wk_kc_5.png",
+      "fields": [
+        {"key": "作战编号", "value": "LS-5", "highlight": true},
+        {"key": "行动名称", "value": "歼灭战演习"},
+        {"key": "所属主题", "value": "物资筹备 · 战术演习"},
+        {"key": "推荐等级", "value": "精英1 LV.50"},
+        {"key": "理智消耗", "value": "30", "highlight": true},
+        {"key": "部署上限 / 目标点耐久", "value": "8 / 3"},
+        {"key": "初始费用 / 上限", "value": "25 / 99"},
+        {"key": "待处理目标数量", "value": "80"},
+        {"key": "解锁条件", "value": "2星通关LS-4 特种战演习"}
+      ],
+      "tags": [
+        {"name": "物资筹备", "group": "职业与类型"}
+      ],
+      "source": {"title": "LS-5 歼灭战演习", "revision": 455361},
+      "content": "## 作战掉落\n\n- 首次掉落：至纯源石\n- 常规掉落：高级作战记录、中级作战记录、初级作战记录\n\n## 敌方情报\n\n| 敌人 | 数量 | 地位 | 数据等级 | 生命值 |\n| --- | --- | --- | --- | --- |\n| [[源石虫·β]] | 26 | 普通 | 0 | 1550 |\n| [[猎狗pro]] | 6 | 普通 | 0 | 1700 |\n| 狂暴的猎狗pro | 22 | 普通 | 0 | 3000 |\n| [[重装防御者]] | 5 | 精英 | 0 | 6000 |\n| 妖怪MKII | 13 | 普通 | 1 | 2500 |\n| 流浪者 | 6 | 普通 | 0 | 7500 |\n| 武装人员 | 2 | 精英 | 0 | 12000 |"
+    },
+    {
+      "category": "stages",
+      "slug": "stage-ca-5",
+      "title": "CA-5 战略要道净空",
+      "subtitle": "物资筹备 · 空中威胁",
+      "summary": "空中威胁关卡，消耗 30 理智，推荐等级 精英1 LV.60。",
+      "rarity": "MECHANIC",
+      "imageSource": "https://torappu.prts.wiki/assets/map_preview/wk_fly_5.png",
+      "fields": [
+        {"key": "作战编号", "value": "CA-5", "highlight": true},
+        {"key": "行动名称", "value": "战略要道净空"},
+        {"key": "所属主题", "value": "物资筹备 · 空中威胁"},
+        {"key": "推荐等级", "value": "精英1 LV.60"},
+        {"key": "理智消耗", "value": "30", "highlight": true},
+        {"key": "部署上限 / 目标点耐久", "value": "8 / 3"},
+        {"key": "初始费用 / 上限", "value": "40 / 99"},
+        {"key": "待处理目标数量", "value": "61"},
+        {"key": "解锁条件", "value": "2星通关CA-4 任务区域净空"}
+      ],
+      "tags": [
+        {"name": "物资筹备", "group": "职业与类型"}
+      ],
+      "source": {"title": "CA-5 战略要道净空", "revision": 455351},
+      "content": "## 作战掉落\n\n- 首次掉落：至纯源石\n- 常规掉落：技巧概要·卷3、技巧概要·卷2、技巧概要·卷1\n\n## 敌方情报\n\n| 敌人 | 数量 | 地位 | 数据等级 | 生命值 |\n| --- | --- | --- | --- | --- |\n| 高阶术师组长 | 1 | 精英 | 0 | 12000 |\n| 空降组长 | 10 | 普通 | 0 | 2300 |\n| 妖怪 | 31 | 普通 | 1 | 2900 |\n| 妖怪MKII | 13 | 普通 | 1 | 3500 |\n| 威龙 | 2 | 精英 | 0 | 20000 |\n| 御4 | 4 | 普通 | 1 | 8000 |"
+    },
+    {
+      "category": "stages",
+      "slug": "stage-sk-5",
+      "title": "SK-5 要塞清剿",
+      "subtitle": "物资筹备 · 资源保障",
+      "summary": "资源保障关卡，消耗 30 理智，推荐等级 精英2 LV.1。",
+      "rarity": "MECHANIC",
+      "imageSource": "https://torappu.prts.wiki/assets/map_preview/wk_armor_5.png",
+      "fields": [
+        {"key": "作战编号", "value": "SK-5", "highlight": true},
+        {"key": "行动名称", "value": "要塞清剿"},
+        {"key": "所属主题", "value": "物资筹备 · 资源保障"},
+        {"key": "推荐等级", "value": "精英2 LV.1"},
+        {"key": "理智消耗", "value": "30", "highlight": true},
+        {"key": "部署上限 / 目标点耐久", "value": "8 / 3"},
+        {"key": "初始费用 / 上限", "value": "20 / 99"},
+        {"key": "待处理目标数量", "value": "49"},
+        {"key": "解锁条件", "value": "2星通关SK-4 据地清剿"}
+      ],
+      "tags": [
+        {"name": "物资筹备", "group": "职业与类型"}
+      ],
+      "source": {"title": "SK-5 要塞清剿", "revision": 455372},
+      "content": "## 作战掉落\n\n- 首次掉落：至纯源石\n- 常规掉落：碳素组、碳素、家具零件\n\n## 敌方情报\n\n| 敌人 | 数量 | 地位 | 数据等级 | 生命值 |\n| --- | --- | --- | --- | --- |\n| 轻甲卫兵组长 | 18 | 普通 | 0 | 3700 |\n| 重装防御组长 | 6 | 精英 | 0 | 10000 |\n| 磐蟹 | 4 | 普通 | 1 | 6000 |\n| 法术近卫组长 | 11 | 普通 | 0 | 6500 |\n| 拳刃武士组长 | 6 | 普通 | 0 | 6500 |\n| 武装人员 | 4 | 精英 | 0 | 12000 |"
+    },
+    {
+      "category": "stages",
+      "slug": "stage-ap-5",
+      "title": "AP-5 精炼工厂保全",
+      "subtitle": "物资筹备 · 粉碎防御",
+      "summary": "粉碎防御关卡，消耗 30 理智，推荐等级 精英2 LV.20。",
+      "rarity": "MECHANIC",
+      "imageSource": "https://torappu.prts.wiki/assets/map_preview/wk_toxic_5.png",
+      "fields": [
+        {"key": "作战编号", "value": "AP-5", "highlight": true},
+        {"key": "行动名称", "value": "精炼工厂保全"},
+        {"key": "所属主题", "value": "物资筹备 · 粉碎防御"},
+        {"key": "推荐等级", "value": "精英2 LV.20"},
+        {"key": "理智消耗", "value": "30", "highlight": true},
+        {"key": "部署上限 / 目标点耐久", "value": "8 / 3"},
+        {"key": "初始费用 / 上限", "value": "30 / 99"},
+        {"key": "待处理目标数量", "value": "43"},
+        {"key": "解锁条件", "value": "2星通关AP-4 矿材仓库保全"}
+      ],
+      "tags": [
+        {"name": "物资筹备", "group": "职业与类型"}
+      ],
+      "source": {"title": "AP-5 精炼工厂保全", "revision": 455349},
+      "content": "## 作战掉落\n\n- 首次掉落：至纯源石\n- 常规掉落：采购凭证\n\n## 敌方情报\n\n| 敌人 | 数量 | 地位 | 数据等级 | 生命值 |\n| --- | --- | --- | --- | --- |\n| 高阶术师组长 | 1 | 精英 | 0 | 13500 |\n| 炮击组长 | 4 | 普通 | 0 | 3800 |\n| 双持剑士组长 | 25 | 普通 | 0 | 3000 |\n| [[萨卡兹大剑手]] | 7 | 精英 | 0 | 7500 |\n| [[萨卡兹狙击手]] | 6 | 精英 | 0 | 6000 |"
+    },
+    {
+      "category": "items",
+      "slug": "item-30115",
+      "title": "聚合剂",
+      "subtitle": "材料 · T5",
+      "summary": "T5 材料，可在加工站合成。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_PP.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T5", "highlight": true},
+        {"key": "道具编号", "value": "30115"},
+        {"key": "获取途径", "value": "加工站"},
+        {"key": "加工站配方", "value": "提纯源岩 × 1、异铁块 × 1、酮阵列 × 1", "highlight": true},
+        {"key": "合成龙门币 / 心情", "value": "400 龙门币 / 8 心情"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T5 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "聚合剂", "revision": 395705},
+      "content": "## 加工站配方\n\n[[提纯源岩]] × 1、[[异铁块]] × 1、[[酮阵列]] × 1 → 聚合剂 × 1。\n\n需要3级加工站。"
+    },
+    {
+      "category": "items",
+      "slug": "item-30125",
+      "title": "双极纳米片",
+      "subtitle": "材料 · T5",
+      "summary": "T5 材料，可在加工站合成。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_BN.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T5", "highlight": true},
+        {"key": "道具编号", "value": "30125"},
+        {"key": "获取途径", "value": "加工站"},
+        {"key": "加工站配方", "value": "改量装置 × 1、白马醇 × 2", "highlight": true},
+        {"key": "合成龙门币 / 心情", "value": "400 龙门币 / 8 心情"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T5 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "双极纳米片", "revision": 395721},
+      "content": "## 加工站配方\n\n[[改量装置]] × 1、[[白马醇]] × 2 → 双极纳米片 × 1。\n\n需要3级加工站。"
+    },
+    {
+      "category": "items",
+      "slug": "item-30145",
+      "title": "晶体电子单元",
+      "subtitle": "材料 · T5",
+      "summary": "T5 材料，可在加工站合成。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_OEU.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T5", "highlight": true},
+        {"key": "道具编号", "value": "30145"},
+        {"key": "获取途径", "value": "加工站"},
+        {"key": "加工站配方", "value": "晶体电路 × 1、聚合凝胶 × 2、炽合金块 × 1", "highlight": true},
+        {"key": "合成龙门币 / 心情", "value": "400 龙门币 / 8 心情"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T5 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "晶体电子单元", "revision": 395704},
+      "content": "## 加工站配方\n\n晶体电路 × 1、聚合凝胶 × 2、炽合金块 × 1 → 晶体电子单元 × 1。\n\n需要3级加工站。"
+    },
+    {
+      "category": "items",
+      "slug": "item-30155",
+      "title": "烧结核凝晶",
+      "subtitle": "材料 · T5",
+      "summary": "T5 材料，可在加工站合成。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_SHJ.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T5", "highlight": true},
+        {"key": "道具编号", "value": "30155"},
+        {"key": "获取途径", "value": "加工站"},
+        {"key": "加工站配方", "value": "转质盐聚块 × 1、切削原液 × 1、精炼溶剂 × 2", "highlight": true},
+        {"key": "合成龙门币 / 心情", "value": "400 龙门币 / 8 心情"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T5 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "烧结核凝晶", "revision": 395717},
+      "content": "## 加工站配方\n\n转质盐聚块 × 1、切削原液 × 1、精炼溶剂 × 2 → 烧结核凝晶 × 1。\n\n需要3级加工站。"
+    },
+    {
+      "category": "items",
+      "slug": "item-30014",
+      "title": "提纯源岩",
+      "subtitle": "材料 · T4",
+      "summary": "T4 材料，可在加工站合成。",
+      "rarity": "EPIC",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_G4.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T4", "highlight": true},
+        {"key": "道具编号", "value": "30014"},
+        {"key": "获取途径", "value": "加工站"},
+        {"key": "加工站配方", "value": "固源岩组 × 4", "highlight": true},
+        {"key": "合成龙门币 / 心情", "value": "300 龙门币 / 4 心情"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T4 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "提纯源岩", "revision": 395729},
+      "content": "## 加工站配方\n\n[[固源岩组]] × 4 → 提纯源岩 × 1。\n\n需要3级加工站。\n\n## 可合成的已收录道具\n\n[[聚合剂]]"
+    },
+    {
+      "category": "items",
+      "slug": "item-30063",
+      "title": "全新装置",
+      "subtitle": "材料 · T3",
+      "summary": "T3 材料，可在加工站合成。",
+      "rarity": "RARE",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_BOSS3.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T3", "highlight": true},
+        {"key": "道具编号", "value": "30063"},
+        {"key": "获取途径", "value": "加工站"},
+        {"key": "已收录常规掉落关卡", "value": "3-4 龟裂、4-10 灯火将熄、5-10 长夜终尽、6-16 黑兔子，白兔子"},
+        {"key": "加工站配方", "value": "装置 × 4", "highlight": true},
+        {"key": "合成龙门币 / 心情", "value": "200 龙门币 / 2 心情"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T3 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "全新装置", "revision": 395714},
+      "content": "## 加工站配方\n\n[[装置]] × 4 → 全新装置 × 1。\n\n需要2级加工站。\n\n## 常规掉落\n\n[[3-4 龟裂]]、[[4-10 灯火将熄]]、[[5-10 长夜终尽]]、[[6-16 黑兔子，白兔子]]\n\n## 可合成的已收录道具\n\n[[改量装置]]、[[五水研磨石]]、[[异铁块]]"
+    },
+    {
+      "category": "items",
+      "slug": "item-30064",
+      "title": "改量装置",
+      "subtitle": "材料 · T4",
+      "summary": "T4 材料，可在加工站合成。",
+      "rarity": "EPIC",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_BOSS4.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T4", "highlight": true},
+        {"key": "道具编号", "value": "30064"},
+        {"key": "获取途径", "value": "加工站"},
+        {"key": "加工站配方", "value": "全新装置 × 1、固源岩组 × 2、研磨石 × 1", "highlight": true},
+        {"key": "合成龙门币 / 心情", "value": "300 龙门币 / 4 心情"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T4 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "改量装置", "revision": 395690},
+      "content": "## 加工站配方\n\n[[全新装置]] × 1、[[固源岩组]] × 2、[[研磨石]] × 1 → 改量装置 × 1。\n\n需要3级加工站。\n\n## 可合成的已收录道具\n\n[[双极纳米片]]"
+    },
+    {
+      "category": "items",
+      "slug": "item-30093",
+      "title": "研磨石",
+      "subtitle": "材料 · T3",
+      "summary": "T3 材料。",
+      "rarity": "RARE",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_PG1.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T3", "highlight": true},
+        {"key": "道具编号", "value": "30093"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T3 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "研磨石", "revision": 416156},
+      "content": "## 可合成的已收录道具\n\n[[改量装置]]、[[五水研磨石]]"
+    },
+    {
+      "category": "items",
+      "slug": "item-30094",
+      "title": "五水研磨石",
+      "subtitle": "材料 · T4",
+      "summary": "T4 材料，可在加工站合成。",
+      "rarity": "EPIC",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_PG2.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T4", "highlight": true},
+        {"key": "道具编号", "value": "30094"},
+        {"key": "获取途径", "value": "加工站"},
+        {"key": "加工站配方", "value": "研磨石 × 1、异铁组 × 1、全新装置 × 1", "highlight": true},
+        {"key": "合成龙门币 / 心情", "value": "300 龙门币 / 4 心情"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T4 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "五水研磨石", "revision": 395733},
+      "content": "## 加工站配方\n\n[[研磨石]] × 1、[[异铁组]] × 1、[[全新装置]] × 1 → 五水研磨石 × 1。\n\n需要3级加工站。"
+    },
+    {
+      "category": "items",
+      "slug": "item-30073",
+      "title": "扭转醇",
+      "subtitle": "材料 · T3",
+      "summary": "T3 材料。",
+      "rarity": "RARE",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_ALCOHOL1.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T3", "highlight": true},
+        {"key": "道具编号", "value": "30073"},
+        {"key": "已收录常规掉落关卡", "value": "4-4 不要恐慌"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T3 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "扭转醇", "revision": 416153},
+      "content": "## 常规掉落\n\n[[4-4 不要恐慌]]\n\n## 可合成的已收录道具\n\n[[白马醇]]、[[三水锰矿]]、[[聚酸酯块]]"
+    },
+    {
+      "category": "items",
+      "slug": "item-30074",
+      "title": "白马醇",
+      "subtitle": "材料 · T4",
+      "summary": "T4 材料，可在加工站合成。",
+      "rarity": "EPIC",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_ALCOHOL2.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T4", "highlight": true},
+        {"key": "道具编号", "value": "30074"},
+        {"key": "获取途径", "value": "加工站"},
+        {"key": "加工站配方", "value": "扭转醇 × 1、糖组 × 1、RMA70-12 × 1", "highlight": true},
+        {"key": "合成龙门币 / 心情", "value": "300 龙门币 / 4 心情"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T4 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "白马醇", "revision": 395684},
+      "content": "## 加工站配方\n\n[[扭转醇]] × 1、[[糖组]] × 1、[[RMA70-12]] × 1 → 白马醇 × 1。\n\n需要3级加工站。\n\n## 可合成的已收录道具\n\n[[双极纳米片]]"
+    },
+    {
+      "category": "items",
+      "slug": "item-30083",
+      "title": "轻锰矿",
+      "subtitle": "材料 · T3",
+      "summary": "T3 材料。",
+      "rarity": "RARE",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_MANGANESE1.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T3", "highlight": true},
+        {"key": "道具编号", "value": "30083"},
+        {"key": "已收录常规掉落关卡", "value": "3-2 记忆、4-7 各取所需"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T3 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "轻锰矿", "revision": 416154},
+      "content": "## 常规掉落\n\n[[3-2 记忆]]、[[4-7 各取所需]]\n\n## 可合成的已收录道具\n\n[[三水锰矿]]、[[糖聚块]]、[[酮阵列]]"
+    },
+    {
+      "category": "items",
+      "slug": "item-30084",
+      "title": "三水锰矿",
+      "subtitle": "材料 · T4",
+      "summary": "T4 材料，可在加工站合成。",
+      "rarity": "EPIC",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_MANGANESE2.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T4", "highlight": true},
+        {"key": "道具编号", "value": "30084"},
+        {"key": "获取途径", "value": "加工站"},
+        {"key": "加工站配方", "value": "轻锰矿 × 2、聚酸酯组 × 1、扭转醇 × 1", "highlight": true},
+        {"key": "合成龙门币 / 心情", "value": "300 龙门币 / 4 心情"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T4 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "三水锰矿", "revision": 395716},
+      "content": "## 加工站配方\n\n[[轻锰矿]] × 2、[[聚酸酯组]] × 1、[[扭转醇]] × 1 → 三水锰矿 × 1。\n\n需要3级加工站。"
+    },
+    {
+      "category": "items",
+      "slug": "item-30023",
+      "title": "糖组",
+      "subtitle": "材料 · T3",
+      "summary": "T3 材料，可在加工站合成。",
+      "rarity": "RARE",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_STRG3.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T3", "highlight": true},
+        {"key": "道具编号", "value": "30023"},
+        {"key": "获取途径", "value": "加工站"},
+        {"key": "已收录常规掉落关卡", "value": "2-5 高空坠物"},
+        {"key": "加工站配方", "value": "糖 × 4", "highlight": true},
+        {"key": "合成龙门币 / 心情", "value": "200 龙门币 / 2 心情"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T3 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "糖组", "revision": 395726},
+      "content": "## 加工站配方\n\n[[糖]] × 4 → 糖组 × 1。\n\n需要2级加工站。\n\n## 常规掉落\n\n[[2-5 高空坠物]]\n\n## 可合成的已收录道具\n\n[[白马醇]]、[[糖聚块]]、[[酮阵列]]"
+    },
+    {
+      "category": "items",
+      "slug": "item-30024",
+      "title": "糖聚块",
+      "subtitle": "材料 · T4",
+      "summary": "T4 材料，可在加工站合成。",
+      "rarity": "EPIC",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_STRG4.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T4", "highlight": true},
+        {"key": "道具编号", "value": "30024"},
+        {"key": "获取途径", "value": "加工站"},
+        {"key": "加工站配方", "value": "糖组 × 2、异铁组 × 1、轻锰矿 × 1", "highlight": true},
+        {"key": "合成龙门币 / 心情", "value": "300 龙门币 / 4 心情"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T4 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "糖聚块", "revision": 395725},
+      "content": "## 加工站配方\n\n[[糖组]] × 2、[[异铁组]] × 1、[[轻锰矿]] × 1 → 糖聚块 × 1。\n\n需要3级加工站。"
+    },
+    {
+      "category": "items",
+      "slug": "item-30033",
+      "title": "聚酸酯组",
+      "subtitle": "材料 · T3",
+      "summary": "T3 材料，可在加工站合成。",
+      "rarity": "RARE",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_RUSH3.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T3", "highlight": true},
+        {"key": "道具编号", "value": "30033"},
+        {"key": "获取途径", "value": "加工站"},
+        {"key": "已收录常规掉落关卡", "value": "3-8 黄昏"},
+        {"key": "加工站配方", "value": "聚酸酯 × 4", "highlight": true},
+        {"key": "合成龙门币 / 心情", "value": "200 龙门币 / 2 心情"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T3 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "聚酸酯组", "revision": 395712},
+      "content": "## 加工站配方\n\n[[聚酸酯]] × 4 → 聚酸酯组 × 1。\n\n需要2级加工站。\n\n## 常规掉落\n\n[[3-8 黄昏]]\n\n## 可合成的已收录道具\n\n[[三水锰矿]]、[[聚酸酯块]]、[[异铁块]]"
+    },
+    {
+      "category": "items",
+      "slug": "item-30034",
+      "title": "聚酸酯块",
+      "subtitle": "材料 · T4",
+      "summary": "T4 材料，可在加工站合成。",
+      "rarity": "EPIC",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_RUSH4.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T4", "highlight": true},
+        {"key": "道具编号", "value": "30034"},
+        {"key": "获取途径", "value": "加工站"},
+        {"key": "加工站配方", "value": "聚酸酯组 × 2、酮凝集组 × 1、扭转醇 × 1", "highlight": true},
+        {"key": "合成龙门币 / 心情", "value": "300 龙门币 / 4 心情"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T4 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "聚酸酯块", "revision": 395711},
+      "content": "## 加工站配方\n\n[[聚酸酯组]] × 2、[[酮凝集组]] × 1、[[扭转醇]] × 1 → 聚酸酯块 × 1。\n\n需要3级加工站。"
+    },
+    {
+      "category": "items",
+      "slug": "item-30043",
+      "title": "异铁组",
+      "subtitle": "材料 · T3",
+      "summary": "T3 材料，可在加工站合成。",
+      "rarity": "RARE",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_IRON3.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T3", "highlight": true},
+        {"key": "道具编号", "value": "30043"},
+        {"key": "获取途径", "value": "加工站"},
+        {"key": "加工站配方", "value": "异铁 × 4", "highlight": true},
+        {"key": "合成龙门币 / 心情", "value": "200 龙门币 / 2 心情"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T3 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "异铁组", "revision": 395741},
+      "content": "## 加工站配方\n\n[[异铁]] × 4 → 异铁组 × 1。\n\n需要2级加工站。\n\n## 可合成的已收录道具\n\n[[五水研磨石]]、[[糖聚块]]、[[异铁块]]"
+    },
+    {
+      "category": "items",
+      "slug": "item-30044",
+      "title": "异铁块",
+      "subtitle": "材料 · T4",
+      "summary": "T4 材料，可在加工站合成。",
+      "rarity": "EPIC",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_IRON4.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T4", "highlight": true},
+        {"key": "道具编号", "value": "30044"},
+        {"key": "获取途径", "value": "加工站"},
+        {"key": "加工站配方", "value": "异铁组 × 2、全新装置 × 1、聚酸酯组 × 1", "highlight": true},
+        {"key": "合成龙门币 / 心情", "value": "300 龙门币 / 4 心情"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T4 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "异铁块", "revision": 395740},
+      "content": "## 加工站配方\n\n[[异铁组]] × 2、[[全新装置]] × 1、[[聚酸酯组]] × 1 → 异铁块 × 1。\n\n需要3级加工站。\n\n## 可合成的已收录道具\n\n[[聚合剂]]"
+    },
+    {
+      "category": "items",
+      "slug": "item-30103",
+      "title": "RMA70-12",
+      "subtitle": "材料 · T3",
+      "summary": "T3 材料。",
+      "rarity": "RARE",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_RMA7012.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T3", "highlight": true},
+        {"key": "道具编号", "value": "30103"},
+        {"key": "已收录常规掉落关卡", "value": "2-10 病入膏肓"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T3 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "RMA70-12", "revision": 416155},
+      "content": "## 常规掉落\n\n[[2-10 病入膏肓]]\n\n## 可合成的已收录道具\n\n[[白马醇]]、[[RMA70-24]]"
+    },
+    {
+      "category": "items",
+      "slug": "item-30104",
+      "title": "RMA70-24",
+      "subtitle": "材料 · T4",
+      "summary": "T4 材料，可在加工站合成。",
+      "rarity": "EPIC",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_RMA7024.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T4", "highlight": true},
+        {"key": "道具编号", "value": "30104"},
+        {"key": "获取途径", "value": "加工站"},
+        {"key": "加工站配方", "value": "RMA70-12 × 1、固源岩组 × 2、酮凝集组 × 1", "highlight": true},
+        {"key": "合成龙门币 / 心情", "value": "300 龙门币 / 4 心情"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T4 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "RMA70-24", "revision": 395715},
+      "content": "## 加工站配方\n\n[[RMA70-12]] × 1、[[固源岩组]] × 2、[[酮凝集组]] × 1 → RMA70-24 × 1。\n\n需要3级加工站。"
+    },
+    {
+      "category": "items",
+      "slug": "item-30013",
+      "title": "固源岩组",
+      "subtitle": "材料 · T3",
+      "summary": "T3 材料，可在加工站合成。",
+      "rarity": "RARE",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_G3.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T3", "highlight": true},
+        {"key": "道具编号", "value": "30013"},
+        {"key": "获取途径", "value": "加工站"},
+        {"key": "加工站配方", "value": "固源岩 × 5", "highlight": true},
+        {"key": "合成龙门币 / 心情", "value": "200 龙门币 / 2 心情"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T3 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "固源岩组", "revision": 395694},
+      "content": "## 加工站配方\n\n[[固源岩]] × 5 → 固源岩组 × 1。\n\n需要2级加工站。\n\n## 可合成的已收录道具\n\n[[提纯源岩]]、[[改量装置]]、[[RMA70-24]]"
+    },
+    {
+      "category": "items",
+      "slug": "item-30061",
+      "title": "破损装置",
+      "subtitle": "材料 · T1",
+      "summary": "T1 材料。",
+      "rarity": "COMMON",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_BOSS1.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T1", "highlight": true},
+        {"key": "道具编号", "value": "30061"},
+        {"key": "已收录常规掉落关卡", "value": "2-3 无罪推定"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T1 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "破损装置", "revision": 393558},
+      "content": "## 常规掉落\n\n[[2-3 无罪推定]]\n\n## 可合成的已收录道具\n\n[[装置]]"
+    },
+    {
+      "category": "items",
+      "slug": "item-30062",
+      "title": "装置",
+      "subtitle": "材料 · T2",
+      "summary": "T2 材料，可在加工站合成。",
+      "rarity": "COMMON",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_BOSS2.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T2", "highlight": true},
+        {"key": "道具编号", "value": "30062"},
+        {"key": "获取途径", "value": "加工站"},
+        {"key": "已收录常规掉落关卡", "value": "1-12 代价"},
+        {"key": "加工站配方", "value": "破损装置 × 3", "highlight": true},
+        {"key": "合成龙门币 / 心情", "value": "100 龙门币 / 1 心情"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T2 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "装置", "revision": 395746},
+      "content": "## 加工站配方\n\n[[破损装置]] × 3 → 装置 × 1。\n\n需要1级加工站。\n\n## 常规掉落\n\n[[1-12 代价]]\n\n## 可合成的已收录道具\n\n[[全新装置]]"
+    },
+    {
+      "category": "items",
+      "slug": "item-mod-unlock-token",
+      "title": "模组数据块",
+      "subtitle": "材料 · T5",
+      "summary": "T5 材料，用于解锁和升级干员模组。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/mod_unlock_token.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T5", "highlight": true},
+        {"key": "道具编号", "value": "mod_unlock_token"},
+        {"key": "获取途径", "value": "教学奖励、采购中心、任务奖励、活动获得"},
+        {"key": "主要用途", "value": "解锁和升级干员模组", "highlight": true}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T5 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "模组数据块", "revision": 402042}
+    },
+    {
+      "category": "items",
+      "slug": "item-mod-update-token-1",
+      "title": "数据增补条",
+      "subtitle": "材料 · T4",
+      "summary": "T4 材料，用于升级干员模组。",
+      "rarity": "EPIC",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/mod_update_token_1.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T4", "highlight": true},
+        {"key": "道具编号", "value": "mod_update_token_1"},
+        {"key": "获取途径", "value": "教学奖励、保全派驻、活动获得"},
+        {"key": "主要用途", "value": "升级干员模组", "highlight": true}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T4 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "数据增补条", "revision": 296568}
+    },
+    {
+      "category": "items",
+      "slug": "item-mod-update-token-2",
+      "title": "数据增补仪",
+      "subtitle": "材料 · T5",
+      "summary": "T5 材料，用于升级干员模组。",
+      "rarity": "LEGENDARY",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/mod_update_token_2.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T5", "highlight": true},
+        {"key": "道具编号", "value": "mod_update_token_2"},
+        {"key": "获取途径", "value": "教学奖励、保全派驻、活动获得"},
+        {"key": "主要用途", "value": "升级干员模组", "highlight": true}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T5 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "数据增补仪", "revision": 296569}
+    },
+    {
+      "category": "items",
+      "slug": "item-30011",
+      "title": "源岩",
+      "subtitle": "材料 · T1",
+      "summary": "T1 材料。",
+      "rarity": "COMMON",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_G1.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T1", "highlight": true},
+        {"key": "道具编号", "value": "30011"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T1 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "源岩", "revision": 393557}
+    },
+    {
+      "category": "items",
+      "slug": "item-30021",
+      "title": "代糖",
+      "subtitle": "材料 · T1",
+      "summary": "T1 材料。",
+      "rarity": "COMMON",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_STRG1.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T1", "highlight": true},
+        {"key": "道具编号", "value": "30021"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T1 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "代糖", "revision": 393560},
+      "content": "## 可合成的已收录道具\n\n[[糖]]"
+    },
+    {
+      "category": "items",
+      "slug": "item-30022",
+      "title": "糖",
+      "subtitle": "材料 · T2",
+      "summary": "T2 材料，可在加工站合成。",
+      "rarity": "COMMON",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_STRG2.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T2", "highlight": true},
+        {"key": "道具编号", "value": "30022"},
+        {"key": "获取途径", "value": "加工站"},
+        {"key": "加工站配方", "value": "代糖 × 3", "highlight": true},
+        {"key": "合成龙门币 / 心情", "value": "100 龙门币 / 1 心情"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T2 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "糖", "revision": 395724},
+      "content": "## 加工站配方\n\n[[代糖]] × 3 → 糖 × 1。\n\n需要1级加工站。\n\n## 可合成的已收录道具\n\n[[糖组]]"
+    },
+    {
+      "category": "items",
+      "slug": "item-30031",
+      "title": "酯原料",
+      "subtitle": "材料 · T1",
+      "summary": "T1 材料。",
+      "rarity": "COMMON",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_RUSH1.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T1", "highlight": true},
+        {"key": "道具编号", "value": "30031"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T1 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "酯原料", "revision": 393559},
+      "content": "## 可合成的已收录道具\n\n[[聚酸酯]]"
+    },
+    {
+      "category": "items",
+      "slug": "item-30032",
+      "title": "聚酸酯",
+      "subtitle": "材料 · T2",
+      "summary": "T2 材料，可在加工站合成。",
+      "rarity": "COMMON",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_RUSH2.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T2", "highlight": true},
+        {"key": "道具编号", "value": "30032"},
+        {"key": "获取途径", "value": "加工站"},
+        {"key": "已收录常规掉落关卡", "value": "1-8 意志"},
+        {"key": "加工站配方", "value": "酯原料 × 3", "highlight": true},
+        {"key": "合成龙门币 / 心情", "value": "100 龙门币 / 1 心情"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T2 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "聚酸酯", "revision": 395710},
+      "content": "## 加工站配方\n\n[[酯原料]] × 3 → 聚酸酯 × 1。\n\n需要1级加工站。\n\n## 常规掉落\n\n[[1-8 意志]]\n\n## 可合成的已收录道具\n\n[[聚酸酯组]]"
+    },
+    {
+      "category": "items",
+      "slug": "item-30041",
+      "title": "异铁碎片",
+      "subtitle": "材料 · T1",
+      "summary": "T1 材料。",
+      "rarity": "COMMON",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_IRON1.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T1", "highlight": true},
+        {"key": "道具编号", "value": "30041"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T1 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "异铁碎片", "revision": 393561},
+      "content": "## 可合成的已收录道具\n\n[[异铁]]"
+    },
+    {
+      "category": "items",
+      "slug": "item-30042",
+      "title": "异铁",
+      "subtitle": "材料 · T2",
+      "summary": "T2 材料，可在加工站合成。",
+      "rarity": "COMMON",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_IRON2.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T2", "highlight": true},
+        {"key": "道具编号", "value": "30042"},
+        {"key": "获取途径", "value": "加工站"},
+        {"key": "已收录常规掉落关卡", "value": "2-1 龙门之行"},
+        {"key": "加工站配方", "value": "异铁碎片 × 3", "highlight": true},
+        {"key": "合成龙门币 / 心情", "value": "100 龙门币 / 1 心情"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T2 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "异铁", "revision": 395739},
+      "content": "## 加工站配方\n\n[[异铁碎片]] × 3 → 异铁 × 1。\n\n需要1级加工站。\n\n## 常规掉落\n\n[[2-1 龙门之行]]\n\n## 可合成的已收录道具\n\n[[异铁组]]"
+    },
+    {
+      "category": "items",
+      "slug": "item-30051",
+      "title": "双酮",
+      "subtitle": "材料 · T1",
+      "summary": "T1 材料。",
+      "rarity": "COMMON",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_KETONE1.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T1", "highlight": true},
+        {"key": "道具编号", "value": "30051"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T1 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "双酮", "revision": 393562}
+    },
+    {
+      "category": "items",
+      "slug": "item-30053",
+      "title": "酮凝集组",
+      "subtitle": "材料 · T3",
+      "summary": "T3 材料，可在加工站合成。",
+      "rarity": "RARE",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_KETONE3.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T3", "highlight": true},
+        {"key": "道具编号", "value": "30053"},
+        {"key": "获取途径", "value": "加工站"},
+        {"key": "已收录常规掉落关卡", "value": "3-1 会合"},
+        {"key": "加工站配方", "value": "酮凝集 × 4", "highlight": true},
+        {"key": "合成龙门币 / 心情", "value": "200 龙门币 / 2 心情"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T3 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "酮凝集组", "revision": 395731},
+      "content": "## 加工站配方\n\n酮凝集 × 4 → 酮凝集组 × 1。\n\n需要2级加工站。\n\n## 常规掉落\n\n[[3-1 会合]]\n\n## 可合成的已收录道具\n\n[[聚酸酯块]]、[[RMA70-24]]、[[酮阵列]]"
+    },
+    {
+      "category": "items",
+      "slug": "item-30054",
+      "title": "酮阵列",
+      "subtitle": "材料 · T4",
+      "summary": "T4 材料，可在加工站合成。",
+      "rarity": "EPIC",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_SL_KETONE4.png",
+      "fields": [
+        {"key": "道具分类", "value": "材料 · T4", "highlight": true},
+        {"key": "道具编号", "value": "30054"},
+        {"key": "获取途径", "value": "加工站"},
+        {"key": "加工站配方", "value": "酮凝集组 × 2、糖组 × 1、轻锰矿 × 1", "highlight": true},
+        {"key": "合成龙门币 / 心情", "value": "300 龙门币 / 4 心情"}
+      ],
+      "tags": [
+        {"name": "材料", "group": "职业与类型"},
+        {"name": "T4 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "酮阵列", "revision": 395732},
+      "content": "## 加工站配方\n\n[[酮凝集组]] × 2、[[糖组]] × 1、[[轻锰矿]] × 1 → 酮阵列 × 1。\n\n需要3级加工站。\n\n## 可合成的已收录道具\n\n[[聚合剂]]"
+    },
+    {
+      "category": "items",
+      "slug": "item-3003",
+      "title": "赤金",
+      "subtitle": "基础道具 · T4",
+      "summary": "T4 基础道具，用于在贸易站兑换龙门币。",
+      "rarity": "EPIC",
+      "imageSource": "https://torappu.prts.wiki/assets/item_icon/MTL_GOLD3.png",
+      "fields": [
+        {"key": "道具分类", "value": "基础道具 · T4", "highlight": true},
+        {"key": "道具编号", "value": "3003"},
+        {"key": "获取途径", "value": "制造站"},
+        {"key": "主要用途", "value": "在贸易站兑换龙门币", "highlight": true}
+      ],
+      "tags": [
+        {"name": "基础道具", "group": "职业与类型"},
+        {"name": "T4 材料", "group": "关键检索"}
+      ],
+      "source": {"title": "赤金", "revision": 416132}
+    }
+  ]
+}

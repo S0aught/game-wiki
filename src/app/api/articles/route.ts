@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { requireAuth } from "@/lib/auth";
 import { queryArticles } from "@/lib/wiki";
 import {
+  normalizeCoverImage,
   normalizeRarity,
   slugifyInput,
   type InfoboxField,
@@ -57,7 +58,7 @@ export async function POST(request: Request) {
     const categoryId = String(body.categoryId ?? "").trim();
     const rarity = normalizeRarity(body.rarity);
     const coverEmoji = String(body.coverEmoji ?? "PRTS").trim() || "PRTS";
-    const coverImage = String(body.coverImage ?? "/images/prts/guard.svg").trim();
+    const coverImage = normalizeCoverImage(typeof body.coverImage === "string" ? body.coverImage : undefined);
     const isFeatured = Boolean(body.isFeatured);
     const changeSummary =
       String(body.changeSummary ?? "").trim() || "初始创建词条";

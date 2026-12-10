@@ -7,6 +7,7 @@ import {
   queryArticles,
 } from "@/lib/wiki";
 import { ArticleCard } from "@/components/ArticleCard";
+import { SectionHeading } from "@/components/SectionHeading";
 
 export const dynamic = "force-dynamic";
 
@@ -58,33 +59,19 @@ export default async function CodexPage({ searchParams }: CodexPageProps) {
   const rarityKeys = Object.keys(RARITY_CONFIG) as RarityKey[];
 
   return (
-    <div className="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6 lg:px-8">
-      {/* Swiss Editorial Header */}
-      <div className="flex flex-col justify-between gap-4 border-b border-hairline pb-6 sm:flex-row sm:items-end">
-        <div>
-          <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-muted">
-            INDEX // CODEX DATABASE
-          </span>
-          <h1 className="mt-1.5 text-3xl font-extrabold tracking-[-0.04em] text-ink sm:text-4xl">
-            图鉴数据库与多维筛选
-          </h1>
-          <p className="mt-2 text-sm text-ink-secondary">
-            按分类、稀有度、多维标签与关键词（含 Infobox 属性值）组合检索档案
-          </p>
-        </div>
+    <div className="mx-auto max-w-[1440px] space-y-10 px-5 py-10 sm:px-8 lg:px-10">
+      {/* Header */}
+      <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+        <SectionHeading
+          eyebrow="图鉴数据库"
+          title="Codex Archive"
+          count={articles.length}
+          description="按板块分类、稀有度、多维标签与关键词（含 Infobox 属性值）组合检索档案。"
+        />
 
-        <div className="flex items-center gap-3">
-          <div className="rounded-lg border border-hairline bg-surface px-3 py-1.5 font-mono text-xs text-ink-secondary shadow-sm">
-            MATCHED{" "}
-            <strong className="tabular-nums ml-1 text-ink">
-              {String(articles.length).padStart(2, "0")}
-            </strong>
-          </div>
+        <div className="flex items-center gap-3 self-start sm:self-auto">
           {hasFilter && (
-            <Link
-              href="/codex"
-              className="inline-flex items-center gap-1.5 rounded-lg border border-ink bg-ink px-3 py-1.5 text-xs font-medium text-white transition hover:opacity-90"
-            >
+            <Link href="/codex" className="btn-primary !py-2 !text-xs">
               <RotateCcw className="h-3.5 w-3.5" />
               重置筛选
             </Link>
@@ -92,18 +79,18 @@ export default async function CodexPage({ searchParams }: CodexPageProps) {
         </div>
       </div>
 
-      {/* Multi-dimensional Swiss Filter Matrix */}
-      <section className="overflow-hidden rounded-xl border border-hairline bg-surface shadow-card">
-        <div className="flex flex-col gap-3 border-b border-hairline bg-canvas/70 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-ink">
-            <SlidersHorizontal className="h-3.5 w-3.5 text-signal" />
-            <span>FILTER MATRIX</span>
+      {/* Multi-dimensional Filter Panel */}
+      <section className="panel overflow-hidden">
+        <div className="flex flex-col gap-4 border-b border-hairline/70 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-ink">
+            <SlidersHorizontal className="h-3.5 w-3.5 text-cobalt" />
+            <span>多维筛选</span>
           </div>
 
           <form
             action="/codex"
             method="GET"
-            className="flex w-full gap-2 sm:w-80"
+            className="flex w-full items-center gap-2 sm:w-96"
           >
             {activeCategory && (
               <input type="hidden" name="category" value={activeCategory} />
@@ -113,29 +100,26 @@ export default async function CodexPage({ searchParams }: CodexPageProps) {
             )}
             {activeTag && <input type="hidden" name="tag" value={activeTag} />}
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-muted" />
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-muted" />
               <input
                 type="text"
                 name="q"
                 defaultValue={activeQuery || ""}
-                placeholder="筛选标题、属性关键词..."
-                className="w-full rounded-lg border border-hairline bg-surface py-1.5 pl-8 pr-3 text-xs text-ink placeholder-ink-muted outline-none transition focus:border-ink"
+                placeholder="筛选标题、属性关键词…"
+                className="w-full rounded-full bg-canvas py-2 pl-9 pr-4 text-xs text-ink placeholder-ink-muted outline-none ring-1 ring-inset ring-ink/[0.06] transition focus:bg-white focus:ring-2 focus:ring-cobalt"
               />
             </div>
-            <button
-              type="submit"
-              className="rounded-lg bg-ink px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-accent"
-            >
+            <button type="submit" className="btn-primary !px-4 !py-2 !text-xs">
               筛选
             </button>
           </form>
         </div>
 
-        <div className="divide-y divide-hairline">
+        <div className="divide-y divide-hairline/70">
           {/* Category row */}
-          <div className="flex flex-wrap items-center gap-2 px-5 py-3.5">
-            <span className="w-20 shrink-0 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
-              SECTOR
+          <div className="flex flex-wrap items-center gap-2 px-6 py-4">
+            <span className="w-20 shrink-0 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
+              板块
             </span>
             <Link
               href={buildCodexHref({
@@ -143,9 +127,9 @@ export default async function CodexPage({ searchParams }: CodexPageProps) {
                 tag: activeTag,
                 q: activeQuery,
               })}
-              className={`rounded-md px-3 py-1 text-xs font-medium transition ${
+              className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-300 ${
                 !activeCategory
-                  ? "bg-ink text-white"
+                  ? "bg-ink text-white shadow-sm"
                   : "bg-canvas text-ink-secondary hover:bg-subtle hover:text-ink"
               }`}
             >
@@ -162,14 +146,14 @@ export default async function CodexPage({ searchParams }: CodexPageProps) {
                     tag: activeTag,
                     q: activeQuery,
                   })}
-                  className={`rounded-md px-3 py-1 text-xs font-medium transition ${
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-300 ${
                     isSelected
-                      ? "bg-ink text-white"
+                      ? "bg-cobalt text-white shadow-sm"
                       : "bg-canvas text-ink-secondary hover:bg-subtle hover:text-ink"
                   }`}
                 >
                   {cat.name}
-                  <span className="tabular-nums ml-1 font-mono text-[10px] opacity-65">
+                  <span className="tabular-nums ml-1.5 text-[10px] opacity-65">
                     {cat._count.articles}
                   </span>
                 </Link>
@@ -178,9 +162,9 @@ export default async function CodexPage({ searchParams }: CodexPageProps) {
           </div>
 
           {/* Rarity row */}
-          <div className="flex flex-wrap items-center gap-2 px-5 py-3.5">
-            <span className="w-20 shrink-0 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
-              TIER
+          <div className="flex flex-wrap items-center gap-2 px-6 py-4">
+            <span className="w-20 shrink-0 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
+              星级
             </span>
             <Link
               href={buildCodexHref({
@@ -188,9 +172,9 @@ export default async function CodexPage({ searchParams }: CodexPageProps) {
                 tag: activeTag,
                 q: activeQuery,
               })}
-              className={`rounded-md px-3 py-1 text-xs font-medium transition ${
+              className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-300 ${
                 !activeRarity
-                  ? "bg-ink text-white"
+                  ? "bg-ink text-white shadow-sm"
                   : "bg-canvas text-ink-secondary hover:bg-subtle hover:text-ink"
               }`}
             >
@@ -208,13 +192,17 @@ export default async function CodexPage({ searchParams }: CodexPageProps) {
                     tag: activeTag,
                     q: activeQuery,
                   })}
-                  className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition ${
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-300 ${
                     isSelected
-                      ? cfg.badgeClass
-                      : "border-hairline bg-canvas text-ink-secondary hover:border-ink/40 hover:text-ink"
+                      ? "bg-cobalt text-white shadow-sm"
+                      : "bg-canvas text-ink-secondary hover:bg-subtle hover:text-ink"
                   }`}
                 >
-                  <span className={`h-1.5 w-1.5 rounded-full ${cfg.dotClass}`} />
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      isSelected ? "bg-white" : cfg.dotClass
+                    }`}
+                  />
                   {cfg.label}
                 </Link>
               );
@@ -222,7 +210,7 @@ export default async function CodexPage({ searchParams }: CodexPageProps) {
           </div>
 
           {/* Multi-dimensional Tag Groups */}
-          <div className="space-y-3 px-5 py-4">
+          <div className="space-y-3 px-6 py-4">
             {Object.entries(tagsGrouped).map(([groupName, groupTags]) => (
               <div key={groupName} className="flex flex-wrap items-center gap-2">
                 <span className="w-20 shrink-0 text-[11px] font-semibold text-ink-muted">
@@ -239,10 +227,10 @@ export default async function CodexPage({ searchParams }: CodexPageProps) {
                         tag: isSelected ? undefined : tag.slug,
                         q: activeQuery,
                       })}
-                      className={`rounded border px-2.5 py-0.5 text-xs transition ${
+                      className={`rounded-full px-3 py-1 text-xs transition-all duration-300 ${
                         isSelected
-                          ? "border-ink bg-ink font-medium text-white"
-                          : "border-hairline bg-canvas text-ink-secondary hover:border-ink/40 hover:text-ink"
+                          ? "bg-cobalt font-medium text-white shadow-sm"
+                          : "bg-canvas text-ink-secondary hover:bg-subtle hover:text-ink"
                       }`}
                     >
                       {tag.name}
@@ -257,26 +245,21 @@ export default async function CodexPage({ searchParams }: CodexPageProps) {
 
       {/* Result Grid */}
       {articles.length > 0 ? (
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {articles.map((article) => (
-            <ArticleCard key={article.id} article={article} />
+        <div className="grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+          {articles.map((article, idx) => (
+            <ArticleCard key={article.id} article={article} index={idx + 1} />
           ))}
         </div>
       ) : (
-        <div className="rounded-xl border border-dashed border-hairline bg-surface px-6 py-16 text-center">
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-ink-muted">
-            00 RESULTS FOUND
-          </p>
-          <p className="mt-2 text-base font-bold text-ink">
+        <div className="panel px-6 py-20 text-center">
+          <span className="eyebrow">00 Results</span>
+          <p className="mt-4 text-xl font-medium tracking-[-0.02em] text-ink">
             没有找到符合当前筛选条件的词条
           </p>
-          <p className="mt-1 text-xs text-ink-secondary">
+          <p className="mt-2 text-sm text-ink-secondary">
             你可以放宽筛选维度，或直接重置全部筛选条件查看所有图鉴条目。
           </p>
-          <Link
-            href="/codex"
-            className="mt-6 inline-flex items-center gap-1.5 rounded-lg bg-ink px-4 py-2 text-xs font-semibold text-white transition hover:bg-accent"
-          >
+          <Link href="/codex" className="btn-primary mt-8">
             <RotateCcw className="h-3.5 w-3.5" />
             查看全部词条
           </Link>

@@ -1,5 +1,6 @@
 import { PrismaClient } from "@prisma/client";
 import { hashPassword } from "../src/lib/password";
+import { importPrtsSnapshot } from "./import-prts";
 
 const prisma = new PrismaClient();
 
@@ -1180,6 +1181,8 @@ async function main() {
   console.log(
     "✅ PRTS 风格《明日方舟》数据写入完成！共创建 5 大板块、23 个标签与 14 篇代表性干员/敌人/关卡/道具/模组档案。"
   );
+
+  console.log("PRTS Wiki 数据导入完成", await importPrtsSnapshot(prisma));
 }
 
 main()

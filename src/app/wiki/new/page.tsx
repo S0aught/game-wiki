@@ -1,8 +1,8 @@
 import { redirect } from "next/navigation";
-import { PlusCircle } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { ArticleEditorForm } from "@/components/ArticleEditorForm";
+import { SectionHeading } from "@/components/SectionHeading";
 
 export const dynamic = "force-dynamic";
 
@@ -36,18 +36,13 @@ export default async function NewArticlePage({
   ]);
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6 px-4 py-8 sm:px-6">
-      <div>
-        <div className="flex items-center gap-2 text-accent-soft">
-          <PlusCircle className="h-5 w-5" />
-          <span className="text-xs font-semibold uppercase tracking-wider">
-            Create Entry
-          </span>
-        </div>
-        <h1 className="mt-1 text-2xl font-bold text-slate-900">创建新百科词条</h1>
-        <p className="mt-1 text-xs text-slate-500">
-          支持根据分类一键生成结构化 Infobox 属性字段，提交后将自动记录初始修订版本 v1
-        </p>
+    <div className="mx-auto max-w-5xl space-y-8 px-5 py-10 sm:px-8">
+      <div className="border-b border-ink/10 pb-8">
+        <SectionHeading
+          eyebrow="新建档案"
+          title="创建新百科词条"
+          description="支持根据分类一键生成结构化 Infobox 属性字段，提交后将自动记录初始修订版本 v1。"
+        />
       </div>
 
       <ArticleEditorForm

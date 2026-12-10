@@ -68,44 +68,46 @@ export function AuthForm() {
 
   return (
     <div className="mx-auto w-full max-w-md">
-      <div className="overflow-hidden rounded-xl border border-hairline bg-surface shadow-card">
+      <div className="panel overflow-hidden">
         {/* Mode Tabs */}
-        <div className="grid grid-cols-2 border-b border-hairline bg-canvas">
-          <button
-            type="button"
-            onClick={() => {
-              setMode("login");
-              setError("");
-            }}
-            className={`flex items-center justify-center gap-2 py-3.5 text-xs font-semibold uppercase tracking-wider transition ${
-              mode === "login"
-                ? "border-b-2 border-ink bg-surface text-ink"
-                : "text-ink-muted hover:text-ink"
-            }`}
-          >
-            <LogIn className="h-3.5 w-3.5" />
-            账号登录
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setMode("register");
-              setError("");
-            }}
-            className={`flex items-center justify-center gap-2 py-3.5 text-xs font-semibold uppercase tracking-wider transition ${
-              mode === "register"
-                ? "border-b-2 border-ink bg-surface text-ink"
-                : "text-ink-muted hover:text-ink"
-            }`}
-          >
-            <UserPlus className="h-3.5 w-3.5" />
-            注册协作者
-          </button>
+        <div className="p-2">
+          <div className="grid grid-cols-2 rounded-full bg-canvas p-1">
+            <button
+              type="button"
+              onClick={() => {
+                setMode("login");
+                setError("");
+              }}
+              className={`flex items-center justify-center gap-2 rounded-full py-2.5 text-xs font-semibold transition-all duration-300 ${
+                mode === "login"
+                  ? "bg-ink text-white shadow-sm"
+                  : "text-ink-secondary hover:text-ink"
+              }`}
+            >
+              <LogIn className="h-3.5 w-3.5" />
+              账号登录
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setMode("register");
+                setError("");
+              }}
+              className={`flex items-center justify-center gap-2 rounded-full py-2.5 text-xs font-semibold transition-all duration-300 ${
+                mode === "register"
+                  ? "bg-ink text-white shadow-sm"
+                  : "text-ink-secondary hover:text-ink"
+              }`}
+            >
+              <UserPlus className="h-3.5 w-3.5" />
+              注册协作者
+            </button>
+          </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4 p-6">
+        <form onSubmit={handleSubmit} className="space-y-4 px-6 pb-6 pt-3">
           {error && (
-            <div className="flex items-start gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-700">
+            <div className="flex items-start gap-2 rounded-2xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs text-rose-700">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
@@ -114,7 +116,7 @@ export function AuthForm() {
           {mode === "login" ? (
             <>
               <div>
-                <label className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-secondary">
+                <label className="mb-1.5 block text-xs font-medium text-ink-secondary">
                   用户名或电子邮箱
                 </label>
                 <input
@@ -123,11 +125,11 @@ export function AuthForm() {
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
                   placeholder="例如：admin 或 curator"
-                  className="w-full rounded-lg border border-hairline bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder-ink-muted outline-none transition focus:border-ink focus:bg-surface"
+                  className="field"
                 />
               </div>
               <div>
-                <label className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-secondary">
+                <label className="mb-1.5 block text-xs font-medium text-ink-secondary">
                   密码
                 </label>
                 <input
@@ -136,14 +138,14 @@ export function AuthForm() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="请输入密码"
-                  className="w-full rounded-lg border border-hairline bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder-ink-muted outline-none transition focus:border-ink focus:bg-surface"
+                  className="field"
                 />
               </div>
             </>
           ) : (
             <>
               <div>
-                <label className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-secondary">
+                <label className="mb-1.5 block text-xs font-medium text-ink-secondary">
                   用户名（唯一标识）
                 </label>
                 <input
@@ -152,11 +154,11 @@ export function AuthForm() {
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="3~24 位小写字母、数字或下划线"
-                  className="w-full rounded-lg border border-hairline bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder-ink-muted outline-none transition focus:border-ink focus:bg-surface"
+                  className="field"
                 />
               </div>
               <div>
-                <label className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-secondary">
+                <label className="mb-1.5 block text-xs font-medium text-ink-secondary">
                   显示昵称
                 </label>
                 <input
@@ -165,11 +167,11 @@ export function AuthForm() {
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
                   placeholder="展示在修订历史和评论区的称呼"
-                  className="w-full rounded-lg border border-hairline bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder-ink-muted outline-none transition focus:border-ink focus:bg-surface"
+                  className="field"
                 />
               </div>
               <div>
-                <label className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-secondary">
+                <label className="mb-1.5 block text-xs font-medium text-ink-secondary">
                   电子邮箱
                 </label>
                 <input
@@ -178,11 +180,11 @@ export function AuthForm() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@example.com"
-                  className="w-full rounded-lg border border-hairline bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder-ink-muted outline-none transition focus:border-ink focus:bg-surface"
+                  className="field"
                 />
               </div>
               <div>
-                <label className="mb-1.5 block font-mono text-[10px] font-semibold uppercase tracking-wider text-ink-secondary">
+                <label className="mb-1.5 block text-xs font-medium text-ink-secondary">
                   设置密码（至少 6 位）
                 </label>
                 <input
@@ -192,7 +194,7 @@ export function AuthForm() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="请输入至少 6 位密码"
-                  className="w-full rounded-lg border border-hairline bg-canvas px-3.5 py-2.5 text-sm text-ink placeholder-ink-muted outline-none transition focus:border-ink focus:bg-surface"
+                  className="field"
                 />
               </div>
             </>
@@ -201,11 +203,11 @@ export function AuthForm() {
           <button
             type="submit"
             disabled={submitting}
-            className="flex w-full items-center justify-center gap-2 rounded-lg bg-ink py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-accent disabled:opacity-50"
+            className="btn-primary mt-2 w-full !py-3"
           >
             <KeyRound className="h-4 w-4" />
             {submitting
-              ? "处理中..."
+              ? "处理中…"
               : mode === "login"
                 ? "立即登录"
                 : "注册并进入百科"}
@@ -213,17 +215,17 @@ export function AuthForm() {
         </form>
 
         {/* Demo Account Quick Fill */}
-        <div className="border-t border-hairline bg-canvas p-5">
-          <p className="mb-3 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
-            DEMO CREDENTIALS // CLICK TO FILL
+        <div className="border-t border-hairline/70 bg-canvas/70 p-5">
+          <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-muted">
+            演示账号 · 点击快速填充
           </p>
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             <button
               type="button"
               onClick={() => fillDemoAccount("admin", "admin123")}
-              className="flex items-start gap-2.5 rounded-lg border border-hairline bg-surface p-3 text-left transition hover:border-ink"
+              className="flex items-start gap-2.5 rounded-2xl bg-white p-3.5 text-left shadow-card transition hover:ring-2 hover:ring-cobalt"
             >
-              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-signal" />
+              <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-cobalt" />
               <div>
                 <div className="text-xs font-semibold text-ink">
                   PRTS 终端管理员
@@ -237,7 +239,7 @@ export function AuthForm() {
             <button
               type="button"
               onClick={() => fillDemoAccount("curator", "editor123")}
-              className="flex items-start gap-2.5 rounded-lg border border-hairline bg-surface p-3 text-left transition hover:border-ink"
+              className="flex items-start gap-2.5 rounded-2xl bg-white p-3.5 text-left shadow-card transition hover:ring-2 hover:ring-cobalt"
             >
               <Users className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
               <div>

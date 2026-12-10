@@ -33,18 +33,18 @@ export function WikiMarkdown({
   const processed = transformWikiLinks(content, titleToSlug);
 
   return (
-    <div className="space-y-4 text-sm leading-7 text-ink-secondary">
+    <div className="space-y-4 text-[15px] leading-7 text-ink-secondary">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{
           h2: ({ children }) => (
-            <h2 className="mt-9 flex items-center gap-2.5 border-b border-hairline pb-2.5 text-lg font-bold tracking-[-0.02em] text-ink first:mt-0">
-              <span className="h-4 w-1 rounded-full bg-accent" />
+            <h2 className="mt-10 flex items-center gap-3 border-b border-hairline/80 pb-3 text-xl font-medium tracking-[-0.03em] text-ink first:mt-0">
+              <span className="h-2 w-2 rounded-full bg-cobalt" />
               <span>{children}</span>
             </h2>
           ),
           h3: ({ children }) => (
-            <h3 className="mt-6 text-sm font-bold tracking-[-0.01em] text-ink">
+            <h3 className="mt-6 text-base font-semibold tracking-[-0.02em] text-ink">
               {children}
             </h3>
           ),
@@ -52,7 +52,7 @@ export function WikiMarkdown({
             <p className="leading-7 text-ink-secondary">{children}</p>
           ),
           ul: ({ children }) => (
-            <ul className="list-disc space-y-1.5 pl-5 text-ink-secondary marker:text-ink-muted">
+            <ul className="list-disc space-y-1.5 pl-5 text-ink-secondary marker:text-cobalt">
               {children}
             </ul>
           ),
@@ -62,34 +62,34 @@ export function WikiMarkdown({
             </ol>
           ),
           blockquote: ({ children }) => (
-            <blockquote className="rounded-r-lg border-l-2 border-ink bg-canvas px-4 py-3 text-xs leading-relaxed text-ink-secondary">
+            <blockquote className="rounded-2xl border-l-2 border-cobalt bg-canvas px-5 py-3.5 text-sm leading-relaxed text-ink-secondary">
               {children}
             </blockquote>
           ),
           code: ({ children }) => (
-            <code className="rounded border border-hairline bg-canvas px-1.5 py-0.5 font-mono text-[12px] text-ink">
+            <code className="rounded-md bg-canvas px-1.5 py-0.5 font-mono text-[12px] text-ink">
               {children}
             </code>
           ),
           table: ({ children }) => (
-            <div className="my-5 overflow-x-auto rounded-lg border border-hairline bg-surface">
+            <div className="my-6 overflow-x-auto rounded-2xl border border-hairline bg-surface">
               <table className="w-full border-collapse text-left text-xs">
                 {children}
               </table>
             </div>
           ),
           thead: ({ children }) => (
-            <thead className="bg-canvas font-mono text-[11px] uppercase tracking-wider text-ink-secondary">
+            <thead className="bg-canvas text-[11px] font-semibold uppercase tracking-wider text-ink-secondary">
               {children}
             </thead>
           ),
           th: ({ children }) => (
-            <th className="border-b border-hairline px-4 py-2.5 font-semibold">
+            <th className="border-b border-hairline px-4 py-3 font-semibold">
               {children}
             </th>
           ),
           td: ({ children }) => (
-            <td className="tabular-nums border-b border-hairline/70 px-4 py-2.5 text-ink-secondary last:border-b-0">
+            <td className="tabular-nums border-b border-hairline/60 px-4 py-3 text-ink-secondary last:border-b-0">
               {children}
             </td>
           ),
@@ -102,8 +102,8 @@ export function WikiMarkdown({
                   href={url}
                   className={
                     isRedLink
-                      ? "border-b border-dashed border-signal/70 font-medium text-signal transition hover:opacity-80"
-                      : "font-semibold text-ink underline decoration-hairline underline-offset-4 transition hover:decoration-ink"
+                      ? "border-b border-dashed border-rose-400 font-medium text-rose-600 transition hover:opacity-80"
+                      : "font-semibold text-cobalt underline decoration-cobalt/30 underline-offset-4 transition hover:decoration-cobalt"
                   }
                   title={isRedLink ? "该词条尚未创建，点击立即创建" : undefined}
                 >
@@ -116,7 +116,7 @@ export function WikiMarkdown({
                 href={url}
                 target="_blank"
                 rel="noreferrer"
-                className="font-medium text-ink underline decoration-hairline underline-offset-4 transition hover:decoration-ink"
+                className="font-medium text-cobalt underline decoration-cobalt/30 underline-offset-4 transition hover:decoration-cobalt"
               >
                 {children}
               </a>
